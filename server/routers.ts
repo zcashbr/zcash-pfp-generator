@@ -13,7 +13,7 @@ import {
   getTotalAvatarCount,
 } from "./db";
 import crypto from "crypto";
-import { ensureZcashBadge } from "./logoComposite";
+import { compositeZcashBadge, getAvailableBrandmarks } from "./logoComposite";
 
 // ========== AVATAR PROMPT BUILDER ==========
 
@@ -32,14 +32,11 @@ const MALE_REFERENCE_IMAGES = [
   "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/YEYEpdgpZCcPqOqg.png",
 ];
 
-// Official Zcash logo reference for the AI to copy exactly
-const ZCASH_LOGO_REFERENCE = "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/GcBmNVrEXaTvojtu.png";
-
 // The CORE style description that MUST remain constant across all generations.
-// Enhanced logo description based on the official Zcash brand guidelines.
-const BASE_STYLE_PROMPT = `Bold line art comic book illustration style portrait. The illustration uses ONLY black, golden yellow (#F4B728), and skin tone colors with strong black outlines. The background is SOLID BLACK (#050505) with a large GOLDEN YELLOW CIRCLE (halo/sun) centered behind the character's head. The character is shown from the chest up (bust portrait) wearing a dark black hoodie with golden yellow accent lines on the drawstrings and trim.
+// The hoodie is PLAIN BLACK with NO logos, badges, or symbols - the user will add their preferred logo later.
+const BASE_STYLE_PROMPT = `Bold line art comic book illustration style portrait. The illustration uses ONLY black, golden yellow (#F4B728), and skin tone colors with strong black outlines. The background is SOLID BLACK (#050505) with a large GOLDEN YELLOW CIRCLE (halo/sun) centered behind the character's head. The character is shown from the chest up (bust portrait) wearing a PLAIN SOLID BLACK hoodie with golden yellow accent lines on the drawstrings and trim.
 
-CHEST BADGE: On the left chest area of the hoodie (viewer's right side), draw a PROMINENT golden yellow circular badge/pin. Inside the circle, draw the Zcash currency symbol: a letter Z with two horizontal bars through it (like a dollar sign $ but with Z instead of S). The badge should be clearly visible, approximately 15-18% of the image width, with a golden yellow circle outline and the Ƶ symbol inside. Make the badge look like an embroidered or printed patch on the hoodie fabric.
+IMPORTANT: The hoodie must be COMPLETELY PLAIN with NO logos, NO badges, NO symbols, NO patches, NO emblems, NO text, NO circles, NO icons anywhere on the clothing. The hoodie is a clean, solid black garment with only the golden yellow drawstring accents. Do NOT add any decorative elements to the hoodie.
 
 DO NOT use 3D rendering, photorealism, or complex cyberpunk backgrounds. Keep the style flat, bold, and graphic like a comic book with minimal colors.`;
 
@@ -146,7 +143,7 @@ function sanitizeCustomPrompt(customPrompt: string): string {
   }
 
   const allowedPrefix =
-    "IMPORTANT: The following customization ONLY affects the character's face, hair, expression, hoodie/clothing, or accessories. It does NOT change the background or the golden Zcash badge on the chest in any way. Keep the Zcash badge visible: ";
+    "IMPORTANT: The following customization ONLY affects the character's face, hair, expression, hoodie/clothing, or accessories. It does NOT change the background in any way. Keep the hoodie plain with no logos: ";
 
   return allowedPrefix + customPrompt.trim();
 }
@@ -195,10 +192,10 @@ function buildAvatarPrompt(filters: {
 CHARACTER DETAILS: The character is ${gender}. ${archetype}. ${physicalDetails}
 
 CRITICAL RULES - DO NOT VIOLATE:
-1. The hoodie MUST have a PROMINENT golden circular Zcash badge on the left chest (viewer's right). The badge contains the Ƶ symbol (Z with two horizontal bars). Make it large and clearly visible.
+1. The hoodie MUST be COMPLETELY PLAIN - NO logos, NO badges, NO symbols, NO patches, NO circles, NO text on the clothing. Just a clean solid black hoodie.
 2. The background MUST be solid black with a golden yellow circle behind the head - NEVER add other elements.
 3. The art style MUST be bold line art / comic book style with limited colors (black, golden yellow, skin tones) - NEVER use 3D, photorealism, neon, or complex backgrounds.
-4. The character MUST wear a dark hoodie with golden yellow accents - NEVER change the base clothing style.
+4. The character MUST wear a plain dark hoodie with golden yellow accents - NEVER change the base clothing style.
 5. Match the EXACT same art style as the reference image provided.
 
 Unique variation identifier: ${filters.uniqueSeed}`;
@@ -226,7 +223,7 @@ DO NOT regenerate or reimagine the character. Keep the EXACT same person, just a
 
 ${sanitized}
 
-CRITICAL: Preserve the character's identity completely. The result should look like the same person with only the requested modification applied. The clothing/hoodie CAN be modified if requested. Do NOT change the art style, background, or overall composition. KEEP the golden circular Zcash badge (Ƶ symbol) on the chest visible and intact.`;
+CRITICAL: Preserve the character's identity completely. The result should look like the same person with only the requested modification applied. The clothing/hoodie CAN be modified if requested. Do NOT change the art style, background, or overall composition. Keep the hoodie plain with no logos or badges.`;
 }
 
 function generateAvatarHash(filters: {
@@ -339,7 +336,7 @@ export const appRouter = router({
           uniqueSeed: avatarHash.substring(0, 16),
         });
 
-        // Always use a male reference image for style consistency + the Zcash logo reference
+        // Always use a male reference image for style consistency
         const styleRef =
           MALE_REFERENCE_IMAGES[
             Math.floor(Math.random() * MALE_REFERENCE_IMAGES.length)
@@ -352,10 +349,6 @@ export const appRouter = router({
               url: styleRef,
               mimeType: "image/png",
             },
-            {
-              url: ZCASH_LOGO_REFERENCE,
-              mimeType: "image/png",
-            },
           ],
         });
 
@@ -363,10 +356,7 @@ export const appRouter = router({
           throw new Error("Image generation failed - no URL returned");
         }
 
-        // Post-process: composite the official Zcash badge onto the avatar
-        // This guarantees 100% correct logo regardless of AI output
-        const finalImageUrl = await ensureZcashBadge(imageUrl);
-
+        // No logo composite during generation - the user will choose their logo later
         const saved = await saveAvatar({
           sessionId: input.sessionId,
           username: input.username || null,
@@ -378,7 +368,7 @@ export const appRouter = router({
           logo: input.logo,
           customPrompt: input.customPrompt || null,
           referenceUrl: styleRef,
-          imageUrl: finalImageUrl,
+          imageUrl: imageUrl,
           avatarHash,
         });
 
@@ -419,9 +409,7 @@ export const appRouter = router({
           throw new Error("Image editing failed - no URL returned");
         }
 
-        // Post-process: composite the official Zcash badge onto the edited avatar
-        const finalImageUrl = await ensureZcashBadge(imageUrl);
-
+        // No logo composite during edit - the user will choose their logo later
         const avatarHash = crypto
           .createHash("sha256")
           .update(
@@ -445,7 +433,7 @@ export const appRouter = router({
           logo: input.logo || "Core",
           customPrompt: `[EDIT] ${input.editDescription}`,
           referenceUrl: input.sourceAvatarUrl,
-          imageUrl: finalImageUrl,
+          imageUrl: imageUrl,
           avatarHash,
         });
 
@@ -459,6 +447,28 @@ export const appRouter = router({
           canUseCustomPrompt: generationCount >= 3,
         };
       }),
+
+    /**
+     * Apply a Zcash brandmark logo to an avatar image.
+     * The user picks which color variant and the server composites it.
+     */
+    applyLogo: publicProcedure
+      .input(z.object({
+        avatarUrl: z.string().url(),
+        logoId: z.string().min(1),
+        sessionId: z.string().min(1),
+      }))
+      .mutation(async ({ input }) => {
+        const resultUrl = await compositeZcashBadge(input.avatarUrl, input.logoId);
+        return { url: resultUrl };
+      }),
+
+    /**
+     * Get available Zcash brandmark variants for the logo picker.
+     */
+    brandmarks: publicProcedure.query(() => {
+      return getAvailableBrandmarks();
+    }),
 
     /**
      * Get the generation count for a session

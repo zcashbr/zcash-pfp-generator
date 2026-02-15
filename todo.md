@@ -83,3 +83,14 @@
 - [x] Add AI logo quality detection (check if golden circle exists in correct position)
 - [x] Re-add badge instruction to AI prompt so it attempts to draw the logo
 - [x] Fallback to official brandmark overlay only when AI logo is poor quality
+- [x] Remove all Zcash logo from AI generation prompt (generate plain black hoodie)
+- [x] Remove automatic logoComposite from generation/edit flow
+- [x] Upload all 5 brandmark color variants to CDN (Yellow, White, Gray, LightGray, Black)
+- [x] Add logo picker UI: user selects which brandmark + color to place on chest
+- [x] Implement server-side composite endpoint for user-selected logo placement
+- [x] Allow user to choose logo size and position (or use smart defaults)
+- [x] Test full flow: generate plain avatar → pick logo → composite final result
+- [x] Upload all ecosystem logos to CDN (ECC, Zashi, ZecHub, Shielded Labs, Zcash Brazil, Brave, Free2z, ZF, etc.)
+- [x] Update logoComposite.ts with full logo catalog organized by organization
+- [x] Redesign logo picker UI to show all organization logos with thumbnails
+- [x] Test composite with multiple different logos

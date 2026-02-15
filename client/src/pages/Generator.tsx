@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect } from "react";
 import { trpc } from "@/lib/trpc";
-import { Camera, Download, Loader2, Sparkles, Zap, Pencil } from "lucide-react";
+import { Camera, Download, Loader2, Sparkles, Zap, Pencil, Stamp } from "lucide-react";
 import { toast } from "sonner";
 
 // --- CONFIGURATION & CONSTANTS ---
@@ -61,8 +61,10 @@ export default function Generator() {
 
   const [username, setUsername] = useState("");
   const [editDescription, setEditDescription] = useState("");
+  const [selectedLogoVariant, setSelectedLogoVariant] = useState<string | null>(null);
   const [currentPFP, setCurrentPFP] = useState<{
     imageUrl: string;
+    baseImageUrl: string; // The plain avatar without logo
     username: string;
     style: string;
   } | null>(null);
@@ -99,17 +101,41 @@ export default function Generator() {
     }
   };
 
+  // Fetch available brandmark variants
+  const brandmarksQuery = trpc.avatar.brandmarks.useQuery(undefined, {
+    refetchOnWindowFocus: false,
+  });
+
+  // Apply logo mutation
+  const applyLogoMutation = trpc.avatar.applyLogo.useMutation({
+    onSuccess: (data) => {
+      if (currentPFP) {
+        setCurrentPFP({
+          ...currentPFP,
+          imageUrl: data.url,
+        });
+      }
+      toast.success("Logo applied successfully!");
+    },
+    onError: (error) => {
+      console.error("Apply logo error:", error);
+      toast.error("Error applying logo. Please try again.");
+    },
+  });
+
   // Generate mutation (creates a NEW avatar)
   const generateMutation = trpc.avatar.generate.useMutation({
     onSuccess: (data) => {
       setCurrentPFP({
         imageUrl: data.avatar.imageUrl,
+        baseImageUrl: data.avatar.imageUrl,
         username: data.avatar.username || "anon",
         style: data.avatar.style,
       });
       setEditDescription("");
+      setSelectedLogoVariant(null);
       sessionInfo.refetch();
-      toast.success("Identity generated successfully!");
+      toast.success("Identity generated! Now choose a logo below.");
     },
     onError: (error) => {
       console.error("Generation error:", error);
@@ -122,12 +148,14 @@ export default function Generator() {
     onSuccess: (data) => {
       setCurrentPFP({
         imageUrl: data.avatar.imageUrl,
+        baseImageUrl: data.avatar.imageUrl,
         username: data.avatar.username || "anon",
         style: data.avatar.style,
       });
       setEditDescription("");
+      setSelectedLogoVariant(null);
       sessionInfo.refetch();
-      toast.success("Avatar edited successfully!");
+      toast.success("Avatar edited! Choose a logo to apply.");
     },
     onError: (error) => {
       console.error("Edit error:", error);
@@ -135,7 +163,7 @@ export default function Generator() {
     },
   });
 
-  const loading = generateMutation.isPending || editMutation.isPending;
+  const loading = generateMutation.isPending || editMutation.isPending || applyLogoMutation.isPending;
   const isEditing = editMutation.isPending;
 
   const generatePFP = useCallback(() => {
@@ -486,6 +514,88 @@ export default function Generator() {
                     className="w-full"
                   />
                 </div>
+                {/* Logo Picker */}
+                <div className="rounded-xl bg-[#0d0d0d] border border-gray-800 p-3">
+                  <h3 className="text-yellow-400 font-black text-xs tracking-wider mb-2 flex items-center gap-2">
+                    <Stamp className="w-3.5 h-3.5" />
+                    CHOOSE YOUR BADGE
+                  </h3>
+                  <div className="space-y-2 max-h-[280px] overflow-y-auto pr-1 custom-scrollbar">
+                    {(() => {
+                      // Group logos by organization
+                      const logos = brandmarksQuery.data || [];
+                      const groups: Record<string, typeof logos> = {};
+                      for (const logo of logos) {
+                        const g = (logo as any).group || "Other";
+                        if (!groups[g]) groups[g] = [];
+                        groups[g].push(logo);
+                      }
+                      return Object.entries(groups).map(([groupName, groupLogos]) => (
+                        <div key={groupName}>
+                          <p className="text-gray-500 text-[9px] uppercase tracking-wider font-bold mb-1">{groupName}</p>
+                          <div className="flex flex-wrap gap-1.5 mb-2">
+                            {groupLogos.map((logo) => (
+                              <button
+                                key={logo.id}
+                                onClick={() => {
+                                  setSelectedLogoVariant(logo.id);
+                                  applyLogoMutation.mutate({
+                                    avatarUrl: currentPFP.baseImageUrl,
+                                    logoId: logo.id,
+                                    sessionId,
+                                  });
+                                }}
+                                disabled={applyLogoMutation.isPending}
+                                className={`w-12 h-12 rounded-lg border-2 transition-all flex items-center justify-center p-1 bg-[#1a1a1a] ${
+                                  selectedLogoVariant === logo.id
+                                    ? "border-yellow-400 ring-2 ring-yellow-400/30 scale-110"
+                                    : "border-gray-700 hover:border-yellow-400/50"
+                                }`}
+                                title={logo.label}
+                              >
+                                <img
+                                  src={(logo as any).thumbnail || logo.url}
+                                  alt={logo.label}
+                                  className="w-full h-full object-contain"
+                                />
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      ));
+                    })()}
+                  </div>
+                  {/* No logo option */}
+                  <div className="mt-2 pt-2 border-t border-gray-800">
+                    <button
+                      onClick={() => {
+                        setSelectedLogoVariant("none");
+                        if (currentPFP) {
+                          setCurrentPFP({
+                            ...currentPFP,
+                            imageUrl: currentPFP.baseImageUrl,
+                          });
+                        }
+                      }}
+                      className={`w-full py-1.5 rounded-lg border-2 transition-all flex items-center justify-center gap-2 bg-[#1a1a1a] ${
+                        selectedLogoVariant === "none"
+                          ? "border-yellow-400 ring-2 ring-yellow-400/30"
+                          : "border-gray-700 hover:border-yellow-400/50"
+                      }`}
+                      title="No Logo"
+                    >
+                      <span className="text-sm text-gray-500">&#8709;</span>
+                      <span className="text-[10px] font-bold uppercase text-gray-500">No Badge</span>
+                    </button>
+                  </div>
+                  {applyLogoMutation.isPending && (
+                    <div className="flex items-center justify-center gap-2 mt-2">
+                      <Loader2 className="w-3 h-3 animate-spin text-yellow-400" />
+                      <span className="text-yellow-400/80 text-xs">Applying badge...</span>
+                    </div>
+                  )}
+                </div>
+
                 <div className="flex gap-3">
                   <a
                     href={currentPFP.imageUrl}
@@ -515,13 +625,15 @@ export default function Generator() {
                     {sessionInfo.data.avatars.slice(0, 9).map((avatar) => (
                       <button
                         key={avatar.id}
-                        onClick={() =>
+                        onClick={() => {
                           setCurrentPFP({
                             imageUrl: avatar.imageUrl,
+                            baseImageUrl: avatar.imageUrl,
                             username: avatar.username || "anon",
                             style: avatar.style,
-                          })
-                        }
+                          });
+                          setSelectedLogoVariant(null);
+                        }}
                         className={`rounded-lg overflow-hidden border transition-all ${
                           currentPFP?.imageUrl === avatar.imageUrl
                             ? "border-yellow-400 ring-2 ring-yellow-400/30"
@@ -598,7 +710,7 @@ export default function Generator() {
                       Editing this avatar
                     </p>
                     <p className="text-gray-400 text-xs mt-0.5 leading-tight">
-                      Modifications applied to this exact avatar. Zcash branding preserved.
+                      Modifications applied to this exact avatar. Choose your badge after editing.
                     </p>
                   </div>
                 </div>
@@ -617,7 +729,7 @@ export default function Generator() {
                     className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none resize-none"
                   />
                   <p className="text-gray-500 text-[11px] mt-1 italic">
-                    Only face, hair, expression, hoodie, and accessory changes are allowed. The Zcash logo and background are always preserved.
+                    Only face, hair, expression, hoodie, and accessory changes are allowed. Choose your badge after editing.
                   </p>
                 </div>
 
