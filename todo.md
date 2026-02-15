@@ -124,3 +124,6 @@
 - [x] Update backend prompt builder to include selected shirt color
 - [x] Add shirtColor field to tRPC input schema
 - [ ] Test avatar generation with different shirt colors
+- [x] Ensure all site text is in English (verified - all UI text already in English)
+- [x] Update Open Graph / Twitter Card meta tags for proper link preview (title, description, image)
+- [x] Replace "Manus AI" with "Zcash PFP Generator" in link preview (OG + Twitter Card meta tags added)
