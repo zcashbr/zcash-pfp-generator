@@ -13,7 +13,7 @@ function Header() {
   const activeTab = location === "/gallery" ? "gallery" : "create";
 
   return (
-    <header className="border-b border-yellow-500/30 bg-[#0a0a0a] px-4 py-3">
+    <header className="border-b border-yellow-500/30 bg-[#0a0a0a] px-6 py-3">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <div
           className="flex items-center gap-3 cursor-pointer"
@@ -25,11 +25,11 @@ function Header() {
             className="w-11 h-11 rounded-full shadow-lg shadow-yellow-400/20"
           />
           <div>
-            <h1 className="text-xl font-black tracking-wider">
+            <h1 className="text-2xl font-black tracking-wider">
               <span className="text-yellow-400">ZCASH</span>{" "}
               <span className="text-white italic">PFP GENERATOR</span>
             </h1>
-            <p className="text-[10px] tracking-[0.3em] text-gray-500 uppercase">
+            <p className="text-xs tracking-[0.3em] text-gray-400 uppercase">
               Community Identity
             </p>
           </div>
@@ -37,20 +37,20 @@ function Header() {
         <div className="flex gap-2">
           <button
             onClick={() => setLocation("/")}
-            className={`px-5 py-2 text-sm font-bold rounded-md transition-all ${
+            className={`px-5 py-2.5 text-base font-bold rounded-md transition-all ${
               activeTab === "create"
                 ? "bg-yellow-400 text-black shadow-lg shadow-yellow-400/20"
-                : "border border-gray-700 text-gray-400 hover:border-yellow-400 hover:text-yellow-400"
+                : "border border-gray-700 text-gray-300 hover:border-yellow-400 hover:text-yellow-400"
             }`}
           >
             &#9881; GENERATOR
           </button>
           <button
             onClick={() => setLocation("/gallery")}
-            className={`px-5 py-2 text-sm font-bold rounded-md transition-all ${
+            className={`px-5 py-2.5 text-base font-bold rounded-md transition-all ${
               activeTab === "gallery"
                 ? "bg-yellow-400 text-black shadow-lg shadow-yellow-400/20"
-                : "border border-gray-700 text-gray-400 hover:border-yellow-400 hover:text-yellow-400"
+                : "border border-gray-700 text-gray-300 hover:border-yellow-400 hover:text-yellow-400"
             }`}
           >
             &#9783; LEDGER
@@ -79,7 +79,7 @@ function App() {
           <Toaster />
           <div className="min-h-screen bg-[#0a0a0a] text-white">
             <Header />
-            <main className="max-w-7xl mx-auto p-6">
+            <main className="max-w-7xl mx-auto px-6 py-4">
               <Router />
             </main>
           </div>

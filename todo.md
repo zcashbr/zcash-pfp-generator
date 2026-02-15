@@ -42,3 +42,6 @@
 - [x] Update frontend: change restriction text to reflect new rule (hoodie allowed, only logo+background protected)
 - [x] Clear all generated avatars from database (fresh start)
 - [x] Replace header logo with official Zcash logo (not the yellow square with Z)
+- [x] Design: compact layout to fit normal web page without excessive scrolling
+- [x] Design: larger, whiter, more readable fonts throughout
+- [x] Design: reduce spacing/padding between sections for tighter layout

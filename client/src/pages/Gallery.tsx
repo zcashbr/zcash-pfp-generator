@@ -20,10 +20,10 @@ export default function Gallery() {
     <div>
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-2xl font-black italic">
+          <h2 className="text-3xl font-black italic">
             <span className="text-yellow-400">Community</span> Ledger
           </h2>
-          <p className="text-gray-500 text-sm mt-1 flex items-center gap-2">
+          <p className="text-gray-400 text-base mt-1 flex items-center gap-2">
             <Users className="w-4 h-4" />
             {total} IDENTITIES MINTED
           </p>
@@ -33,12 +33,12 @@ export default function Gallery() {
       {galleryQuery.isLoading ? (
         <div className="flex items-center justify-center py-20">
           <Loader2 className="w-8 h-8 animate-spin text-yellow-400" />
-          <span className="ml-3 text-gray-500">Loading community ledger...</span>
+          <span className="ml-3 text-gray-400">Loading community ledger...</span>
         </div>
       ) : avatars.length === 0 ? (
         <div className="text-center py-20">
-          <p className="text-gray-600 text-lg">No identities minted yet.</p>
-          <p className="text-gray-700 text-sm mt-2">
+          <p className="text-gray-400 text-lg">No identities minted yet.</p>
+          <p className="text-gray-500 text-base mt-2">
             Go to Generator to create the first one.
           </p>
         </div>
@@ -70,10 +70,10 @@ export default function Gallery() {
                   </div>
                 </div>
                 <div className="p-2.5">
-                  <div className="text-center text-xs text-yellow-400 font-bold font-mono">
+                  <div className="text-center text-sm text-yellow-400 font-bold font-mono">
                     {`> ${avatar.username || "anon"}`}
                   </div>
-                  <div className="text-center text-[10px] text-gray-600 mt-0.5 uppercase">
+                  <div className="text-center text-xs text-gray-500 mt-0.5 uppercase">
                     {avatar.style} / {avatar.logo}
                   </div>
                 </div>
@@ -91,7 +91,7 @@ export default function Gallery() {
               >
                 Previous
               </button>
-              <span className="text-gray-500 text-xs">
+              <span className="text-gray-400 text-sm">
                 {offset + 1}-{Math.min(offset + limit, total)} of {total}
               </span>
               <button

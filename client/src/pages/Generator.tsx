@@ -156,12 +156,12 @@ export default function Generator() {
   const activeSteps = isEditing ? editSteps : generationSteps;
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[480px_1fr] gap-8">
+    <div className="grid grid-cols-1 lg:grid-cols-[520px_1fr] gap-6">
       {/* Controls */}
-      <div className="space-y-5">
+      <div className="space-y-3">
         {/* Archetype */}
-        <section className="rounded-xl bg-[#111] border border-gray-800 p-5">
-          <h2 className="text-yellow-400 font-black text-sm tracking-wider mb-4 flex items-center gap-2">
+        <section className="rounded-xl bg-[#111] border border-gray-800 p-4">
+          <h2 className="text-yellow-400 font-black text-base tracking-wider mb-3 flex items-center gap-2">
             <span className="text-yellow-400/60">01 //</span> ARCHETYPE
           </h2>
           <div className="grid grid-cols-2 gap-2">
@@ -171,28 +171,28 @@ export default function Generator() {
                 onClick={() =>
                   setPhysiognomy({ ...physiognomy, style: style.id })
                 }
-                className={`p-3 rounded-lg text-left text-sm transition-all ${
+                className={`p-3 rounded-lg text-left transition-all ${
                   physiognomy.style === style.id
                     ? "bg-yellow-400 text-black ring-2 ring-yellow-300"
-                    : "bg-[#1a1a1a] border border-gray-800 text-gray-300 hover:border-yellow-400/50"
+                    : "bg-[#1a1a1a] border border-gray-800 text-gray-200 hover:border-yellow-400/50"
                 }`}
               >
-                <div className="font-bold text-xs uppercase">{style.label}</div>
-                <div className="text-[11px] mt-0.5 opacity-70">{style.desc}</div>
+                <div className="font-bold text-sm uppercase">{style.label}</div>
+                <div className="text-xs mt-0.5 opacity-70">{style.desc}</div>
               </button>
             ))}
           </div>
         </section>
 
         {/* Physiognomy */}
-        <section className="rounded-xl bg-[#111] border border-gray-800 p-5">
-          <h2 className="text-yellow-400 font-black text-sm tracking-wider mb-4 flex items-center gap-2">
+        <section className="rounded-xl bg-[#111] border border-gray-800 p-4">
+          <h2 className="text-yellow-400 font-black text-base tracking-wider mb-3 flex items-center gap-2">
             <span className="text-yellow-400/60">02 //</span> PHYSIOGNOMY
           </h2>
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-gray-500 text-[10px] uppercase tracking-wider font-bold">
+                <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
                   Hair Style
                 </label>
                 <select
@@ -203,8 +203,8 @@ export default function Generator() {
                       hair: e.target.value as typeof physiognomy.hair,
                     })
                   }
-                  className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
-                >
+                  className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none">
+
                   <option value="short">Short Crop</option>
                   <option value="undercut">Undercut</option>
                   <option value="long">Long Hair</option>
@@ -215,7 +215,7 @@ export default function Generator() {
                 </select>
               </div>
               <div>
-                <label className="text-gray-500 text-[10px] uppercase tracking-wider font-bold">
+                <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
                   Facial Hair
                 </label>
                 <select
@@ -237,7 +237,7 @@ export default function Generator() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-gray-500 text-[10px] uppercase tracking-wider font-bold">
+                <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
                   Skin Tone
                 </label>
                 <select
@@ -264,10 +264,10 @@ export default function Generator() {
                       glasses: !physiognomy.glasses,
                     })
                   }
-                  className={`w-full p-2.5 rounded-lg font-bold text-sm transition-all ${
+                  className={`w-full p-2.5 rounded-lg font-bold text-base transition-all ${
                     physiognomy.glasses
                       ? "bg-white text-black"
-                      : "bg-[#1a1a1a] border border-gray-700 text-gray-400 hover:border-yellow-400/50"
+                      : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
                   }`}
                 >
                   &#128083; Glasses
@@ -278,11 +278,11 @@ export default function Generator() {
         </section>
 
         {/* Affiliation */}
-        <section className="rounded-xl bg-[#111] border border-gray-800 p-5">
-          <h2 className="text-yellow-400 font-black text-sm tracking-wider mb-4 flex items-center gap-2">
+        <section className="rounded-xl bg-[#111] border border-gray-800 p-4">
+          <h2 className="text-yellow-400 font-black text-base tracking-wider mb-3 flex items-center gap-2">
             <span className="text-yellow-400/60">03 //</span> AFFILIATION
           </h2>
-          <label className="text-gray-500 text-[10px] uppercase tracking-wider font-bold">
+          <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
             Organization Patch
           </label>
           <div className="flex flex-wrap gap-2 mt-2">
@@ -290,10 +290,10 @@ export default function Generator() {
               <button
                 key={l}
                 onClick={() => setLogo(l)}
-                className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
+                className={`px-3 py-1.5 rounded-md text-sm font-bold transition-all ${
                   logo === l
                     ? "bg-yellow-400 text-black"
-                    : "bg-[#1a1a1a] border border-gray-700 text-gray-400 hover:border-yellow-400/50"
+                    : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
                 }`}
               >
                 {l}
@@ -303,8 +303,8 @@ export default function Generator() {
         </section>
 
         {/* Username */}
-        <section className="rounded-xl bg-[#111] border border-gray-800 p-5">
-          <label className="text-gray-500 text-[10px] uppercase tracking-wider font-bold">
+        <section className="rounded-xl bg-[#111] border border-gray-800 p-4">
+          <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
             Terminal Alias
           </label>
           <input
@@ -312,20 +312,20 @@ export default function Generator() {
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             placeholder="username"
-            className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
+            className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-base mt-1 focus:border-yellow-400 focus:outline-none"
           />
         </section>
 
         {/* ===== EDIT CURRENT AVATAR SECTION ===== */}
         {/* This section only appears after an avatar has been generated AND after 3 generations */}
-        <section className="rounded-xl bg-[#111] border border-gray-800 p-5 relative overflow-hidden">
+        <section className="rounded-xl bg-[#111] border border-gray-800 p-4 relative overflow-hidden">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-yellow-400 font-black text-sm tracking-wider flex items-center gap-2">
+            <h2 className="text-yellow-400 font-black text-base tracking-wider flex items-center gap-2">
               <span className="text-yellow-400/60">04 //</span> EDIT AVATAR
             </h2>
             <div className="flex items-center gap-1.5">
               <Sparkles className={`w-3.5 h-3.5 ${canUseCustomPrompt ? "text-yellow-400" : "text-gray-600"}`} />
-              <span className={`text-[10px] font-bold uppercase tracking-wider ${canUseCustomPrompt ? "text-yellow-400" : "text-gray-600"}`}>
+              <span className={`text-xs font-bold uppercase tracking-wider ${canUseCustomPrompt ? "text-yellow-400" : "text-gray-600"}`}>
                 {canUseCustomPrompt
                   ? "UNLOCKED"
                   : `${3 - generationCount} MORE TO UNLOCK`}
@@ -344,28 +344,28 @@ export default function Generator() {
                       className="w-14 h-14 rounded-lg object-cover border border-yellow-400/30 shrink-0"
                     />
                     <div className="min-w-0">
-                      <p className="text-yellow-400 text-[10px] uppercase tracking-wider font-bold">
+                      <p className="text-yellow-400 text-xs uppercase tracking-wider font-bold">
                         Editing this avatar
                       </p>
-                      <p className="text-gray-400 text-[11px] mt-0.5">
+                      <p className="text-gray-300 text-xs mt-0.5">
                         Your modifications will be applied to this exact avatar. The character's identity, style, and Zcash branding will be preserved.
                       </p>
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-gray-500 text-[10px] uppercase tracking-wider font-bold">
+                    <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
                       Describe what to add or change
                     </label>
                     <textarea
                       value={editDescription}
                       onChange={(e) => setEditDescription(e.target.value)}
                       placeholder='e.g. "add earrings", "change hoodie to leather jacket", "add a scar on the cheek", "add a tattoo on the neck"'
-                      rows={3}
+                      rows={2}
                       maxLength={500}
-                      className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none resize-none"
+                      className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-base mt-1 focus:border-yellow-400 focus:outline-none resize-none"
                     />
-                    <p className="text-gray-600 text-[10px] mt-1.5 italic">
+                    <p className="text-gray-500 text-xs mt-1.5 italic">
                       Only face, hair, expression, hoodie, and accessory changes are allowed. The Zcash logo and background are always preserved.
                     </p>
                   </div>
@@ -373,7 +373,7 @@ export default function Generator() {
                   <button
                     onClick={editPFP}
                     disabled={loading || !editDescription.trim()}
-                    className="w-full bg-[#111] border-2 border-yellow-400 text-yellow-400 font-black py-3 rounded-xl hover:bg-yellow-400/10 disabled:opacity-40 disabled:cursor-not-allowed transition-all text-sm tracking-wider flex items-center justify-center gap-2"
+                    className="w-full bg-[#111] border-2 border-yellow-400 text-yellow-400 font-black py-3 rounded-xl hover:bg-yellow-400/10 disabled:opacity-40 disabled:cursor-not-allowed transition-all text-base tracking-wider flex items-center justify-center gap-2"
                   >
                     {isEditing ? (
                       <>
@@ -418,8 +418,8 @@ export default function Generator() {
         </section>
 
         {/* Generation Counter */}
-        <div className="flex items-center justify-between px-2">
-          <span className="text-gray-500 text-[10px] uppercase tracking-wider font-bold">
+        <div className="flex items-center justify-between px-1">
+          <span className="text-gray-400 text-xs uppercase tracking-wider font-bold">
             Identities Minted: {generationCount}
           </span>
           {sessionInfo.isLoading && (
@@ -431,7 +431,7 @@ export default function Generator() {
         <button
           onClick={generatePFP}
           disabled={loading}
-          className="w-full bg-yellow-400 text-black font-black py-3.5 rounded-xl hover:bg-yellow-300 disabled:opacity-50 transition-all text-sm tracking-wider shadow-lg shadow-yellow-400/20 flex items-center justify-center gap-2"
+          className="w-full bg-yellow-400 text-black font-black py-3.5 rounded-xl hover:bg-yellow-300 disabled:opacity-50 transition-all text-base tracking-wider shadow-lg shadow-yellow-400/20 flex items-center justify-center gap-2"
         >
           {generateMutation.isPending ? (
             <>
@@ -464,14 +464,14 @@ export default function Generator() {
                 download={`zcash-pfp-${username || "avatar"}.png`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 bg-[#111] border border-yellow-400/40 text-yellow-400 font-bold py-2.5 rounded-xl hover:bg-yellow-400/10 transition-all text-sm text-center flex items-center justify-center gap-2"
+                className="flex-1 bg-[#111] border border-yellow-400/40 text-yellow-400 font-bold py-2.5 rounded-xl hover:bg-yellow-400/10 transition-all text-base text-center flex items-center justify-center gap-2"
               >
                 <Download className="w-4 h-4" />
                 DOWNLOAD
               </a>
             </div>
             <div className="text-center">
-              <p className="text-gray-500 text-xs font-mono">
+              <p className="text-gray-400 text-sm font-mono">
                 {`> ${currentPFP.username || "anon"}`} / {currentPFP.style}
               </p>
             </div>
@@ -484,18 +484,18 @@ export default function Generator() {
               <div className="absolute inset-4 rounded-full border-2 border-yellow-400/60 animate-pulse" style={{ animationDuration: "1.5s" }} />
               <Loader2 className="absolute inset-0 m-auto w-12 h-12 text-yellow-400 animate-spin" />
             </div>
-            <p className="text-sm text-yellow-400/80 font-mono animate-pulse">
+            <p className="text-base text-yellow-400/80 font-mono animate-pulse">
               {activeSteps[stepIndex]}
             </p>
-            <p className="text-xs text-gray-600 mt-2">
+            <p className="text-sm text-gray-500 mt-2">
               AI generation may take 10-20 seconds
             </p>
           </div>
         ) : (
-          <div className="text-center text-gray-600 py-20">
-            <Camera className="w-16 h-16 mx-auto mb-4 opacity-30" />
-            <p className="text-sm">Configure your identity and hit Generate</p>
-            <p className="text-xs text-gray-700 mt-2">
+          <div className="text-center text-gray-500 py-20">
+            <Camera className="w-16 h-16 mx-auto mb-4 opacity-40" />
+            <p className="text-base text-gray-300">Configure your identity and hit Generate</p>
+            <p className="text-sm text-gray-500 mt-2">
               Each avatar is unique and AI-generated
             </p>
           </div>
@@ -504,7 +504,7 @@ export default function Generator() {
         {/* Session avatars mini gallery */}
         {sessionInfo.data?.avatars && sessionInfo.data.avatars.length > 0 && (
           <div className="mt-8 w-full max-w-[560px]">
-            <h3 className="text-gray-500 text-[10px] uppercase tracking-wider font-bold mb-3">
+            <h3 className="text-gray-400 text-xs uppercase tracking-wider font-bold mb-3">
               Your Generated Identities
             </h3>
             <div className="grid grid-cols-4 gap-2">
