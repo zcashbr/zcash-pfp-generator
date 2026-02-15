@@ -157,8 +157,8 @@ export default function Generator() {
 
   return (
     <div className="space-y-5">
-      {/* ===== ROW 1: Three configuration columns ===== */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {/* ===== ROW 1: Two configuration columns ===== */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Column 1: Archetype */}
         <section className="rounded-xl bg-[#111] border border-gray-800 p-4">
           <h2 className="text-yellow-400 font-black text-sm tracking-wider mb-3 flex items-center gap-2">
@@ -184,138 +184,118 @@ export default function Generator() {
           </div>
         </section>
 
-        {/* Column 2: Physiognomy */}
+        {/* Column 2: Physiognomy + Terminal Alias */}
         <section className="rounded-xl bg-[#111] border border-gray-800 p-4">
           <h2 className="text-yellow-400 font-black text-sm tracking-wider mb-3 flex items-center gap-2">
             <span className="text-yellow-400/60">02 //</span> PHYSIOGNOMY
           </h2>
           <div className="space-y-3">
-            <div>
-              <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-                Hair Style
-              </label>
-              <select
-                value={physiognomy.hair}
-                onChange={(e) =>
-                  setPhysiognomy({
-                    ...physiognomy,
-                    hair: e.target.value as typeof physiognomy.hair,
-                  })
-                }
-                className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
-              >
-                <option value="short">Short Crop</option>
-                <option value="undercut">Undercut</option>
-                <option value="long">Long Hair</option>
-                <option value="bald">Bald / Shaved</option>
-                <option value="dreadlocks">Dreadlocks</option>
-                <option value="mohawk">Cyber Mohawk</option>
-                <option value="bob">Bob Cut</option>
-              </select>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
+                  Hair Style
+                </label>
+                <select
+                  value={physiognomy.hair}
+                  onChange={(e) =>
+                    setPhysiognomy({
+                      ...physiognomy,
+                      hair: e.target.value as typeof physiognomy.hair,
+                    })
+                  }
+                  className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
+                >
+                  <option value="short">Short Crop</option>
+                  <option value="undercut">Undercut</option>
+                  <option value="long">Long Hair</option>
+                  <option value="bald">Bald / Shaved</option>
+                  <option value="dreadlocks">Dreadlocks</option>
+                  <option value="mohawk">Cyber Mohawk</option>
+                  <option value="bob">Bob Cut</option>
+                </select>
+              </div>
+              <div>
+                <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
+                  Facial Hair
+                </label>
+                <select
+                  value={physiognomy.beard}
+                  onChange={(e) =>
+                    setPhysiognomy({
+                      ...physiognomy,
+                      beard: e.target.value as typeof physiognomy.beard,
+                    })
+                  }
+                  className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
+                >
+                  <option value="none">Clean Shaven</option>
+                  <option value="stubble">Heavy Stubble</option>
+                  <option value="beard">Full Beard</option>
+                  <option value="mustache">Mustache</option>
+                </select>
+              </div>
             </div>
-            <div>
-              <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-                Facial Hair
-              </label>
-              <select
-                value={physiognomy.beard}
-                onChange={(e) =>
-                  setPhysiognomy({
-                    ...physiognomy,
-                    beard: e.target.value as typeof physiognomy.beard,
-                  })
-                }
-                className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
-              >
-                <option value="none">Clean Shaven</option>
-                <option value="stubble">Heavy Stubble</option>
-                <option value="beard">Full Beard</option>
-                <option value="mustache">Mustache</option>
-              </select>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
+                  Skin Tone
+                </label>
+                <select
+                  value={physiognomy.skinTone}
+                  onChange={(e) =>
+                    setPhysiognomy({
+                      ...physiognomy,
+                      skinTone: e.target.value as typeof physiognomy.skinTone,
+                    })
+                  }
+                  className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
+                >
+                  <option value="light">Light</option>
+                  <option value="medium">Medium</option>
+                  <option value="dark">Dark</option>
+                  <option value="pale">Pale</option>
+                </select>
+              </div>
+              <div className="flex items-end">
+                <button
+                  onClick={() =>
+                    setPhysiognomy({
+                      ...physiognomy,
+                      glasses: !physiognomy.glasses,
+                    })
+                  }
+                  className={`w-full p-2.5 rounded-lg font-bold text-sm transition-all ${
+                    physiognomy.glasses
+                      ? "bg-white text-black"
+                      : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
+                  }`}
+                >
+                  &#128083; Glasses
+                </button>
+              </div>
             </div>
-            <div>
+
+            {/* Terminal Alias */}
+            <div className="pt-3 border-t border-gray-800">
               <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-                Skin Tone
+                Terminal Alias
               </label>
-              <select
-                value={physiognomy.skinTone}
-                onChange={(e) =>
-                  setPhysiognomy({
-                    ...physiognomy,
-                    skinTone: e.target.value as typeof physiognomy.skinTone,
-                  })
-                }
-                className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
-              >
-                <option value="light">Light</option>
-                <option value="medium">Medium</option>
-                <option value="dark">Dark</option>
-                <option value="pale">Pale</option>
-              </select>
+              <div className="flex gap-3 mt-1 items-center">
+                <input
+                  type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="username"
+                  className="flex-1 bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm focus:border-yellow-400 focus:outline-none"
+                />
+                <span className="text-gray-500 text-xs uppercase tracking-wider font-bold whitespace-nowrap">
+                  Minted: {generationCount}
+                  {sessionInfo.isLoading && (
+                    <Loader2 className="w-3 h-3 animate-spin text-gray-500 inline ml-1" />
+                  )}
+                </span>
+              </div>
             </div>
-            <button
-              onClick={() =>
-                setPhysiognomy({
-                  ...physiognomy,
-                  glasses: !physiognomy.glasses,
-                })
-              }
-              className={`w-full p-2.5 rounded-lg font-bold text-sm transition-all ${
-                physiognomy.glasses
-                  ? "bg-white text-black"
-                  : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
-              }`}
-            >
-              &#128083; Glasses
-            </button>
-          </div>
-        </section>
-
-        {/* Column 3: Affiliation + Username */}
-        <section className="rounded-xl bg-[#111] border border-gray-800 p-4">
-          <h2 className="text-yellow-400 font-black text-sm tracking-wider mb-3 flex items-center gap-2">
-            <span className="text-yellow-400/60">03 //</span> AFFILIATION
-          </h2>
-          <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-            Organization Patch
-          </label>
-          <div className="flex flex-wrap gap-1.5 mt-2">
-            {LOGOS.map((l) => (
-              <button
-                key={l}
-                onClick={() => setLogo(l)}
-                className={`px-3 py-1.5 rounded-md text-sm font-bold transition-all ${
-                  logo === l
-                    ? "bg-yellow-400 text-black"
-                    : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
-                }`}
-              >
-                {l}
-              </button>
-            ))}
-          </div>
-
-          <div className="mt-4 pt-4 border-t border-gray-800">
-            <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-              Terminal Alias
-            </label>
-            <input
-              type="text"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              placeholder="username"
-              className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
-            />
-          </div>
-
-          {/* Generation Counter */}
-          <div className="mt-4 pt-4 border-t border-gray-800 flex items-center justify-between">
-            <span className="text-gray-400 text-xs uppercase tracking-wider font-bold">
-              Minted: {generationCount}
-            </span>
-            {sessionInfo.isLoading && (
-              <Loader2 className="w-3 h-3 animate-spin text-gray-500" />
-            )}
           </div>
         </section>
       </div>

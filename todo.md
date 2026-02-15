@@ -49,3 +49,5 @@
 - [x] UX/UI: Avatar result + Generate button centered below the 3 columns
 - [x] UX/UI: Edit Avatar section at the bottom, full width
 - [x] UX/UI: Natural top-to-bottom flow: configure → generate → view → edit
+- [x] Remove 03 // AFFILIATION section from Generator page
+- [x] Adjust layout to 2 columns (Archetype + Physiognomy) with Terminal Alias relocated
