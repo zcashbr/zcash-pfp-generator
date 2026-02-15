@@ -1,0 +1,442 @@
+import { useState, useCallback, useEffect, useMemo } from "react";
+import { trpc } from "@/lib/trpc";
+import { Camera, Download, Loader2, Sparkles, Zap } from "lucide-react";
+import { toast } from "sonner";
+
+// --- CONFIGURATION & CONSTANTS ---
+const AVATAR_STYLES = [
+  { id: "cyberpunk" as const, label: "Cypherpunk", desc: "High-tech low-life aesthetic. Privacy first." },
+  { id: "dev" as const, label: "Core Dev", desc: "Minimalist, hoodie-focused, pragmatic." },
+  { id: "activist" as const, label: "Activist", desc: "Bold, outspoken, street-art vibe." },
+  { id: "node" as const, label: "Node Operator", desc: "Industrial, hardware-focused, gritty." },
+  { id: "maxi" as const, label: "Zcash Maxi", desc: "Clean, corporate, sharp look." },
+];
+
+const LOGOS = [
+  "Core",
+  "Foundation",
+  "Shielded Labs",
+  "Zashi",
+  "ZecHub",
+  "Brasil",
+  "Free2z",
+];
+
+// Generate a persistent session ID
+function getSessionId(): string {
+  let sid = localStorage.getItem("zcash-pfp-session-id");
+  if (!sid) {
+    sid = crypto.randomUUID();
+    localStorage.setItem("zcash-pfp-session-id", sid);
+  }
+  return sid;
+}
+
+export default function Generator() {
+  const [sessionId] = useState(getSessionId);
+
+  const [physiognomy, setPhysiognomy] = useState({
+    style: "cyberpunk" as "cyberpunk" | "dev" | "activist" | "node" | "maxi",
+    hair: "short" as "short" | "undercut" | "long" | "bald" | "dreadlocks" | "mohawk" | "bob",
+    beard: "none" as "none" | "stubble" | "beard" | "mustache",
+    skinTone: "medium" as "light" | "medium" | "dark" | "pale",
+    glasses: false,
+  });
+  const [logo, setLogo] = useState("Core");
+  const [username, setUsername] = useState("");
+  const [customPrompt, setCustomPrompt] = useState("");
+  const [currentPFP, setCurrentPFP] = useState<{
+    imageUrl: string;
+    username: string;
+    style: string;
+  } | null>(null);
+
+  // Get session info (generation count)
+  const sessionInfo = trpc.avatar.getSessionInfo.useQuery(
+    { sessionId },
+    { refetchOnWindowFocus: false }
+  );
+
+  const generationCount = sessionInfo.data?.generationCount ?? 0;
+  const canUseCustomPrompt = generationCount >= 3;
+
+  // Generate mutation
+  const generateMutation = trpc.avatar.generate.useMutation({
+    onSuccess: (data) => {
+      setCurrentPFP({
+        imageUrl: data.avatar.imageUrl,
+        username: data.avatar.username || "anon",
+        style: data.avatar.style,
+      });
+      sessionInfo.refetch();
+      toast.success("Identity generated successfully!");
+    },
+    onError: (error) => {
+      console.error("Generation error:", error);
+      toast.error("Error generating identity. Please try again.");
+    },
+  });
+
+  const loading = generateMutation.isPending;
+
+  const generatePFP = useCallback(() => {
+    generateMutation.mutate({
+      sessionId,
+      username: username || undefined,
+      style: physiognomy.style,
+      hair: physiognomy.hair,
+      beard: physiognomy.beard,
+      skinTone: physiognomy.skinTone,
+      glasses: physiognomy.glasses,
+      logo,
+      customPrompt: canUseCustomPrompt && customPrompt ? customPrompt : undefined,
+    });
+  }, [sessionId, username, physiognomy, logo, customPrompt, canUseCustomPrompt, generateMutation]);
+
+  const generationSteps = [
+    "Initializing Neural Network...",
+    "Analyzing Biometric Parameters...",
+    "Generating Unique Identity...",
+    "Minting Avatar to Blockchain...",
+  ];
+  const [stepIndex, setStepIndex] = useState(0);
+
+  useEffect(() => {
+    if (!loading) {
+      setStepIndex(0);
+      return;
+    }
+    const interval = setInterval(() => {
+      setStepIndex((prev) => (prev + 1) % generationSteps.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [loading]);
+
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-[480px_1fr] gap-8">
+      {/* Controls */}
+      <div className="space-y-5">
+        {/* Archetype */}
+        <section className="rounded-xl bg-[#111] border border-gray-800 p-5">
+          <h2 className="text-yellow-400 font-black text-sm tracking-wider mb-4 flex items-center gap-2">
+            <span className="text-yellow-400/60">01 //</span> ARCHETYPE
+          </h2>
+          <div className="grid grid-cols-2 gap-2">
+            {AVATAR_STYLES.map((style) => (
+              <button
+                key={style.id}
+                onClick={() =>
+                  setPhysiognomy({ ...physiognomy, style: style.id })
+                }
+                className={`p-3 rounded-lg text-left text-sm transition-all ${
+                  physiognomy.style === style.id
+                    ? "bg-yellow-400 text-black ring-2 ring-yellow-300"
+                    : "bg-[#1a1a1a] border border-gray-800 text-gray-300 hover:border-yellow-400/50"
+                }`}
+              >
+                <div className="font-bold text-xs uppercase">{style.label}</div>
+                <div className="text-[11px] mt-0.5 opacity-70">{style.desc}</div>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* Physiognomy */}
+        <section className="rounded-xl bg-[#111] border border-gray-800 p-5">
+          <h2 className="text-yellow-400 font-black text-sm tracking-wider mb-4 flex items-center gap-2">
+            <span className="text-yellow-400/60">02 //</span> PHYSIOGNOMY
+          </h2>
+          <div className="space-y-3">
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-gray-500 text-[10px] uppercase tracking-wider font-bold">
+                  Hair Style
+                </label>
+                <select
+                  value={physiognomy.hair}
+                  onChange={(e) =>
+                    setPhysiognomy({
+                      ...physiognomy,
+                      hair: e.target.value as typeof physiognomy.hair,
+                    })
+                  }
+                  className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
+                >
+                  <option value="short">Short Crop</option>
+                  <option value="undercut">Undercut</option>
+                  <option value="long">Long Hair</option>
+                  <option value="bald">Bald / Shaved</option>
+                  <option value="dreadlocks">Dreadlocks</option>
+                  <option value="mohawk">Cyber Mohawk</option>
+                  <option value="bob">Bob Cut</option>
+                </select>
+              </div>
+              <div>
+                <label className="text-gray-500 text-[10px] uppercase tracking-wider font-bold">
+                  Facial Hair
+                </label>
+                <select
+                  value={physiognomy.beard}
+                  onChange={(e) =>
+                    setPhysiognomy({
+                      ...physiognomy,
+                      beard: e.target.value as typeof physiognomy.beard,
+                    })
+                  }
+                  className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
+                >
+                  <option value="none">Clean Shaven</option>
+                  <option value="stubble">Heavy Stubble</option>
+                  <option value="beard">Full Beard</option>
+                  <option value="mustache">Mustache</option>
+                </select>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-gray-500 text-[10px] uppercase tracking-wider font-bold">
+                  Skin Tone
+                </label>
+                <select
+                  value={physiognomy.skinTone}
+                  onChange={(e) =>
+                    setPhysiognomy({
+                      ...physiognomy,
+                      skinTone: e.target.value as typeof physiognomy.skinTone,
+                    })
+                  }
+                  className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
+                >
+                  <option value="light">Light</option>
+                  <option value="medium">Medium</option>
+                  <option value="dark">Dark</option>
+                  <option value="pale">Pale</option>
+                </select>
+              </div>
+              <div className="flex items-end">
+                <button
+                  onClick={() =>
+                    setPhysiognomy({
+                      ...physiognomy,
+                      glasses: !physiognomy.glasses,
+                    })
+                  }
+                  className={`w-full p-2.5 rounded-lg font-bold text-sm transition-all ${
+                    physiognomy.glasses
+                      ? "bg-white text-black"
+                      : "bg-[#1a1a1a] border border-gray-700 text-gray-400 hover:border-yellow-400/50"
+                  }`}
+                >
+                  &#128083; Glasses
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Affiliation */}
+        <section className="rounded-xl bg-[#111] border border-gray-800 p-5">
+          <h2 className="text-yellow-400 font-black text-sm tracking-wider mb-4 flex items-center gap-2">
+            <span className="text-yellow-400/60">03 //</span> AFFILIATION
+          </h2>
+          <label className="text-gray-500 text-[10px] uppercase tracking-wider font-bold">
+            Organization Patch
+          </label>
+          <div className="flex flex-wrap gap-2 mt-2">
+            {LOGOS.map((l) => (
+              <button
+                key={l}
+                onClick={() => setLogo(l)}
+                className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
+                  logo === l
+                    ? "bg-yellow-400 text-black"
+                    : "bg-[#1a1a1a] border border-gray-700 text-gray-400 hover:border-yellow-400/50"
+                }`}
+              >
+                {l}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* Username */}
+        <section className="rounded-xl bg-[#111] border border-gray-800 p-5">
+          <label className="text-gray-500 text-[10px] uppercase tracking-wider font-bold">
+            Terminal Alias
+          </label>
+          <input
+            type="text"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            placeholder="username"
+            className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
+          />
+        </section>
+
+        {/* Custom Prompt (unlocked after 3 generations) */}
+        <section className="rounded-xl bg-[#111] border border-gray-800 p-5 relative overflow-hidden">
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="text-yellow-400 font-black text-sm tracking-wider flex items-center gap-2">
+              <span className="text-yellow-400/60">04 //</span> CUSTOM MODS
+            </h2>
+            <div className="flex items-center gap-1.5">
+              <Sparkles className={`w-3.5 h-3.5 ${canUseCustomPrompt ? "text-yellow-400" : "text-gray-600"}`} />
+              <span className={`text-[10px] font-bold uppercase tracking-wider ${canUseCustomPrompt ? "text-yellow-400" : "text-gray-600"}`}>
+                {canUseCustomPrompt
+                  ? "UNLOCKED"
+                  : `${3 - generationCount} MORE TO UNLOCK`}
+              </span>
+            </div>
+          </div>
+
+          {canUseCustomPrompt ? (
+            <>
+              <label className="text-gray-500 text-[10px] uppercase tracking-wider font-bold">
+                Describe modifications
+              </label>
+              <textarea
+                value={customPrompt}
+                onChange={(e) => setCustomPrompt(e.target.value)}
+                placeholder='e.g. "add an earring", "shorter hair", "cybernetic eye implant"'
+                rows={3}
+                className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none resize-none"
+              />
+            </>
+          ) : (
+            <div className="text-center py-3">
+              <div className="flex justify-center gap-1 mb-2">
+                {[0, 1, 2].map((i) => (
+                  <div
+                    key={i}
+                    className={`w-8 h-1.5 rounded-full transition-all ${
+                      i < generationCount
+                        ? "bg-yellow-400"
+                        : "bg-gray-700"
+                    }`}
+                  />
+                ))}
+              </div>
+              <p className="text-gray-500 text-xs">
+                Generate {3 - generationCount} more avatar{3 - generationCount !== 1 ? "s" : ""} to unlock custom text modifications
+              </p>
+            </div>
+          )}
+        </section>
+
+        {/* Generation Counter */}
+        <div className="flex items-center justify-between px-2">
+          <span className="text-gray-500 text-[10px] uppercase tracking-wider font-bold">
+            Identities Minted: {generationCount}
+          </span>
+          {sessionInfo.isLoading && (
+            <Loader2 className="w-3 h-3 animate-spin text-gray-500" />
+          )}
+        </div>
+
+        {/* Generate Button */}
+        <button
+          onClick={generatePFP}
+          disabled={loading}
+          className="w-full bg-yellow-400 text-black font-black py-3.5 rounded-xl hover:bg-yellow-300 disabled:opacity-50 transition-all text-sm tracking-wider shadow-lg shadow-yellow-400/20 flex items-center justify-center gap-2"
+        >
+          {loading ? (
+            <>
+              <Loader2 className="w-4 h-4 animate-spin" />
+              <span>{generationSteps[stepIndex]}</span>
+            </>
+          ) : (
+            <>
+              <Zap className="w-4 h-4" />
+              <span>GENERATE IDENTITY</span>
+            </>
+          )}
+        </button>
+      </div>
+
+      {/* Avatar Preview */}
+      <div className="flex flex-col items-center justify-start lg:sticky lg:top-6">
+        {currentPFP ? (
+          <div className="space-y-4 w-full max-w-[560px]">
+            <div className="rounded-2xl overflow-hidden bg-black border-2 border-yellow-400/30 shadow-2xl shadow-yellow-400/10">
+              <img
+                src={currentPFP.imageUrl}
+                alt="Generated Avatar"
+                className="w-full"
+              />
+            </div>
+            <div className="flex gap-3">
+              <a
+                href={currentPFP.imageUrl}
+                download={`zcash-pfp-${username || "avatar"}.png`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 bg-[#111] border border-yellow-400/40 text-yellow-400 font-bold py-2.5 rounded-xl hover:bg-yellow-400/10 transition-all text-sm text-center flex items-center justify-center gap-2"
+              >
+                <Download className="w-4 h-4" />
+                DOWNLOAD
+              </a>
+            </div>
+            <div className="text-center">
+              <p className="text-gray-500 text-xs font-mono">
+                {`> ${currentPFP.username || "anon"}`} / {currentPFP.style}
+              </p>
+            </div>
+          </div>
+        ) : loading ? (
+          <div className="text-center text-gray-500 py-20">
+            <div className="relative w-32 h-32 mx-auto mb-6">
+              <div className="absolute inset-0 rounded-full border-2 border-yellow-400/20 animate-pulse" />
+              <div className="absolute inset-2 rounded-full border-2 border-yellow-400/40 animate-ping" style={{ animationDuration: "2s" }} />
+              <div className="absolute inset-4 rounded-full border-2 border-yellow-400/60 animate-pulse" style={{ animationDuration: "1.5s" }} />
+              <Loader2 className="absolute inset-0 m-auto w-12 h-12 text-yellow-400 animate-spin" />
+            </div>
+            <p className="text-sm text-yellow-400/80 font-mono animate-pulse">
+              {generationSteps[stepIndex]}
+            </p>
+            <p className="text-xs text-gray-600 mt-2">
+              AI generation may take 10-20 seconds
+            </p>
+          </div>
+        ) : (
+          <div className="text-center text-gray-600 py-20">
+            <Camera className="w-16 h-16 mx-auto mb-4 opacity-30" />
+            <p className="text-sm">Configure your identity and hit Generate</p>
+            <p className="text-xs text-gray-700 mt-2">
+              Each avatar is unique and AI-generated
+            </p>
+          </div>
+        )}
+
+        {/* Session avatars mini gallery */}
+        {sessionInfo.data?.avatars && sessionInfo.data.avatars.length > 0 && (
+          <div className="mt-8 w-full max-w-[560px]">
+            <h3 className="text-gray-500 text-[10px] uppercase tracking-wider font-bold mb-3">
+              Your Generated Identities
+            </h3>
+            <div className="grid grid-cols-4 gap-2">
+              {sessionInfo.data.avatars.slice(0, 8).map((avatar) => (
+                <button
+                  key={avatar.id}
+                  onClick={() =>
+                    setCurrentPFP({
+                      imageUrl: avatar.imageUrl,
+                      username: avatar.username || "anon",
+                      style: avatar.style,
+                    })
+                  }
+                  className="rounded-lg overflow-hidden border border-gray-800 hover:border-yellow-400/50 transition-all"
+                >
+                  <img
+                    src={avatar.imageUrl}
+                    alt={avatar.username || "avatar"}
+                    className="w-full aspect-square object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

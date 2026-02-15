@@ -1,0 +1,29 @@
+# Project TODO
+
+- [x] Basic homepage layout with Zcash PFP Generator
+- [x] Navigation menu (Generator / Ledger tabs)
+- [x] Archetype selection (5 styles)
+- [x] Physiognomy controls (hair, beard, skin tone, glasses)
+- [x] Affiliation selection (organization patches)
+- [x] Username input
+- [x] Pre-generated AI avatars (10 original)
+- [x] Avatar matching algorithm
+- [x] Remove duplicate Z logo overlay
+- [x] Generate 20 more avatar variations
+- [x] Upgrade project to full-stack (web-db-user)
+- [x] Create database schema for avatars table
+- [x] Apply database migration
+- [x] Implement db.ts helpers for avatar CRUD operations
+- [x] Implement tRPC procedures for avatar generation (server/routers.ts)
+- [x] Build AI prompt construction from user filters
+- [x] Integrate generateImage API for unique avatar creation
+- [x] Store generated avatars in S3 with unique hash
+- [x] Track generation count per session for custom prompt unlock
+- [x] Restore and update App.tsx with tRPC integration and routing
+- [x] Create Generator page with filter controls and tRPC mutations
+- [x] Create Gallery page showing all community avatars
+- [x] After 3 generations, show custom prompt field for specific alterations
+- [x] Ensure each avatar is unique and never repeats
+- [x] Implement download functionality for generated avatars
+- [x] Write vitest tests for avatar generation endpoint
+- [x] Verify complete flow: generate 3 avatars, then use custom text

@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE `avatars` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`sessionId` varchar(128) NOT NULL,\n\t`userId` int,\n\t`username` varchar(128),\n\t`style` varchar(32) NOT NULL,\n\t`hair` varchar(32) NOT NULL,\n\t`beard` varchar(32) NOT NULL,\n\t`skinTone` varchar(32) NOT NULL,\n\t`glasses` int NOT NULL DEFAULT 0,\n\t`logo` varchar(64) NOT NULL,\n\t`customPrompt` text,\n\t`referenceUrl` text,\n\t`imageUrl` text NOT NULL,\n\t`avatarHash` varchar(128) NOT NULL,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\tCONSTRAINT `avatars_id` PRIMARY KEY(`id`),\n\tCONSTRAINT `avatars_avatarHash_unique` UNIQUE(`avatarHash`)\n);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway04.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2vzTDsfUBuj8BGH.root --database hVfx5jJpHpsbbdxYXBTkjQ --execute CREATE TABLE `avatars` (\n\t`id` int AUTO_INCREMENT NOT NULL,\n\t`sessionId` varchar(128) NOT NULL,\n\t`userId` int,\n\t`username` varchar(128),\n\t`style` varchar(32) NOT NULL,\n\t`hair` varchar(32) NOT NULL,\n\t`beard` varchar(32) NOT NULL,\n\t`skinTone` varchar(32) NOT NULL,\n\t`glasses` int NOT NULL DEFAULT 0,\n\t`logo` varchar(64) NOT NULL,\n\t`customPrompt` text,\n\t`referenceUrl` text,\n\t`imageUrl` text NOT NULL,\n\t`avatarHash` varchar(128) NOT NULL,\n\t`createdAt` timestamp NOT NULL DEFAULT (now()),\n\tCONSTRAINT `avatars_id` PRIMARY KEY(`id`),\n\tCONSTRAINT `avatars_avatarHash_unique` UNIQUE(`avatarHash`)\n);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 222
+}
