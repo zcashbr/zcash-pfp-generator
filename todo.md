@@ -94,3 +94,8 @@
 - [x] Update logoComposite.ts with full logo catalog organized by organization
 - [x] Redesign logo picker UI to show all organization logos with thumbnails
 - [x] Test composite with multiple different logos
+- [x] Convert Free2z logo from JPG to PNG (transparent bg)
+- [x] Move badge position to lower-right chest area
+- [x] Redesign logo picker: all logos side by side below avatar, no scroll
+- [x] Expert-level design polish for logo picker section
+- [x] Ensure all logos are PNG format

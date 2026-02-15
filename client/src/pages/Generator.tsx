@@ -503,123 +503,38 @@ export default function Generator() {
       {/* ===== ROW 3: Avatar Result ===== */}
       <div className="flex justify-center">
         {currentPFP ? (
-          <div className="w-full max-w-2xl">
-            <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr] gap-6 items-start">
-              {/* Avatar Image */}
-              <div className="space-y-3">
-                <div className="rounded-2xl overflow-hidden bg-black border-2 border-yellow-400/30 shadow-2xl shadow-yellow-400/10">
+          <div className="w-full max-w-4xl">
+            {/* Avatar + Mini Gallery Row */}
+            <div className="flex flex-col md:flex-row gap-6 items-start justify-center">
+              {/* Main Avatar */}
+              <div className="w-full md:w-[360px] shrink-0">
+                <div className="rounded-2xl overflow-hidden bg-black border-2 border-yellow-400/30 shadow-2xl shadow-yellow-400/10 relative group">
                   <img
                     src={currentPFP.imageUrl}
                     alt="Generated Avatar"
                     className="w-full"
                   />
-                </div>
-                {/* Logo Picker */}
-                <div className="rounded-xl bg-[#0d0d0d] border border-gray-800 p-3">
-                  <h3 className="text-yellow-400 font-black text-xs tracking-wider mb-2 flex items-center gap-2">
-                    <Stamp className="w-3.5 h-3.5" />
-                    CHOOSE YOUR BADGE
-                  </h3>
-                  <div className="space-y-2 max-h-[280px] overflow-y-auto pr-1 custom-scrollbar">
-                    {(() => {
-                      // Group logos by organization
-                      const logos = brandmarksQuery.data || [];
-                      const groups: Record<string, typeof logos> = {};
-                      for (const logo of logos) {
-                        const g = (logo as any).group || "Other";
-                        if (!groups[g]) groups[g] = [];
-                        groups[g].push(logo);
-                      }
-                      return Object.entries(groups).map(([groupName, groupLogos]) => (
-                        <div key={groupName}>
-                          <p className="text-gray-500 text-[9px] uppercase tracking-wider font-bold mb-1">{groupName}</p>
-                          <div className="flex flex-wrap gap-1.5 mb-2">
-                            {groupLogos.map((logo) => (
-                              <button
-                                key={logo.id}
-                                onClick={() => {
-                                  setSelectedLogoVariant(logo.id);
-                                  applyLogoMutation.mutate({
-                                    avatarUrl: currentPFP.baseImageUrl,
-                                    logoId: logo.id,
-                                    sessionId,
-                                  });
-                                }}
-                                disabled={applyLogoMutation.isPending}
-                                className={`w-12 h-12 rounded-lg border-2 transition-all flex items-center justify-center p-1 bg-[#1a1a1a] ${
-                                  selectedLogoVariant === logo.id
-                                    ? "border-yellow-400 ring-2 ring-yellow-400/30 scale-110"
-                                    : "border-gray-700 hover:border-yellow-400/50"
-                                }`}
-                                title={logo.label}
-                              >
-                                <img
-                                  src={(logo as any).thumbnail || logo.url}
-                                  alt={logo.label}
-                                  className="w-full h-full object-contain"
-                                />
-                              </button>
-                            ))}
-                          </div>
-                        </div>
-                      ));
-                    })()}
-                  </div>
-                  {/* No logo option */}
-                  <div className="mt-2 pt-2 border-t border-gray-800">
-                    <button
-                      onClick={() => {
-                        setSelectedLogoVariant("none");
-                        if (currentPFP) {
-                          setCurrentPFP({
-                            ...currentPFP,
-                            imageUrl: currentPFP.baseImageUrl,
-                          });
-                        }
-                      }}
-                      className={`w-full py-1.5 rounded-lg border-2 transition-all flex items-center justify-center gap-2 bg-[#1a1a1a] ${
-                        selectedLogoVariant === "none"
-                          ? "border-yellow-400 ring-2 ring-yellow-400/30"
-                          : "border-gray-700 hover:border-yellow-400/50"
-                      }`}
-                      title="No Logo"
-                    >
-                      <span className="text-sm text-gray-500">&#8709;</span>
-                      <span className="text-[10px] font-bold uppercase text-gray-500">No Badge</span>
-                    </button>
-                  </div>
                   {applyLogoMutation.isPending && (
-                    <div className="flex items-center justify-center gap-2 mt-2">
-                      <Loader2 className="w-3 h-3 animate-spin text-yellow-400" />
-                      <span className="text-yellow-400/80 text-xs">Applying badge...</span>
+                    <div className="absolute inset-0 bg-black/60 flex items-center justify-center backdrop-blur-sm">
+                      <div className="flex flex-col items-center gap-2">
+                        <Loader2 className="w-8 h-8 animate-spin text-yellow-400" />
+                        <span className="text-yellow-400 text-xs font-bold tracking-wider">APPLYING BADGE...</span>
+                      </div>
                     </div>
                   )}
                 </div>
-
-                <div className="flex gap-3">
-                  <a
-                    href={currentPFP.imageUrl}
-                    download={`zcash-pfp-${username || "avatar"}.png`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 bg-[#111] border border-yellow-400/40 text-yellow-400 font-bold py-2.5 rounded-xl hover:bg-yellow-400/10 transition-all text-sm text-center flex items-center justify-center gap-2"
-                  >
-                    <Download className="w-4 h-4" />
-                    DOWNLOAD
-                  </a>
-                </div>
-                <div className="text-center">
+                <div className="text-center mt-2">
                   <p className="text-gray-400 text-sm font-mono">
                     {`> ${currentPFP.username || "anon"}`} / {currentPFP.style}
                   </p>
                 </div>
               </div>
 
-              {/* Session avatars mini gallery */}
+              {/* Mini Gallery */}
               {sessionInfo.data?.avatars && sessionInfo.data.avatars.length > 0 && (
-                <div>
+                <div className="flex-1 min-w-0">
                   <h3 className="text-gray-400 text-xs uppercase tracking-wider font-bold mb-3">
-                    Your Generated Identities
+                    Your Identities
                   </h3>
                   <div className="grid grid-cols-3 gap-2">
                     {sessionInfo.data.avatars.slice(0, 9).map((avatar) => (
@@ -634,9 +549,9 @@ export default function Generator() {
                           });
                           setSelectedLogoVariant(null);
                         }}
-                        className={`rounded-lg overflow-hidden border transition-all ${
-                          currentPFP?.imageUrl === avatar.imageUrl
-                            ? "border-yellow-400 ring-2 ring-yellow-400/30"
+                        className={`rounded-lg overflow-hidden border-2 transition-all ${
+                          currentPFP?.baseImageUrl === avatar.imageUrl
+                            ? "border-yellow-400 ring-2 ring-yellow-400/30 scale-[1.02]"
                             : "border-gray-800 hover:border-yellow-400/50"
                         }`}
                       >
@@ -650,6 +565,89 @@ export default function Generator() {
                   </div>
                 </div>
               )}
+            </div>
+
+            {/* ── Logo Picker: All logos side by side, no scroll ── */}
+            <div className="mt-5 rounded-xl bg-[#0a0a0a] border border-gray-800/60 p-4">
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="text-yellow-400 font-black text-xs tracking-wider flex items-center gap-2">
+                  <Stamp className="w-3.5 h-3.5" />
+                  CHOOSE YOUR BADGE
+                </h3>
+                {selectedLogoVariant && selectedLogoVariant !== "none" && (
+                  <span className="text-yellow-400/60 text-[10px] font-bold uppercase tracking-wider">
+                    {(brandmarksQuery.data || []).find(l => l.id === selectedLogoVariant)?.label || selectedLogoVariant}
+                  </span>
+                )}
+              </div>
+
+              {/* All logos in a single flex-wrap row */}
+              <div className="flex flex-wrap items-center gap-2">
+                {(brandmarksQuery.data || []).map((logo) => (
+                  <button
+                    key={logo.id}
+                    onClick={() => {
+                      setSelectedLogoVariant(logo.id);
+                      applyLogoMutation.mutate({
+                        avatarUrl: currentPFP.baseImageUrl,
+                        logoId: logo.id,
+                        sessionId,
+                      });
+                    }}
+                    disabled={applyLogoMutation.isPending}
+                    className={`group/logo relative w-11 h-11 rounded-lg border-2 transition-all duration-200 flex items-center justify-center p-1.5 ${
+                      selectedLogoVariant === logo.id
+                        ? "border-yellow-400 bg-yellow-400/10 ring-1 ring-yellow-400/40 scale-110 z-10"
+                        : "border-gray-700/50 bg-[#141414] hover:border-gray-500 hover:bg-[#1a1a1a] hover:scale-105"
+                    }`}
+                    title={logo.label}
+                  >
+                    <img
+                      src={(logo as any).thumbnail || logo.url}
+                      alt={logo.label}
+                      className="w-full h-full object-contain drop-shadow-sm"
+                    />
+                  </button>
+                ))}
+
+                {/* Divider */}
+                <div className="w-px h-8 bg-gray-700/50 mx-1" />
+
+                {/* No Badge option */}
+                <button
+                  onClick={() => {
+                    setSelectedLogoVariant("none");
+                    if (currentPFP) {
+                      setCurrentPFP({
+                        ...currentPFP,
+                        imageUrl: currentPFP.baseImageUrl,
+                      });
+                    }
+                  }}
+                  className={`w-11 h-11 rounded-lg border-2 transition-all duration-200 flex items-center justify-center ${
+                    selectedLogoVariant === "none"
+                      ? "border-yellow-400 bg-yellow-400/10 ring-1 ring-yellow-400/40 scale-110"
+                      : "border-gray-700/50 bg-[#141414] hover:border-gray-500 hover:bg-[#1a1a1a] hover:scale-105"
+                  }`}
+                  title="No Badge"
+                >
+                  <span className="text-gray-500 text-lg leading-none">&#8709;</span>
+                </button>
+              </div>
+            </div>
+
+            {/* ── Download Button ── */}
+            <div className="mt-4">
+              <a
+                href={currentPFP.imageUrl}
+                download={`zcash-pfp-${username || "avatar"}.png`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full bg-[#111] border-2 border-yellow-400/40 text-yellow-400 font-black py-3 rounded-xl hover:bg-yellow-400/10 hover:border-yellow-400 transition-all text-sm tracking-wider flex items-center justify-center gap-2"
+              >
+                <Download className="w-4 h-4" />
+                DOWNLOAD AVATAR
+              </a>
             </div>
           </div>
         ) : loading ? (

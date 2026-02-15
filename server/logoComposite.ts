@@ -26,8 +26,8 @@ const LOGO_CATALOG: LogoEntry[] = [
   { id: "zcash-yellow",    label: "Zcash Yellow",     group: "Zcash",          url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/RrixmOxtFKyPhuZe.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/RrixmOxtFKyPhuZe.png" },
   { id: "zcash-white",     label: "Zcash White",      group: "Zcash",          url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/PcrHilImtvuQTTEL.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/PcrHilImtvuQTTEL.png" },
   { id: "zcash-black",     label: "Zcash Black",      group: "Zcash",          url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/gFTndVtSYEKpxXoM.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/gFTndVtSYEKpxXoM.png" },
-  { id: "zcash-gray",      label: "Zcash Gray",       group: "Zcash",          url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/AvDqYtPQPXNkKOCa.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/AvDqYtPQPXNkKOCa.png" },
-  { id: "zcash-lightgray", label: "Zcash Light Gray", group: "Zcash",          url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/qwVNWcKMwjVfnhkR.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/qwVNWcKMwjVfnhkR.png" },
+  { id: "zcash-gray",      label: "Zcash Gray",       group: "Zcash",          url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/zwFbAeGPNuVuwMwU.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/zwFbAeGPNuVuwMwU.png" },
+  { id: "zcash-lightgray", label: "Zcash Light Gray", group: "Zcash",          url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/oOnXFoVRsTwhpIvw.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/oOnXFoVRsTwhpIvw.png" },
   { id: "zcash-icon",      label: "Zcash Icon",       group: "Zcash",          url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/pwkZRNhPXaxdblSW.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/pwkZRNhPXaxdblSW.png" },
 
   // ── Zcash Foundation ──
@@ -54,7 +54,7 @@ const LOGO_CATALOG: LogoEntry[] = [
   { id: "brave",           label: "Brave",            group: "Brave",          url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/efoolyLvLzTLfRKL.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/efoolyLvLzTLfRKL.png" },
 
   // ── Free2z ──
-  { id: "free2z",          label: "Free2z",           group: "Free2z",         url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/PylBhTPTXNIaLLFs.jpg", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/PylBhTPTXNIaLLFs.jpg" },
+  { id: "free2z",          label: "Free2z",           group: "Free2z",         url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/afmFpwmhxAWVSGfx.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/afmFpwmhxAWVSGfx.png" },
 
   // ── Nighthawk ──
   { id: "nighthawk",       label: "Nighthawk",        group: "Nighthawk",      url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/pJbiaBmmxFxKxNTT.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/pJbiaBmmxFxKxNTT.png" },
@@ -91,9 +91,9 @@ async function getLogoBuffer(logoId: string): Promise<Buffer> {
  * Positioned on the left chest area of the hoodie.
  */
 const BADGE_CONFIG = {
-  centerX: 0.38,     // Left chest (viewer's right)
-  centerY: 0.78,     // Lower chest area
-  sizeRatio: 0.15,   // 15% of image width — prominent but not overwhelming
+  centerX: 0.62,     // Right chest from viewer's perspective (avatar's left chest)
+  centerY: 0.80,     // Lower chest area
+  sizeRatio: 0.14,   // 14% of image width — prominent but not overwhelming
 };
 
 /**
