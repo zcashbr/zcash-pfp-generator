@@ -40,3 +40,5 @@
 - [x] Test edit flow preserves avatar identity while applying modifications
 - [x] Update backend: allow hoodie customization in edit/custom prompts (remove "hoodie" from blocked terms)
 - [x] Update frontend: change restriction text to reflect new rule (hoodie allowed, only logo+background protected)
+- [x] Clear all generated avatars from database (fresh start)
+- [x] Replace header logo with official Zcash logo (not the yellow square with Z)

@@ -19,9 +19,11 @@ function Header() {
           className="flex items-center gap-3 cursor-pointer"
           onClick={() => setLocation("/")}
         >
-          <div className="w-11 h-11 bg-yellow-400 rounded-lg flex items-center justify-center shadow-lg shadow-yellow-400/20">
-            <span className="text-black font-black text-xl">Z</span>
-          </div>
+          <img
+            src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/qjMeQmnPqcHddvlV.png"
+            alt="Zcash Logo"
+            className="w-11 h-11 rounded-full shadow-lg shadow-yellow-400/20"
+          />
           <div>
             <h1 className="text-xl font-black tracking-wider">
               <span className="text-yellow-400">ZCASH</span>{" "}
