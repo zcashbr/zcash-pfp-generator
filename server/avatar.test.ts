@@ -76,6 +76,7 @@ describe("avatar.generate", () => {
     const result = await caller.avatar.generate({
       sessionId: "test-session-1",
       username: "testuser",
+      gender: "male",
       style: "cyberpunk",
       hair: "short",
       beard: "none",
@@ -237,6 +238,38 @@ describe("avatar.generate", () => {
         logo: "Core",
       })
     ).rejects.toThrow();
+  });
+
+  it("accepts gender field for male and female avatars", async () => {
+    const ctx = createPublicContext();
+    const caller = appRouter.createCaller(ctx);
+
+    const maleResult = await caller.avatar.generate({
+      sessionId: "test-gender",
+      gender: "male",
+      style: "cyberpunk",
+      hair: "short",
+      beard: "stubble",
+      skinTone: "medium",
+      glasses: false,
+      logo: "Core",
+    });
+    expect(maleResult.avatar).toBeDefined();
+    expect(maleResult.avatar.imageUrl).toBeTruthy();
+
+    const femaleResult = await caller.avatar.generate({
+      sessionId: "test-gender",
+      gender: "female",
+      style: "activist",
+      hair: "bob",
+      beard: "none",
+      skinTone: "dark",
+      glasses: true,
+      logo: "Foundation",
+    });
+    expect(femaleResult.avatar).toBeDefined();
+    expect(femaleResult.avatar.imageUrl).toBeTruthy();
+    expect(femaleResult.generationCount).toBe(2);
   });
 });
 

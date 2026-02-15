@@ -116,12 +116,18 @@ function sanitizeCustomPrompt(customPrompt: string): string {
   return allowedPrefix + customPrompt.trim();
 }
 
+const GENDER_DESCRIPTIONS: Record<string, string> = {
+  male: "a male character / man",
+  female: "a female character / woman",
+};
+
 function buildAvatarPrompt(filters: {
   style: string;
   hair: string;
   beard: string;
   skinTone: string;
   glasses: boolean;
+  gender: string;
   logo: string;
   customPrompt?: string;
   uniqueSeed: string;
@@ -135,10 +141,11 @@ function buildAvatarPrompt(filters: {
   const glasses = filters.glasses
     ? "wearing rectangular dark-framed glasses"
     : "not wearing glasses";
+  const gender = GENDER_DESCRIPTIONS[filters.gender] || GENDER_DESCRIPTIONS.male;
 
   let prompt = `${BASE_STYLE_PROMPT}
 
-CHARACTER DETAILS: ${archetype}. The person has ${hair}, ${beard}, ${skin}, ${glasses}. 
+CHARACTER DETAILS: The character is ${gender}. ${archetype}. The person has ${hair}, ${beard}, ${skin}, ${glasses}. 
 
 CRITICAL RULES - DO NOT VIOLATE:
 1. The Zcash logo on the hoodie MUST be a small circular badge with the Ƶ symbol - NEVER change this.
@@ -181,6 +188,7 @@ function generateAvatarHash(filters: {
   beard: string;
   skinTone: string;
   glasses: boolean;
+  gender: string;
   logo: string;
   customPrompt?: string;
 }): string {
@@ -197,6 +205,7 @@ function generateAvatarHash(filters: {
 const generateAvatarInput = z.object({
   sessionId: z.string().min(1),
   username: z.string().optional().default(""),
+  gender: z.enum(["male", "female"]).default("male"),
   style: z.enum(["cyberpunk", "dev", "activist", "node", "maxi"]),
   hair: z.enum([
     "short",
@@ -252,6 +261,7 @@ export const appRouter = router({
           beard: input.beard,
           skinTone: input.skinTone,
           glasses: input.glasses,
+          gender: input.gender,
           logo: input.logo,
           customPrompt: input.customPrompt,
         });
@@ -262,6 +272,7 @@ export const appRouter = router({
           beard: input.beard,
           skinTone: input.skinTone,
           glasses: input.glasses,
+          gender: input.gender,
           logo: input.logo,
           customPrompt: input.customPrompt,
           uniqueSeed: avatarHash.substring(0, 16),

@@ -37,6 +37,7 @@ export default function Generator() {
 
   const [physiognomy, setPhysiognomy] = useState({
     style: "cyberpunk" as "cyberpunk" | "dev" | "activist" | "node" | "maxi",
+    gender: "male" as "male" | "female",
     hair: "short" as "short" | "undercut" | "long" | "bald" | "dreadlocks" | "mohawk" | "bob",
     beard: "none" as "none" | "stubble" | "beard" | "mustache",
     skinTone: "medium" as "light" | "medium" | "dark" | "pale",
@@ -103,6 +104,7 @@ export default function Generator() {
     generateMutation.mutate({
       sessionId,
       username: username || undefined,
+      gender: physiognomy.gender,
       style: physiognomy.style,
       hair: physiognomy.hair,
       beard: physiognomy.beard,
@@ -190,6 +192,35 @@ export default function Generator() {
             <span className="text-yellow-400/60">02 //</span> PHYSIOGNOMY
           </h2>
           <div className="space-y-3">
+            {/* Gender Toggle */}
+            <div>
+              <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
+                Gender
+              </label>
+              <div className="grid grid-cols-2 gap-2 mt-1">
+                <button
+                  onClick={() => setPhysiognomy({ ...physiognomy, gender: "male" })}
+                  className={`p-2 rounded-lg font-bold text-sm transition-all ${
+                    physiognomy.gender === "male"
+                      ? "bg-yellow-400 text-black"
+                      : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
+                  }`}
+                >
+                  Male
+                </button>
+                <button
+                  onClick={() => setPhysiognomy({ ...physiognomy, gender: "female" })}
+                  className={`p-2 rounded-lg font-bold text-sm transition-all ${
+                    physiognomy.gender === "female"
+                      ? "bg-yellow-400 text-black"
+                      : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
+                  }`}
+                >
+                  Female
+                </button>
+              </div>
+            </div>
+
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">

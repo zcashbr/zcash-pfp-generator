@@ -51,3 +51,7 @@
 - [x] UX/UI: Natural top-to-bottom flow: configure → generate → view → edit
 - [x] Remove 03 // AFFILIATION section from Generator page
 - [x] Adjust layout to 2 columns (Archetype + Physiognomy) with Terminal Alias relocated
+- [x] Backend: add gender field to avatar.generate and avatar.edit input schemas
+- [x] Backend: integrate gender into AI prompt builder for diverse avatars
+- [x] Frontend: add gender toggle (Male/Female) to Physiognomy section
+- [x] Update tests for gender field
