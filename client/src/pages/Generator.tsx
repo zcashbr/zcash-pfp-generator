@@ -360,13 +360,13 @@ export default function Generator() {
                     <textarea
                       value={editDescription}
                       onChange={(e) => setEditDescription(e.target.value)}
-                      placeholder='e.g. "add earrings", "add a scar on the cheek", "add a cybernetic eye implant", "add a tattoo on the neck"'
+                      placeholder='e.g. "add earrings", "change hoodie to leather jacket", "add a scar on the cheek", "add a tattoo on the neck"'
                       rows={3}
                       maxLength={500}
                       className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none resize-none"
                     />
                     <p className="text-gray-600 text-[10px] mt-1.5 italic">
-                      Only face, hair, expression, and accessory changes are allowed. The Zcash logo, hoodie, and background are always preserved.
+                      Only face, hair, expression, hoodie, and accessory changes are allowed. The Zcash logo and background are always preserved.
                     </p>
                   </div>
 

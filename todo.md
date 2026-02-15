@@ -38,3 +38,5 @@
 - [x] Frontend: after generating, show edit controls that modify the same avatar
 - [x] Frontend: clear separation between "Generate New" and "Edit Current" flows
 - [x] Test edit flow preserves avatar identity while applying modifications
+- [x] Update backend: allow hoodie customization in edit/custom prompts (remove "hoodie" from blocked terms)
+- [x] Update frontend: change restriction text to reflect new rule (hoodie allowed, only logo+background protected)

@@ -111,7 +111,7 @@ function sanitizeCustomPrompt(customPrompt: string): string {
   }
 
   const allowedPrefix =
-    "IMPORTANT: The following customization ONLY affects the character's face, hair, expression, or accessories. It does NOT change the background, logo, hoodie, or composition in any way: ";
+    "IMPORTANT: The following customization ONLY affects the character's face, hair, expression, hoodie/clothing, or accessories. It does NOT change the Zcash logo badge or background in any way. The Zcash badge on the chest MUST always remain: ";
 
   return allowedPrefix + customPrompt.trim();
 }
@@ -166,13 +166,13 @@ Unique variation identifier: ${filters.uniqueSeed}`;
 function buildEditPrompt(editDescription: string): string {
   const sanitized = sanitizeCustomPrompt(editDescription);
 
-  return `Edit this existing avatar image. Make ONLY the following specific modification to the character, keeping EVERYTHING else exactly the same - same face, same pose, same expression, same clothing, same background, same art style, same colors, same Zcash logo badge on the hoodie, same golden circle behind the head, same solid black background.
+  return `Edit this existing avatar image. Make ONLY the following specific modification to the character, keeping EVERYTHING else exactly the same - same face, same pose, same expression, same background, same art style, same colors, same Zcash logo badge on the chest, same golden circle behind the head, same solid black background.
 
 DO NOT regenerate or reimagine the character. Keep the EXACT same person, just apply this one change:
 
 ${sanitized}
 
-CRITICAL: Preserve the character's identity completely. The result should look like the same person with only the requested modification applied. Do NOT change the art style, background, hoodie, logo, or composition.`;
+CRITICAL: Preserve the character's identity completely. The result should look like the same person with only the requested modification applied. The clothing/hoodie CAN be modified if requested. Do NOT change the art style, background, Zcash logo badge, or overall composition.`;
 }
 
 function generateAvatarHash(filters: {
