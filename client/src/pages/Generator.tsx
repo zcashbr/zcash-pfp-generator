@@ -638,16 +638,32 @@ export default function Generator() {
 
             {/* ── Download Button ── */}
             <div className="mt-4">
-              <a
-                href={currentPFP.imageUrl}
-                download={`zcash-pfp-${username || "avatar"}.png`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full bg-[#111] border-2 border-yellow-400/40 text-yellow-400 font-black py-3 rounded-xl hover:bg-yellow-400/10 hover:border-yellow-400 transition-all text-sm tracking-wider flex items-center justify-center gap-2"
+              <button
+                onClick={async () => {
+                  try {
+                    const response = await fetch(currentPFP.imageUrl);
+                    const blob = await response.blob();
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement("a");
+                    link.href = url;
+                    link.download = `zcash-pfp-${username || "avatar"}.png`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    URL.revokeObjectURL(url);
+                    toast.success("Avatar downloaded!");
+                  } catch (err) {
+                    console.error("Download error:", err);
+                    // Fallback: open in new tab
+                    window.open(currentPFP.imageUrl, "_blank");
+                    toast.info("Image opened in new tab. Right-click to save.");
+                  }
+                }}
+                className="w-full bg-[#111] border-2 border-yellow-400/40 text-yellow-400 font-black py-3 rounded-xl hover:bg-yellow-400/10 hover:border-yellow-400 transition-all text-sm tracking-wider flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Download className="w-4 h-4" />
-                DOWNLOAD AVATAR
-              </a>
+                DOWNLOAD PNG
+              </button>
             </div>
           </div>
         ) : loading ? (
