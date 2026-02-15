@@ -12,16 +12,6 @@ const AVATAR_STYLES = [
   { id: "maxi" as const, label: "Zcash Maxi", desc: "Clean, corporate, sharp look." },
 ];
 
-const LOGOS = [
-  "Core",
-  "Foundation",
-  "Shielded Labs",
-  "Zashi",
-  "ZecHub",
-  "Brasil",
-  "Free2z",
-];
-
 // Generate a persistent session ID
 function getSessionId(): string {
   let sid = localStorage.getItem("zcash-pfp-session-id");
@@ -43,7 +33,7 @@ export default function Generator() {
     skinTone: "medium" as "light" | "medium" | "dark" | "pale",
     glasses: false,
   });
-  const [logo, setLogo] = useState("Core");
+
   const [username, setUsername] = useState("");
   const [editDescription, setEditDescription] = useState("");
   const [currentPFP, setCurrentPFP] = useState<{
@@ -110,9 +100,9 @@ export default function Generator() {
       beard: physiognomy.beard,
       skinTone: physiognomy.skinTone,
       glasses: physiognomy.glasses,
-      logo,
+      logo: "Core",
     });
-  }, [sessionId, username, physiognomy, logo, generateMutation]);
+  }, [sessionId, username, physiognomy, generateMutation]);
 
   const editPFP = useCallback(() => {
     if (!currentPFP || !editDescription.trim()) {
@@ -125,9 +115,9 @@ export default function Generator() {
       editDescription: editDescription.trim(),
       username: username || undefined,
       style: physiognomy.style,
-      logo,
+      logo: "Core",
     });
-  }, [sessionId, currentPFP, editDescription, username, physiognomy.style, logo, editMutation]);
+  }, [sessionId, currentPFP, editDescription, username, physiognomy.style, editMutation]);
 
   const generationSteps = [
     "Initializing Neural Network...",
@@ -319,12 +309,18 @@ export default function Generator() {
                   placeholder="username"
                   className="flex-1 bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm focus:border-yellow-400 focus:outline-none"
                 />
-                <span className="text-gray-500 text-xs uppercase tracking-wider font-bold whitespace-nowrap">
-                  Minted: {generationCount}
-                  {sessionInfo.isLoading && (
-                    <Loader2 className="w-3 h-3 animate-spin text-gray-500 inline ml-1" />
-                  )}
-                </span>
+                <div className="text-right whitespace-nowrap">
+                  <span className="text-yellow-400 text-xs uppercase tracking-wider font-bold">
+                    Yours: {generationCount}
+                  </span>
+                  <span className="text-gray-600 mx-1.5">|</span>
+                  <span className="text-gray-500 text-xs uppercase tracking-wider font-bold">
+                    Global: {sessionInfo.data?.totalMinted ?? 0}
+                    {sessionInfo.isLoading && (
+                      <Loader2 className="w-3 h-3 animate-spin text-gray-500 inline ml-1" />
+                    )}
+                  </span>
+                </div>
               </div>
             </div>
           </div>

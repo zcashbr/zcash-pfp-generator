@@ -1,24 +1,16 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Route, Switch, useLocation } from "wouter";
+import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Generator from "./pages/Generator";
-import Gallery from "./pages/Gallery";
 import NotFound from "./pages/NotFound";
 
 function Header() {
-  const [location, setLocation] = useLocation();
-
-  const activeTab = location === "/gallery" ? "gallery" : "create";
-
   return (
     <header className="border-b border-yellow-500/30 bg-[#0a0a0a] px-6 py-3">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <div
-          className="flex items-center gap-3 cursor-pointer"
-          onClick={() => setLocation("/")}
-        >
+        <div className="flex items-center gap-3">
           <img
             src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/qjMeQmnPqcHddvlV.png"
             alt="Zcash Logo"
@@ -34,28 +26,6 @@ function Header() {
             </p>
           </div>
         </div>
-        <div className="flex gap-2">
-          <button
-            onClick={() => setLocation("/")}
-            className={`px-5 py-2.5 text-base font-bold rounded-md transition-all ${
-              activeTab === "create"
-                ? "bg-yellow-400 text-black shadow-lg shadow-yellow-400/20"
-                : "border border-gray-700 text-gray-300 hover:border-yellow-400 hover:text-yellow-400"
-            }`}
-          >
-            &#9881; GENERATOR
-          </button>
-          <button
-            onClick={() => setLocation("/gallery")}
-            className={`px-5 py-2.5 text-base font-bold rounded-md transition-all ${
-              activeTab === "gallery"
-                ? "bg-yellow-400 text-black shadow-lg shadow-yellow-400/20"
-                : "border border-gray-700 text-gray-300 hover:border-yellow-400 hover:text-yellow-400"
-            }`}
-          >
-            &#9783; LEDGER
-          </button>
-        </div>
       </div>
     </header>
   );
@@ -65,7 +35,6 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Generator} />
-      <Route path="/gallery" component={Gallery} />
       <Route component={NotFound} />
     </Switch>
   );

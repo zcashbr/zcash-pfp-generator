@@ -393,15 +393,17 @@ export const appRouter = router({
     getSessionInfo: publicProcedure
       .input(z.object({ sessionId: z.string().min(1) }))
       .query(async ({ input }) => {
-        const generationCount = await getSessionGenerationCount(
-          input.sessionId
-        );
-        const sessionAvatars = await getSessionAvatars(input.sessionId);
+        const [generationCount, sessionAvatars, totalMinted] = await Promise.all([
+          getSessionGenerationCount(input.sessionId),
+          getSessionAvatars(input.sessionId),
+          getTotalAvatarCount(),
+        ]);
 
         return {
           generationCount,
           canUseCustomPrompt: generationCount >= 3,
           avatars: sessionAvatars,
+          totalMinted,
         };
       }),
 

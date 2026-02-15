@@ -55,3 +55,7 @@
 - [x] Backend: integrate gender into AI prompt builder for diverse avatars
 - [x] Frontend: add gender toggle (Male/Female) to Physiognomy section
 - [x] Update tests for gender field
+- [x] Remove Ledger tab from header navigation
+- [x] Remove Gallery page and route
+- [x] Show global Minted count on the Generator page
+- [x] Show user's own generated avatars in their session (mini gallery)
