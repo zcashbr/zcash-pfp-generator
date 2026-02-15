@@ -128,7 +128,7 @@ describe("logoComposite — Full Ecosystem Logo Catalog", () => {
       .png()
       .toBuffer();
 
-    const badgeSize = Math.floor(1024 * 0.15);
+    const badgeSize = Math.floor(1024 * 0.12);
     const badge = await sharp({
       create: {
         width: badgeSize,
@@ -140,8 +140,8 @@ describe("logoComposite — Full Ecosystem Logo Catalog", () => {
       .png()
       .toBuffer();
 
-    const centerX = Math.floor(1024 * 0.38);
-    const centerY = Math.floor(1024 * 0.78);
+    const centerX = Math.floor(1024 * 0.66);
+    const centerY = Math.floor(1024 * 0.88);
     const compositeX = centerX - Math.floor(badgeSize / 2);
     const compositeY = centerY - Math.floor(badgeSize / 2);
 
@@ -166,9 +166,9 @@ describe("logoComposite — Full Ecosystem Logo Catalog", () => {
   it("badge position should be in the chest area for various image sizes", () => {
     const sizes = [512, 1024, 2048];
     for (const size of sizes) {
-      const badgeSize = Math.floor(size * 0.15);
-      const centerX = Math.floor(size * 0.38);
-      const centerY = Math.floor(size * 0.78);
+      const badgeSize = Math.floor(size * 0.12);
+      const centerX = Math.floor(size * 0.66);
+      const centerY = Math.floor(size * 0.88);
       const compositeX = centerX - Math.floor(badgeSize / 2);
       const compositeY = centerY - Math.floor(badgeSize / 2);
 

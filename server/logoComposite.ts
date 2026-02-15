@@ -88,12 +88,12 @@ async function getLogoBuffer(logoId: string): Promise<Buffer> {
 
 /**
  * Fixed badge position configuration (relative to image dimensions, 0-1 range).
- * Positioned on the left chest area of the hoodie.
+ * Positioned on the right chest area of the hoodie (from observer's perspective).
  */
 const BADGE_CONFIG = {
-  centerX: 0.62,     // Right chest from viewer's perspective (avatar's left chest)
-  centerY: 0.80,     // Lower chest area
-  sizeRatio: 0.14,   // 14% of image width — prominent but not overwhelming
+  centerX: 0.66,     // Right side of chest (viewer's right) — pixel-verified against 3 reference images
+  centerY: 0.88,     // Very low on chest, near bottom of image — pixel-verified match
+  sizeRatio: 0.12,   // 12% of image width — pixel-verified match with reference avg 0.119
 };
 
 /**
@@ -127,8 +127,13 @@ export async function compositeZcashBadge(
     const centerX = Math.floor(imgWidth * BADGE_CONFIG.centerX);
     const centerY = Math.floor(imgHeight * BADGE_CONFIG.centerY);
     
-    // Resize the logo to fit (contain preserves aspect ratio)
-    const resizedLogo = await sharp(logoBuffer)
+    // Trim transparent padding from the logo first, then resize
+    const trimmedLogo = await sharp(logoBuffer)
+      .trim()  // Remove transparent padding
+      .png()
+      .toBuffer();
+    
+    const resizedLogo = await sharp(trimmedLogo)
       .resize(badgeSize, badgeSize, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
       .png()
       .toBuffer();

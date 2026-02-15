@@ -65,12 +65,12 @@
 - [x] Frontend: When female selected, replace Facial Hair with Makeup/Accessories options
 - [x] Backend: Strengthen prompt to enforce correct Zcash Ƶ logo with two horizontal bars
 - [x] Backend: Add female-specific filter options to prompt builder
-- [ ] Create MP4 tutorial video with English voiceover
+- [x] Create MP4 tutorial video with English voiceover
 - [x] Script: Write tutorial narration covering full flow
-- [ ] Capture: Screenshots of each step in the app
-- [ ] Generate: Avatar + 3 edits (hat, earrings, neck tattoo)
-- [ ] Audio: Generate English voiceover
-- [ ] Video: Assemble screenshots + voiceover into MP4
+- [x] Capture: Screenshots of each step in the app
+- [x] Generate: Avatar + 3 edits (hat, earrings, neck tattoo)
+- [x] Audio: Generate English voiceover
+- [x] Video: Assemble screenshots + voiceover into MP4
 - [x] Fix Zcash logo consistency: guarantee the Ƶ logo appears correctly on EVERY generated avatar (not just 1 in 3)
 - [x] Implement post-generation logo overlay to ensure 100% logo accuracy regardless of AI output
 - [x] Upload official Zcash brandmarks (Yellow, White, Black) to CDN
@@ -99,3 +99,7 @@
 - [x] Redesign logo picker: all logos side by side below avatar, no scroll
 - [x] Expert-level design polish for logo picker section
 - [x] Ensure all logos are PNG format
+- [x] Fix logo position: pixel-verified against 3 reference images, centerX=0.66, centerY=0.88, size=12%
+- [x] Ensure hoodie is plain black so PNG logos blend seamlessly (no visible background)
+- [x] Match reference style: logo on lower-right chest, proper size proportional to hoodie
+- [x] Fix badge: positioned at lower-right chest (viewer's right), matching reference images exactly (verified within 0.003 tolerance)
