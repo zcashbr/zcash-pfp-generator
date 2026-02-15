@@ -103,3 +103,12 @@
 - [x] Ensure hoodie is plain black so PNG logos blend seamlessly (no visible background)
 - [x] Match reference style: logo on lower-right chest, proper size proportional to hoodie
 - [x] Fix badge: positioned at lower-right chest (viewer's right), matching reference images exactly (verified within 0.003 tolerance)
+- [x] Enforce fixed avatar layout: full black background + yellow circle behind head + black t-shirt
+- [x] Layout must be identical for both male and female avatars (verified with test generations)
+- [x] Ensure logo area (black t-shirt chest) is always consistent for badge placement
+- [x] Change default garment from hoodie to plain black t-shirt (crew neck)
+- [x] Reduce logo badge size from 12% to 11%
+- [x] Remove duplicate Zcash Foundation (zf) logo from catalog
+- [x] Remove white background from Free2z logo (cleaned PNG)
+- [x] Remove white background from Nighthawk logo (cleaned PNG)
+- [x] Update all hoodie references to t-shirt in code and UI text

@@ -6,7 +6,7 @@ import { toast } from "sonner";
 // --- CONFIGURATION & CONSTANTS ---
 const AVATAR_STYLES = [
   { id: "cyberpunk" as const, label: "Cypherpunk", desc: "High-tech low-life aesthetic. Privacy first." },
-  { id: "dev" as const, label: "Core Dev", desc: "Minimalist, hoodie-focused, pragmatic." },
+  { id: "dev" as const, label: "Core Dev", desc: "Minimalist and pragmatic." },
   { id: "activist" as const, label: "Activist", desc: "Bold, outspoken, street-art vibe." },
   { id: "node" as const, label: "Node Operator", desc: "Industrial, hardware-focused, gritty." },
   { id: "maxi" as const, label: "Zcash Maxi", desc: "Clean, corporate, sharp look." },
@@ -721,13 +721,13 @@ export default function Generator() {
                   <textarea
                     value={editDescription}
                     onChange={(e) => setEditDescription(e.target.value)}
-                    placeholder='e.g. "add earrings", "change hoodie to leather jacket", "add a scar on the cheek"'
+                    placeholder='e.g. "add earrings", "change t-shirt to leather jacket", "add a scar on the cheek"'
                     rows={2}
                     maxLength={500}
                     className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none resize-none"
                   />
                   <p className="text-gray-500 text-[11px] mt-1 italic">
-                    Only face, hair, expression, hoodie, and accessory changes are allowed. Choose your badge after editing.
+                    Only face, hair, expression, clothing, and accessory changes are allowed. Choose your badge after editing.
                   </p>
                 </div>
 

@@ -30,9 +30,6 @@ const LOGO_CATALOG: LogoEntry[] = [
   { id: "zcash-lightgray", label: "Zcash Light Gray", group: "Zcash",          url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/oOnXFoVRsTwhpIvw.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/oOnXFoVRsTwhpIvw.png" },
   { id: "zcash-icon",      label: "Zcash Icon",       group: "Zcash",          url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/pwkZRNhPXaxdblSW.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/pwkZRNhPXaxdblSW.png" },
 
-  // ── Zcash Foundation ──
-  { id: "zf",              label: "Zcash Foundation", group: "Foundation",      url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/oQYYbheTcgooBoCK.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/oQYYbheTcgooBoCK.png" },
-
   // ── ECC (Electric Coin Company) ──
   { id: "ecc-red",         label: "ECC Red",          group: "ECC",            url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/rUtDSFiBXhJvuVNV.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/rUtDSFiBXhJvuVNV.png" },
   { id: "ecc-white",       label: "ECC White",        group: "ECC",            url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/RaWehiYOtQedqTey.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/RaWehiYOtQedqTey.png" },
@@ -54,10 +51,10 @@ const LOGO_CATALOG: LogoEntry[] = [
   { id: "brave",           label: "Brave",            group: "Brave",          url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/efoolyLvLzTLfRKL.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/efoolyLvLzTLfRKL.png" },
 
   // ── Free2z ──
-  { id: "free2z",          label: "Free2z",           group: "Free2z",         url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/afmFpwmhxAWVSGfx.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/afmFpwmhxAWVSGfx.png" },
+  { id: "free2z",          label: "Free2z",           group: "Free2z",         url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/IYHWuqkOqSPXwwDR.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/IYHWuqkOqSPXwwDR.png" },
 
   // ── Nighthawk ──
-  { id: "nighthawk",       label: "Nighthawk",        group: "Nighthawk",      url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/pJbiaBmmxFxKxNTT.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/pJbiaBmmxFxKxNTT.png" },
+  { id: "nighthawk",       label: "Nighthawk",        group: "Nighthawk",      url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/VPjHMKnJDHGqjkKo.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/VPjHMKnJDHGqjkKo.png" },
 ];
 
 // Build a lookup map for quick access
@@ -88,18 +85,18 @@ async function getLogoBuffer(logoId: string): Promise<Buffer> {
 
 /**
  * Fixed badge position configuration (relative to image dimensions, 0-1 range).
- * Positioned on the right chest area of the hoodie (from observer's perspective).
+ * Positioned on the right chest area of the t-shirt (from observer's perspective).
  */
 const BADGE_CONFIG = {
   centerX: 0.66,     // Right side of chest (viewer's right) — pixel-verified against 3 reference images
   centerY: 0.88,     // Very low on chest, near bottom of image — pixel-verified match
-  sizeRatio: 0.12,   // 12% of image width — pixel-verified match with reference avg 0.119
+  sizeRatio: 0.11,   // 11% of image width — user-requested reduction from 12%
 };
 
 /**
  * Composite a logo onto an avatar image at a fixed chest position.
  * 
- * @param avatarUrl - URL of the avatar image (plain hoodie, no logo)
+ * @param avatarUrl - URL of the avatar image (plain black t-shirt, no logo)
  * @param logoId - Which logo to use (e.g. "zcash-yellow", "ecc-red", "zechub-blue")
  * @returns URL of the composited image stored in S3
  */

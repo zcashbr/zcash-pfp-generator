@@ -28,10 +28,10 @@ describe("logoComposite — Full Ecosystem Logo Catalog", () => {
     expect(typeof mod.getLogosGrouped).toBe("function");
   });
 
-  it("getAvailableBrandmarks returns at least 17 logos", async () => {
+  it("getAvailableBrandmarks returns at least 16 logos", async () => {
     const mod = await import("./logoComposite");
     const logos = mod.getAvailableBrandmarks();
-    expect(logos.length).toBeGreaterThanOrEqual(17);
+    expect(logos.length).toBeGreaterThanOrEqual(16);
   });
 
   it("each logo has required fields: id, label, group, url, thumbnail", async () => {
@@ -71,7 +71,7 @@ describe("logoComposite — Full Ecosystem Logo Catalog", () => {
     expect(groups.has("Brave")).toBe(true);
     expect(groups.has("Free2z")).toBe(true);
     expect(groups.has("Nighthawk")).toBe(true);
-    expect(groups.has("Foundation")).toBe(true);
+    // Foundation (zf) was removed as duplicate — only Zcash group covers the main brandmarks
   });
 
   it("has unique IDs for all logos", async () => {
@@ -128,7 +128,7 @@ describe("logoComposite — Full Ecosystem Logo Catalog", () => {
       .png()
       .toBuffer();
 
-    const badgeSize = Math.floor(1024 * 0.12);
+    const badgeSize = Math.floor(1024 * 0.11);
     const badge = await sharp({
       create: {
         width: badgeSize,
@@ -166,7 +166,7 @@ describe("logoComposite — Full Ecosystem Logo Catalog", () => {
   it("badge position should be in the chest area for various image sizes", () => {
     const sizes = [512, 1024, 2048];
     for (const size of sizes) {
-      const badgeSize = Math.floor(size * 0.12);
+      const badgeSize = Math.floor(size * 0.11);
       const centerX = Math.floor(size * 0.66);
       const centerY = Math.floor(size * 0.88);
       const compositeX = centerX - Math.floor(badgeSize / 2);

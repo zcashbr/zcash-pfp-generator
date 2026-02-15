@@ -33,12 +33,20 @@ const MALE_REFERENCE_IMAGES = [
 ];
 
 // The CORE style description that MUST remain constant across all generations.
-// The hoodie is PLAIN BLACK with NO logos, badges, or symbols - the user will add their preferred logo later.
-const BASE_STYLE_PROMPT = `Bold line art comic book illustration style portrait. The illustration uses ONLY black, golden yellow (#F4B728), and skin tone colors with strong black outlines. The background is SOLID BLACK (#050505) with a large GOLDEN YELLOW CIRCLE (halo/sun) centered behind the character's head. The character is shown from the chest up (bust portrait) wearing a PLAIN SOLID BLACK hoodie with golden yellow accent lines on the drawstrings and trim.
+// The t-shirt is PLAIN BLACK with NO logos, badges, or symbols - the user will add their preferred logo later.
+// FIXED LAYOUT: Full black background + golden yellow circle behind head + black t-shirt. Same for male and female.
+const BASE_STYLE_PROMPT = `Bold line art comic book illustration style portrait. FIXED COMPOSITION LAYOUT that MUST be followed exactly:
 
-IMPORTANT: The hoodie must be COMPLETELY PLAIN with NO logos, NO badges, NO symbols, NO patches, NO emblems, NO text, NO circles, NO icons anywhere on the clothing. The hoodie is a clean, solid black garment with only the golden yellow drawstring accents. Do NOT add any decorative elements to the hoodie.
+1. BACKGROUND: The ENTIRE image background is SOLID BLACK (#050505). Every corner and edge of the image must be solid black.
+2. YELLOW CIRCLE: A large GOLDEN YELLOW (#F4B728) circle (halo/sun) is centered behind the character's head, roughly in the upper-center of the image.
+3. CHARACTER: Shown from the chest up (bust portrait), positioned so the head is in front of the yellow circle and the chest/torso extends below it into the black background area.
+4. CLOTHING: The character wears a PLAIN SOLID BLACK crew-neck T-SHIRT (not a hoodie). The t-shirt blends into the black background.
 
-DO NOT use 3D rendering, photorealism, or complex cyberpunk backgrounds. Keep the style flat, bold, and graphic like a comic book with minimal colors.`;
+The illustration uses ONLY black, golden yellow (#F4B728), and skin tone colors with strong black outlines.
+
+IMPORTANT: The t-shirt must be COMPLETELY PLAIN with NO logos, NO badges, NO symbols, NO patches, NO emblems, NO text, NO circles, NO icons anywhere on the clothing. The t-shirt is a clean, solid black garment. Do NOT add any decorative elements to the t-shirt.
+
+DO NOT use 3D rendering, photorealism, or complex cyberpunk backgrounds. Keep the style flat, bold, and graphic like a comic book with minimal colors. The composition must ALWAYS be: solid black background filling the entire image, golden yellow circle behind the head, character in plain black t-shirt.`;
 
 // Archetype descriptions - these ONLY affect the character's personality/vibe
 const ARCHETYPE_DESCRIPTIONS: Record<string, string> = {
@@ -143,7 +151,7 @@ function sanitizeCustomPrompt(customPrompt: string): string {
   }
 
   const allowedPrefix =
-    "IMPORTANT: The following customization ONLY affects the character's face, hair, expression, hoodie/clothing, or accessories. It does NOT change the background in any way. Keep the hoodie plain with no logos: ";
+    "IMPORTANT: The following customization ONLY affects the character's face, hair, expression, or accessories. It does NOT change the background, the black t-shirt, or the yellow circle in any way. Keep the t-shirt plain with no logos: ";
 
   return allowedPrefix + customPrompt.trim();
 }
@@ -192,11 +200,12 @@ function buildAvatarPrompt(filters: {
 CHARACTER DETAILS: The character is ${gender}. ${archetype}. ${physicalDetails}
 
 CRITICAL RULES - DO NOT VIOLATE:
-1. The hoodie MUST be COMPLETELY PLAIN - NO logos, NO badges, NO symbols, NO patches, NO circles, NO text on the clothing. Just a clean solid black hoodie.
-2. The background MUST be solid black with a golden yellow circle behind the head - NEVER add other elements.
+1. The t-shirt MUST be COMPLETELY PLAIN - NO logos, NO badges, NO symbols, NO patches, NO circles, NO text on the clothing. Just a clean solid black crew-neck t-shirt.
+2. The ENTIRE background MUST be solid black (#050505) with a golden yellow circle behind the head - NEVER add other elements. Every corner of the image must be black.
 3. The art style MUST be bold line art / comic book style with limited colors (black, golden yellow, skin tones) - NEVER use 3D, photorealism, neon, or complex backgrounds.
-4. The character MUST wear a plain dark hoodie with golden yellow accents - NEVER change the base clothing style.
-5. Match the EXACT same art style as the reference image provided.
+4. The character MUST wear a plain solid black crew-neck t-shirt - NOT a hoodie, NOT a jacket. The t-shirt blends into the black background.
+5. Match the EXACT same art style and FIXED COMPOSITION as the reference image: solid black background, golden yellow circle behind head, character in black t-shirt from chest up.
+6. This FIXED LAYOUT must be IDENTICAL for both male and female characters - same background, same circle position, same framing.
 
 Unique variation identifier: ${filters.uniqueSeed}`;
 
@@ -223,7 +232,7 @@ DO NOT regenerate or reimagine the character. Keep the EXACT same person, just a
 
 ${sanitized}
 
-CRITICAL: Preserve the character's identity completely. The result should look like the same person with only the requested modification applied. The clothing/hoodie CAN be modified if requested. Do NOT change the art style, background, or overall composition. Keep the hoodie plain with no logos or badges.`;
+CRITICAL: Preserve the character's identity completely. The result should look like the same person with only the requested modification applied. Do NOT change the art style, background (solid black), yellow circle, or overall composition. Keep the t-shirt plain with no logos or badges. The FIXED LAYOUT (solid black background + yellow circle + black t-shirt) must be preserved.`;
 }
 
 function generateAvatarHash(filters: {
