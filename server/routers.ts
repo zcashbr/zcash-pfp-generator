@@ -32,11 +32,9 @@ const ALL_REFERENCE_IMAGES = [
 ];
 
 // The CORE style description that MUST remain constant across all generations.
-// This describes the exact visual style of the 30 pre-generated avatars.
 const BASE_STYLE_PROMPT = `Bold line art comic book illustration style portrait. The illustration uses ONLY black, golden yellow (#F4B728), and skin tone colors with strong black outlines. The background is SOLID BLACK (#050505) with a large GOLDEN YELLOW CIRCLE (halo/sun) centered behind the character's head. The character is shown from the chest up (bust portrait) wearing a dark black hoodie with golden yellow accent lines on the drawstrings and trim. The hoodie has a small circular Zcash logo badge on the chest area - this badge shows the official Zcash symbol (a stylized Z with a horizontal line through it: Ƶ) inside a small circle. DO NOT place any large logos in the background. DO NOT use any other logo style. DO NOT use 3D rendering, photorealism, or complex cyberpunk backgrounds. Keep the style flat, bold, and graphic like a comic book with minimal colors.`;
 
-// Archetype descriptions - these ONLY affect the character's personality/vibe,
-// NOT the overall composition or logo
+// Archetype descriptions - these ONLY affect the character's personality/vibe
 const ARCHETYPE_DESCRIPTIONS: Record<string, string> = {
   cyberpunk:
     "The character has a cypherpunk hacker vibe with a slightly intense or focused expression",
@@ -106,15 +104,12 @@ const BLOCKED_CUSTOM_TERMS = [
 function sanitizeCustomPrompt(customPrompt: string): string {
   let sanitized = customPrompt.toLowerCase();
 
-  // Check for blocked terms
   for (const term of BLOCKED_CUSTOM_TERMS) {
     if (sanitized.includes(term.toLowerCase())) {
-      // Remove the blocked term and surrounding context
       sanitized = sanitized.replace(new RegExp(term, "gi"), "");
     }
   }
 
-  // Only allow physiognomy-related customizations
   const allowedPrefix =
     "IMPORTANT: The following customization ONLY affects the character's face, hair, expression, or accessories. It does NOT change the background, logo, hoodie, or composition in any way: ";
 
@@ -141,7 +136,6 @@ function buildAvatarPrompt(filters: {
     ? "wearing rectangular dark-framed glasses"
     : "not wearing glasses";
 
-  // Build the prompt with the IMMUTABLE base style first
   let prompt = `${BASE_STYLE_PROMPT}
 
 CHARACTER DETAILS: ${archetype}. The person has ${hair}, ${beard}, ${skin}, ${glasses}. 
@@ -163,6 +157,24 @@ Unique variation identifier: ${filters.uniqueSeed}`;
   return prompt;
 }
 
+/**
+ * Build an EDIT prompt that modifies an existing avatar.
+ * The key difference: the existing avatar image is used as the reference,
+ * and the prompt instructs the AI to make ONLY the requested changes
+ * while keeping everything else identical.
+ */
+function buildEditPrompt(editDescription: string): string {
+  const sanitized = sanitizeCustomPrompt(editDescription);
+
+  return `Edit this existing avatar image. Make ONLY the following specific modification to the character, keeping EVERYTHING else exactly the same - same face, same pose, same expression, same clothing, same background, same art style, same colors, same Zcash logo badge on the hoodie, same golden circle behind the head, same solid black background.
+
+DO NOT regenerate or reimagine the character. Keep the EXACT same person, just apply this one change:
+
+${sanitized}
+
+CRITICAL: Preserve the character's identity completely. The result should look like the same person with only the requested modification applied. Do NOT change the art style, background, hoodie, logo, or composition.`;
+}
+
 function generateAvatarHash(filters: {
   style: string;
   hair: string;
@@ -172,7 +184,6 @@ function generateAvatarHash(filters: {
   logo: string;
   customPrompt?: string;
 }): string {
-  // Add timestamp and random component to ensure uniqueness
   const data = JSON.stringify({
     ...filters,
     timestamp: Date.now(),
@@ -203,6 +214,15 @@ const generateAvatarInput = z.object({
   customPrompt: z.string().optional(),
 });
 
+const editAvatarInput = z.object({
+  sessionId: z.string().min(1),
+  sourceAvatarUrl: z.string().url(),
+  editDescription: z.string().min(1).max(500),
+  username: z.string().optional().default(""),
+  style: z.string().optional().default("cyberpunk"),
+  logo: z.string().optional().default("Core"),
+});
+
 // ========== ROUTER ==========
 
 export const appRouter = router({
@@ -220,14 +240,12 @@ export const appRouter = router({
 
   avatar: router({
     /**
-     * Generate a new unique avatar using AI image generation.
-     * The generated avatar ALWAYS follows the exact visual style of the 30 pre-generated
-     * avatars: bold line art, black background, golden halo, dark hoodie with Zcash badge.
+     * Generate a NEW unique avatar using AI image generation.
+     * Uses one of the 30 pre-generated avatars as style reference.
      */
     generate: publicProcedure
       .input(generateAvatarInput)
       .mutation(async ({ input }) => {
-        // Generate unique hash for this avatar
         const avatarHash = generateAvatarHash({
           style: input.style,
           hair: input.hair,
@@ -238,7 +256,6 @@ export const appRouter = router({
           customPrompt: input.customPrompt,
         });
 
-        // Build the AI prompt with strict style enforcement
         const prompt = buildAvatarPrompt({
           style: input.style,
           hair: input.hair,
@@ -250,14 +267,11 @@ export const appRouter = router({
           uniqueSeed: avatarHash.substring(0, 16),
         });
 
-        // Pick a random reference image from the full set of 10 originals
-        // This ensures the AI has a strong visual reference for the correct style
         const referenceUrl =
           ALL_REFERENCE_IMAGES[
             Math.floor(Math.random() * ALL_REFERENCE_IMAGES.length)
           ];
 
-        // Generate the image using AI with the reference image for style consistency
         const { url: imageUrl } = await generateImage({
           prompt,
           originalImages: [
@@ -272,7 +286,6 @@ export const appRouter = router({
           throw new Error("Image generation failed - no URL returned");
         }
 
-        // Save to database
         const saved = await saveAvatar({
           sessionId: input.sessionId,
           username: input.username || null,
@@ -288,7 +301,6 @@ export const appRouter = router({
           avatarHash,
         });
 
-        // Get updated generation count for this session
         const generationCount = await getSessionGenerationCount(
           input.sessionId
         );
@@ -301,7 +313,71 @@ export const appRouter = router({
       }),
 
     /**
-     * Get the generation count for a session (to determine if custom prompt is available)
+     * EDIT an existing avatar - applies modifications to the SAME avatar
+     * without changing its identity. Uses the current avatar image as the
+     * reference so the AI only makes the requested changes.
+     */
+    edit: publicProcedure
+      .input(editAvatarInput)
+      .mutation(async ({ input }) => {
+        const editPrompt = buildEditPrompt(input.editDescription);
+
+        // Use the user's CURRENT avatar as the reference image
+        // This tells the AI to modify THIS specific image, not create a new one
+        const { url: imageUrl } = await generateImage({
+          prompt: editPrompt,
+          originalImages: [
+            {
+              url: input.sourceAvatarUrl,
+              mimeType: "image/png",
+            },
+          ],
+        });
+
+        if (!imageUrl) {
+          throw new Error("Image editing failed - no URL returned");
+        }
+
+        const avatarHash = crypto
+          .createHash("sha256")
+          .update(
+            JSON.stringify({
+              sourceUrl: input.sourceAvatarUrl,
+              edit: input.editDescription,
+              timestamp: Date.now(),
+              random: crypto.randomBytes(16).toString("hex"),
+            })
+          )
+          .digest("hex");
+
+        const saved = await saveAvatar({
+          sessionId: input.sessionId,
+          username: input.username || null,
+          style: input.style || "cyberpunk",
+          hair: "short",
+          beard: "none",
+          skinTone: "medium",
+          glasses: 0,
+          logo: input.logo || "Core",
+          customPrompt: `[EDIT] ${input.editDescription}`,
+          referenceUrl: input.sourceAvatarUrl,
+          imageUrl,
+          avatarHash,
+        });
+
+        const generationCount = await getSessionGenerationCount(
+          input.sessionId
+        );
+
+        return {
+          avatar: saved,
+          generationCount,
+          canUseCustomPrompt: generationCount >= 3,
+        };
+      }),
+
+    /**
+     * Get the generation count for a session
      */
     getSessionInfo: publicProcedure
       .input(z.object({ sessionId: z.string().min(1) }))

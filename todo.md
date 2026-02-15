@@ -33,3 +33,8 @@
 - [x] Restrict custom prompt to only physiognomy/style changes, never logo changes
 - [x] Use reference images from the 30 avatars as style guide for AI generation
 - [x] Test new prompt produces avatars consistent with existing database
+- [x] Implement edit mode: custom mods should edit the EXISTING avatar, not generate a new one
+- [x] Backend: add editAvatar procedure that uses the current avatar image as reference
+- [x] Frontend: after generating, show edit controls that modify the same avatar
+- [x] Frontend: clear separation between "Generate New" and "Edit Current" flows
+- [x] Test edit flow preserves avatar identity while applying modifications

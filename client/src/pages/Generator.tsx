@@ -1,6 +1,6 @@
-import { useState, useCallback, useEffect, useMemo } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { trpc } from "@/lib/trpc";
-import { Camera, Download, Loader2, Sparkles, Zap } from "lucide-react";
+import { Camera, Download, Loader2, Sparkles, Zap, Pencil } from "lucide-react";
 import { toast } from "sonner";
 
 // --- CONFIGURATION & CONSTANTS ---
@@ -44,7 +44,7 @@ export default function Generator() {
   });
   const [logo, setLogo] = useState("Core");
   const [username, setUsername] = useState("");
-  const [customPrompt, setCustomPrompt] = useState("");
+  const [editDescription, setEditDescription] = useState("");
   const [currentPFP, setCurrentPFP] = useState<{
     imageUrl: string;
     username: string;
@@ -60,7 +60,7 @@ export default function Generator() {
   const generationCount = sessionInfo.data?.generationCount ?? 0;
   const canUseCustomPrompt = generationCount >= 3;
 
-  // Generate mutation
+  // Generate mutation (creates a NEW avatar)
   const generateMutation = trpc.avatar.generate.useMutation({
     onSuccess: (data) => {
       setCurrentPFP({
@@ -68,6 +68,7 @@ export default function Generator() {
         username: data.avatar.username || "anon",
         style: data.avatar.style,
       });
+      setEditDescription("");
       sessionInfo.refetch();
       toast.success("Identity generated successfully!");
     },
@@ -77,7 +78,26 @@ export default function Generator() {
     },
   });
 
-  const loading = generateMutation.isPending;
+  // Edit mutation (modifies the EXISTING avatar)
+  const editMutation = trpc.avatar.edit.useMutation({
+    onSuccess: (data) => {
+      setCurrentPFP({
+        imageUrl: data.avatar.imageUrl,
+        username: data.avatar.username || "anon",
+        style: data.avatar.style,
+      });
+      setEditDescription("");
+      sessionInfo.refetch();
+      toast.success("Avatar edited successfully!");
+    },
+    onError: (error) => {
+      console.error("Edit error:", error);
+      toast.error("Error editing avatar. Please try again.");
+    },
+  });
+
+  const loading = generateMutation.isPending || editMutation.isPending;
+  const isEditing = editMutation.isPending;
 
   const generatePFP = useCallback(() => {
     generateMutation.mutate({
@@ -89,15 +109,35 @@ export default function Generator() {
       skinTone: physiognomy.skinTone,
       glasses: physiognomy.glasses,
       logo,
-      customPrompt: canUseCustomPrompt && customPrompt ? customPrompt : undefined,
     });
-  }, [sessionId, username, physiognomy, logo, customPrompt, canUseCustomPrompt, generateMutation]);
+  }, [sessionId, username, physiognomy, logo, generateMutation]);
+
+  const editPFP = useCallback(() => {
+    if (!currentPFP || !editDescription.trim()) {
+      toast.error("Please enter a modification description.");
+      return;
+    }
+    editMutation.mutate({
+      sessionId,
+      sourceAvatarUrl: currentPFP.imageUrl,
+      editDescription: editDescription.trim(),
+      username: username || undefined,
+      style: physiognomy.style,
+      logo,
+    });
+  }, [sessionId, currentPFP, editDescription, username, physiognomy.style, logo, editMutation]);
 
   const generationSteps = [
     "Initializing Neural Network...",
     "Analyzing Biometric Parameters...",
     "Generating Unique Identity...",
     "Minting Avatar to Blockchain...",
+  ];
+  const editSteps = [
+    "Analyzing Current Avatar...",
+    "Applying Modifications...",
+    "Preserving Identity...",
+    "Finalizing Edit...",
   ];
   const [stepIndex, setStepIndex] = useState(0);
 
@@ -107,10 +147,13 @@ export default function Generator() {
       return;
     }
     const interval = setInterval(() => {
-      setStepIndex((prev) => (prev + 1) % generationSteps.length);
+      const steps = isEditing ? editSteps : generationSteps;
+      setStepIndex((prev) => (prev + 1) % steps.length);
     }, 3000);
     return () => clearInterval(interval);
-  }, [loading]);
+  }, [loading, isEditing]);
+
+  const activeSteps = isEditing ? editSteps : generationSteps;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[480px_1fr] gap-8">
@@ -273,11 +316,12 @@ export default function Generator() {
           />
         </section>
 
-        {/* Custom Prompt (unlocked after 3 generations) */}
+        {/* ===== EDIT CURRENT AVATAR SECTION ===== */}
+        {/* This section only appears after an avatar has been generated AND after 3 generations */}
         <section className="rounded-xl bg-[#111] border border-gray-800 p-5 relative overflow-hidden">
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-yellow-400 font-black text-sm tracking-wider flex items-center gap-2">
-              <span className="text-yellow-400/60">04 //</span> CUSTOM MODS
+              <span className="text-yellow-400/60">04 //</span> EDIT AVATAR
             </h2>
             <div className="flex items-center gap-1.5">
               <Sparkles className={`w-3.5 h-3.5 ${canUseCustomPrompt ? "text-yellow-400" : "text-gray-600"}`} />
@@ -291,19 +335,66 @@ export default function Generator() {
 
           {canUseCustomPrompt ? (
             <>
-              <label className="text-gray-500 text-[10px] uppercase tracking-wider font-bold">
-                Describe face/hair modifications
-              </label>
-              <textarea
-                value={customPrompt}
-                onChange={(e) => setCustomPrompt(e.target.value)}
-                placeholder='e.g. "add a scar on the cheek", "add an earring", "cybernetic eye implant", "add a tattoo on the neck"'
-                rows={3}
-                className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none resize-none"
-              />
-              <p className="text-gray-600 text-[10px] mt-1.5 italic">
-                Only face, hair, expression, and accessory changes are allowed. The Zcash logo, hoodie, and background style are always preserved.
-              </p>
+              {currentPFP ? (
+                <div className="space-y-3">
+                  <div className="flex items-start gap-3 p-3 bg-[#0a0a0a] rounded-lg border border-gray-800">
+                    <img
+                      src={currentPFP.imageUrl}
+                      alt="Current avatar"
+                      className="w-14 h-14 rounded-lg object-cover border border-yellow-400/30 shrink-0"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-yellow-400 text-[10px] uppercase tracking-wider font-bold">
+                        Editing this avatar
+                      </p>
+                      <p className="text-gray-400 text-[11px] mt-0.5">
+                        Your modifications will be applied to this exact avatar. The character's identity, style, and Zcash branding will be preserved.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="text-gray-500 text-[10px] uppercase tracking-wider font-bold">
+                      Describe what to add or change
+                    </label>
+                    <textarea
+                      value={editDescription}
+                      onChange={(e) => setEditDescription(e.target.value)}
+                      placeholder='e.g. "add earrings", "add a scar on the cheek", "add a cybernetic eye implant", "add a tattoo on the neck"'
+                      rows={3}
+                      maxLength={500}
+                      className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none resize-none"
+                    />
+                    <p className="text-gray-600 text-[10px] mt-1.5 italic">
+                      Only face, hair, expression, and accessory changes are allowed. The Zcash logo, hoodie, and background are always preserved.
+                    </p>
+                  </div>
+
+                  <button
+                    onClick={editPFP}
+                    disabled={loading || !editDescription.trim()}
+                    className="w-full bg-[#111] border-2 border-yellow-400 text-yellow-400 font-black py-3 rounded-xl hover:bg-yellow-400/10 disabled:opacity-40 disabled:cursor-not-allowed transition-all text-sm tracking-wider flex items-center justify-center gap-2"
+                  >
+                    {isEditing ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>{editSteps[stepIndex]}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Pencil className="w-4 h-4" />
+                        <span>EDIT CURRENT AVATAR</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              ) : (
+                <div className="text-center py-4">
+                  <p className="text-gray-500 text-xs">
+                    Generate an avatar first, then you can edit it here
+                  </p>
+                </div>
+              )}
             </>
           ) : (
             <div className="text-center py-3">
@@ -320,7 +411,7 @@ export default function Generator() {
                 ))}
               </div>
               <p className="text-gray-500 text-xs">
-                Generate {3 - generationCount} more avatar{3 - generationCount !== 1 ? "s" : ""} to unlock custom text modifications
+                Generate {3 - generationCount} more avatar{3 - generationCount !== 1 ? "s" : ""} to unlock avatar editing
               </p>
             </div>
           )}
@@ -336,13 +427,13 @@ export default function Generator() {
           )}
         </div>
 
-        {/* Generate Button */}
+        {/* Generate NEW Button */}
         <button
           onClick={generatePFP}
           disabled={loading}
           className="w-full bg-yellow-400 text-black font-black py-3.5 rounded-xl hover:bg-yellow-300 disabled:opacity-50 transition-all text-sm tracking-wider shadow-lg shadow-yellow-400/20 flex items-center justify-center gap-2"
         >
-          {loading ? (
+          {generateMutation.isPending ? (
             <>
               <Loader2 className="w-4 h-4 animate-spin" />
               <span>{generationSteps[stepIndex]}</span>
@@ -350,7 +441,7 @@ export default function Generator() {
           ) : (
             <>
               <Zap className="w-4 h-4" />
-              <span>GENERATE IDENTITY</span>
+              <span>GENERATE NEW IDENTITY</span>
             </>
           )}
         </button>
@@ -394,7 +485,7 @@ export default function Generator() {
               <Loader2 className="absolute inset-0 m-auto w-12 h-12 text-yellow-400 animate-spin" />
             </div>
             <p className="text-sm text-yellow-400/80 font-mono animate-pulse">
-              {generationSteps[stepIndex]}
+              {activeSteps[stepIndex]}
             </p>
             <p className="text-xs text-gray-600 mt-2">
               AI generation may take 10-20 seconds
@@ -427,7 +518,11 @@ export default function Generator() {
                       style: avatar.style,
                     })
                   }
-                  className="rounded-lg overflow-hidden border border-gray-800 hover:border-yellow-400/50 transition-all"
+                  className={`rounded-lg overflow-hidden border transition-all ${
+                    currentPFP?.imageUrl === avatar.imageUrl
+                      ? "border-yellow-400 ring-2 ring-yellow-400/30"
+                      : "border-gray-800 hover:border-yellow-400/50"
+                  }`}
                 >
                   <img
                     src={avatar.imageUrl}

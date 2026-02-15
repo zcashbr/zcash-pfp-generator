@@ -293,6 +293,79 @@ describe("avatar.getSessionInfo", () => {
   });
 });
 
+describe("avatar.edit", () => {
+  beforeEach(async () => {
+    const db = await import("./db");
+    (db as any)._reset();
+  });
+
+  it("edits an existing avatar using it as reference image", async () => {
+    const ctx = createPublicContext();
+    const caller = appRouter.createCaller(ctx);
+
+    // First generate an avatar
+    const generated = await caller.avatar.generate({
+      sessionId: "edit-session",
+      username: "edituser",
+      style: "cyberpunk",
+      hair: "short",
+      beard: "none",
+      skinTone: "medium",
+      glasses: false,
+      logo: "Core",
+    });
+
+    // Now edit it
+    const edited = await caller.avatar.edit({
+      sessionId: "edit-session",
+      sourceAvatarUrl: generated.avatar.imageUrl,
+      editDescription: "add earrings",
+      username: "edituser",
+      style: "cyberpunk",
+      logo: "Core",
+    });
+
+    expect(edited).toBeDefined();
+    expect(edited.avatar).toBeDefined();
+    expect(edited.avatar.imageUrl).toBe(
+      "https://storage.example.com/generated/test-avatar.png"
+    );
+    expect(edited.avatar.sessionId).toBe("edit-session");
+    expect(edited.avatar.customPrompt).toBe("[EDIT] add earrings");
+    expect(edited.avatar.referenceUrl).toBe(generated.avatar.imageUrl);
+    // Generation count should increase (edit counts as a generation)
+    expect(edited.generationCount).toBe(2);
+  });
+
+  it("rejects edit with empty description", async () => {
+    const ctx = createPublicContext();
+    const caller = appRouter.createCaller(ctx);
+
+    await expect(
+      caller.avatar.edit({
+        sessionId: "edit-session",
+        sourceAvatarUrl: "https://example.com/avatar.png",
+        editDescription: "",
+        username: "edituser",
+      })
+    ).rejects.toThrow();
+  });
+
+  it("rejects edit with invalid source URL", async () => {
+    const ctx = createPublicContext();
+    const caller = appRouter.createCaller(ctx);
+
+    await expect(
+      caller.avatar.edit({
+        sessionId: "edit-session",
+        sourceAvatarUrl: "not-a-url",
+        editDescription: "add earrings",
+        username: "edituser",
+      })
+    ).rejects.toThrow();
+  });
+});
+
 describe("avatar.gallery", () => {
   beforeEach(async () => {
     const db = await import("./db");
