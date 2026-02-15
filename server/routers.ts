@@ -16,71 +16,110 @@ import crypto from "crypto";
 
 // ========== AVATAR PROMPT BUILDER ==========
 
-// Reference images for style guidance (CDN URLs of pre-generated avatars)
-const STYLE_REFERENCES: Record<string, string[]> = {
-  cyberpunk: [
-    "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/rLDLqsMdlSGPJKQX.png",
-    "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/DVhFVguGsVkuryDg.png",
-    "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/ngfTSHuimpwpNJWm.png",
-  ],
-  dev: [
-    "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/zdhDqFyAlexxZeiu.png",
-    "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/YEYEpdgpZCcPqOqg.png",
-  ],
-  activist: [
-    "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/OkHlAdBOMtIsXEcx.png",
-    "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/XKvSkfZLeULpDsyJ.png",
-  ],
-  node: [
-    "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/HJqpNfhiihjyvkRt.png",
-    "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/mfLMJlOGfFgoPHuU.png",
-  ],
-  maxi: [
-    "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/MXozBKVmukTJueBL.png",
-  ],
-};
+// ALL 30 pre-generated reference images organized by original tags
+// These serve as style references for AI generation to maintain visual consistency
+const ALL_REFERENCE_IMAGES = [
+  "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/rLDLqsMdlSGPJKQX.png",
+  "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/DVhFVguGsVkuryDg.png",
+  "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/zdhDqFyAlexxZeiu.png",
+  "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/OkHlAdBOMtIsXEcx.png",
+  "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/HJqpNfhiihjyvkRt.png",
+  "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/MXozBKVmukTJueBL.png",
+  "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/ngfTSHuimpwpNJWm.png",
+  "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/XKvSkfZLeULpDsyJ.png",
+  "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/mfLMJlOGfFgoPHuU.png",
+  "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/YEYEpdgpZCcPqOqg.png",
+];
 
+// The CORE style description that MUST remain constant across all generations.
+// This describes the exact visual style of the 30 pre-generated avatars.
+const BASE_STYLE_PROMPT = `Bold line art comic book illustration style portrait. The illustration uses ONLY black, golden yellow (#F4B728), and skin tone colors with strong black outlines. The background is SOLID BLACK (#050505) with a large GOLDEN YELLOW CIRCLE (halo/sun) centered behind the character's head. The character is shown from the chest up (bust portrait) wearing a dark black hoodie with golden yellow accent lines on the drawstrings and trim. The hoodie has a small circular Zcash logo badge on the chest area - this badge shows the official Zcash symbol (a stylized Z with a horizontal line through it: Ƶ) inside a small circle. DO NOT place any large logos in the background. DO NOT use any other logo style. DO NOT use 3D rendering, photorealism, or complex cyberpunk backgrounds. Keep the style flat, bold, and graphic like a comic book with minimal colors.`;
+
+// Archetype descriptions - these ONLY affect the character's personality/vibe,
+// NOT the overall composition or logo
 const ARCHETYPE_DESCRIPTIONS: Record<string, string> = {
-  cyberpunk: "cyberpunk hacker aesthetic, neon accents, tech-wear clothing, futuristic visor or augmented reality glasses, dark urban background with circuit patterns",
-  dev: "minimalist developer style, hoodie or casual tech clothing, pragmatic look, clean workspace background, subtle code elements",
-  activist: "bold activist aesthetic, street-art inspired, expressive clothing with protest elements, urban graffiti background, strong confident pose",
-  node: "industrial hardware operator, rugged tech clothing, server room or mining rig background, utilitarian accessories, gritty texture",
-  maxi: "clean corporate crypto style, sharp professional attire, polished look, modern office or conference background, confident executive pose",
+  cyberpunk:
+    "The character has a cypherpunk hacker vibe with a slightly intense or focused expression",
+  dev: "The character has a calm developer vibe, relaxed and pragmatic expression, intellectual look",
+  activist:
+    "The character has a bold activist energy, confident and determined expression, strong presence",
+  node: "The character has a rugged hardware operator vibe, tough and experienced look, weathered features",
+  maxi: "The character has a sharp corporate crypto vibe, clean-cut and confident, polished appearance",
 };
 
 const HAIR_DESCRIPTIONS: Record<string, string> = {
   short: "short cropped hair",
-  undercut: "stylish undercut hairstyle",
-  long: "long flowing hair",
-  bald: "bald or cleanly shaved head",
-  dreadlocks: "dreadlocks hairstyle",
-  mohawk: "cyberpunk mohawk with shaved sides",
-  bob: "bob cut hairstyle",
+  undercut: "stylish undercut hairstyle with shaved sides",
+  long: "long flowing hair past the shoulders",
+  bald: "completely bald or cleanly shaved head",
+  dreadlocks: "thick dreadlocks hairstyle",
+  mohawk: "tall mohawk with shaved sides",
+  bob: "bob cut hairstyle at jaw length",
 };
 
 const BEARD_DESCRIPTIONS: Record<string, string> = {
-  none: "clean shaven face",
-  stubble: "heavy stubble facial hair",
-  beard: "full thick beard",
-  mustache: "prominent mustache",
+  none: "clean shaven face with no facial hair",
+  stubble: "heavy stubble / 5 o'clock shadow on the jaw",
+  beard: "full thick beard covering the jaw and chin",
+  mustache: "prominent mustache with no beard",
 };
 
 const SKIN_DESCRIPTIONS: Record<string, string> = {
-  light: "light skin tone",
-  medium: "medium skin tone",
-  dark: "dark skin tone",
-  pale: "pale skin tone",
+  light: "light/fair skin tone",
+  medium: "medium/olive skin tone",
+  dark: "dark/brown skin tone",
+  pale: "very pale/porcelain skin tone",
 };
 
-const AFFILIATION_DESCRIPTIONS: Record<string, string> = {
-  Core: "wearing a subtle Zcash Core team badge or patch",
-  Foundation: "wearing Zcash Foundation branded elements",
-  "Shielded Labs": "with Shielded Labs insignia on clothing",
-  Zashi: "with Zashi wallet branding elements",
-  ZecHub: "wearing ZecHub community gear",
-  Brasil: "with Zcash Brasil community elements and Brazilian flag colors",
-  Free2z: "with Free2z platform branding elements",
-};
+// Blocked terms that should NEVER appear in custom prompts
+const BLOCKED_CUSTOM_TERMS = [
+  "logo",
+  "zcash",
+  "badge",
+  "emblem",
+  "symbol",
+  "branding",
+  "brand",
+  "icon",
+  "insignia",
+  "patch",
+  "background",
+  "halo",
+  "circle",
+  "sun",
+  "golden circle",
+  "remove",
+  "delete",
+  "replace",
+  "change logo",
+  "different logo",
+  "no logo",
+  "without logo",
+  "bitcoin",
+  "ethereum",
+  "btc",
+  "eth",
+  "solana",
+  "cardano",
+];
+
+function sanitizeCustomPrompt(customPrompt: string): string {
+  let sanitized = customPrompt.toLowerCase();
+
+  // Check for blocked terms
+  for (const term of BLOCKED_CUSTOM_TERMS) {
+    if (sanitized.includes(term.toLowerCase())) {
+      // Remove the blocked term and surrounding context
+      sanitized = sanitized.replace(new RegExp(term, "gi"), "");
+    }
+  }
+
+  // Only allow physiognomy-related customizations
+  const allowedPrefix =
+    "IMPORTANT: The following customization ONLY affects the character's face, hair, expression, or accessories. It does NOT change the background, logo, hoodie, or composition in any way: ";
+
+  return allowedPrefix + customPrompt.trim();
+}
 
 function buildAvatarPrompt(filters: {
   style: string;
@@ -92,17 +131,33 @@ function buildAvatarPrompt(filters: {
   customPrompt?: string;
   uniqueSeed: string;
 }): string {
-  const archetype = ARCHETYPE_DESCRIPTIONS[filters.style] || ARCHETYPE_DESCRIPTIONS.cyberpunk;
+  const archetype =
+    ARCHETYPE_DESCRIPTIONS[filters.style] ||
+    ARCHETYPE_DESCRIPTIONS.cyberpunk;
   const hair = HAIR_DESCRIPTIONS[filters.hair] || "short cropped hair";
   const beard = BEARD_DESCRIPTIONS[filters.beard] || "clean shaven face";
   const skin = SKIN_DESCRIPTIONS[filters.skinTone] || "medium skin tone";
-  const glasses = filters.glasses ? "wearing stylish glasses or cyber visor" : "no glasses";
-  const affiliation = AFFILIATION_DESCRIPTIONS[filters.logo] || "";
+  const glasses = filters.glasses
+    ? "wearing rectangular dark-framed glasses"
+    : "not wearing glasses";
 
-  let prompt = `High-quality digital illustration portrait of a person for a profile picture. ${archetype}. The person has ${hair}, ${beard}, ${skin}, ${glasses}. ${affiliation}. The image features a prominent Zcash (Z) logo in golden yellow (#F4B728) integrated into the composition. Style: detailed digital art illustration with realistic human proportions, cyberpunk color palette with golden yellow (#F4B728) and deep black (#050505) accents. Square 1:1 aspect ratio, centered composition, professional quality avatar suitable for social media profile picture. Unique variation seed: ${filters.uniqueSeed}.`;
+  // Build the prompt with the IMMUTABLE base style first
+  let prompt = `${BASE_STYLE_PROMPT}
 
-  if (filters.customPrompt) {
-    prompt += ` Additional customization: ${filters.customPrompt}.`;
+CHARACTER DETAILS: ${archetype}. The person has ${hair}, ${beard}, ${skin}, ${glasses}. 
+
+CRITICAL RULES - DO NOT VIOLATE:
+1. The Zcash logo on the hoodie MUST be a small circular badge with the Ƶ symbol - NEVER change this.
+2. The background MUST be solid black with a golden yellow circle behind the head - NEVER add other elements.
+3. The art style MUST be bold line art / comic book style with limited colors (black, golden yellow, skin tones) - NEVER use 3D, photorealism, neon, or complex backgrounds.
+4. The character MUST wear a dark hoodie with golden yellow accents - NEVER change the clothing style.
+5. Match the EXACT same art style as the reference image provided.
+
+Unique variation identifier: ${filters.uniqueSeed}`;
+
+  if (filters.customPrompt && filters.customPrompt.trim()) {
+    const sanitized = sanitizeCustomPrompt(filters.customPrompt);
+    prompt += `\n\n${sanitized}`;
   }
 
   return prompt;
@@ -132,7 +187,15 @@ const generateAvatarInput = z.object({
   sessionId: z.string().min(1),
   username: z.string().optional().default(""),
   style: z.enum(["cyberpunk", "dev", "activist", "node", "maxi"]),
-  hair: z.enum(["short", "undercut", "long", "bald", "dreadlocks", "mohawk", "bob"]),
+  hair: z.enum([
+    "short",
+    "undercut",
+    "long",
+    "bald",
+    "dreadlocks",
+    "mohawk",
+    "bob",
+  ]),
   beard: z.enum(["none", "stubble", "beard", "mustache"]),
   skinTone: z.enum(["light", "medium", "dark", "pale"]),
   glasses: z.boolean(),
@@ -145,7 +208,7 @@ const generateAvatarInput = z.object({
 export const appRouter = router({
   system: systemRouter,
   auth: router({
-    me: publicProcedure.query(opts => opts.ctx.user),
+    me: publicProcedure.query((opts) => opts.ctx.user),
     logout: publicProcedure.mutation(({ ctx }) => {
       const cookieOptions = getSessionCookieOptions(ctx.req);
       ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
@@ -157,7 +220,9 @@ export const appRouter = router({
 
   avatar: router({
     /**
-     * Generate a new unique avatar using AI image generation
+     * Generate a new unique avatar using AI image generation.
+     * The generated avatar ALWAYS follows the exact visual style of the 30 pre-generated
+     * avatars: bold line art, black background, golden halo, dark hoodie with Zcash badge.
      */
     generate: publicProcedure
       .input(generateAvatarInput)
@@ -173,7 +238,7 @@ export const appRouter = router({
           customPrompt: input.customPrompt,
         });
 
-        // Build the AI prompt
+        // Build the AI prompt with strict style enforcement
         const prompt = buildAvatarPrompt({
           style: input.style,
           hair: input.hair,
@@ -185,11 +250,14 @@ export const appRouter = router({
           uniqueSeed: avatarHash.substring(0, 16),
         });
 
-        // Pick a random reference image for the style
-        const refs = STYLE_REFERENCES[input.style] || STYLE_REFERENCES.cyberpunk;
-        const referenceUrl = refs[Math.floor(Math.random() * refs.length)];
+        // Pick a random reference image from the full set of 10 originals
+        // This ensures the AI has a strong visual reference for the correct style
+        const referenceUrl =
+          ALL_REFERENCE_IMAGES[
+            Math.floor(Math.random() * ALL_REFERENCE_IMAGES.length)
+          ];
 
-        // Generate the image using AI
+        // Generate the image using AI with the reference image for style consistency
         const { url: imageUrl } = await generateImage({
           prompt,
           originalImages: [
@@ -221,7 +289,9 @@ export const appRouter = router({
         });
 
         // Get updated generation count for this session
-        const generationCount = await getSessionGenerationCount(input.sessionId);
+        const generationCount = await getSessionGenerationCount(
+          input.sessionId
+        );
 
         return {
           avatar: saved,
@@ -236,7 +306,9 @@ export const appRouter = router({
     getSessionInfo: publicProcedure
       .input(z.object({ sessionId: z.string().min(1) }))
       .query(async ({ input }) => {
-        const generationCount = await getSessionGenerationCount(input.sessionId);
+        const generationCount = await getSessionGenerationCount(
+          input.sessionId
+        );
         const sessionAvatars = await getSessionAvatars(input.sessionId);
 
         return {

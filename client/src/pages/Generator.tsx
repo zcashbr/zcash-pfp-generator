@@ -292,15 +292,18 @@ export default function Generator() {
           {canUseCustomPrompt ? (
             <>
               <label className="text-gray-500 text-[10px] uppercase tracking-wider font-bold">
-                Describe modifications
+                Describe face/hair modifications
               </label>
               <textarea
                 value={customPrompt}
                 onChange={(e) => setCustomPrompt(e.target.value)}
-                placeholder='e.g. "add an earring", "shorter hair", "cybernetic eye implant"'
+                placeholder='e.g. "add a scar on the cheek", "add an earring", "cybernetic eye implant", "add a tattoo on the neck"'
                 rows={3}
                 className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none resize-none"
               />
+              <p className="text-gray-600 text-[10px] mt-1.5 italic">
+                Only face, hair, expression, and accessory changes are allowed. The Zcash logo, hoodie, and background style are always preserved.
+              </p>
             </>
           ) : (
             <div className="text-center py-3">

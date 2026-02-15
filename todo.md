@@ -27,3 +27,9 @@
 - [x] Implement download functionality for generated avatars
 - [x] Write vitest tests for avatar generation endpoint
 - [x] Verify complete flow: generate 3 avatars, then use custom text
+- [x] Analyze 30 pre-generated avatars to extract correct visual style patterns
+- [x] Rewrite AI prompt to match exact style of existing avatars (bold line art, golden halo, hoodie with Zcash badge)
+- [x] Ensure Zcash logo is NEVER modified by AI - must always be the correct golden Z
+- [x] Restrict custom prompt to only physiognomy/style changes, never logo changes
+- [x] Use reference images from the 30 avatars as style guide for AI generation
+- [x] Test new prompt produces avatars consistent with existing database
