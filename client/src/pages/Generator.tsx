@@ -156,136 +156,130 @@ export default function Generator() {
   const activeSteps = isEditing ? editSteps : generationSteps;
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[520px_1fr] gap-6">
-      {/* Controls */}
-      <div className="space-y-3">
-        {/* Archetype */}
+    <div className="space-y-5">
+      {/* ===== ROW 1: Three configuration columns ===== */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {/* Column 1: Archetype */}
         <section className="rounded-xl bg-[#111] border border-gray-800 p-4">
-          <h2 className="text-yellow-400 font-black text-base tracking-wider mb-3 flex items-center gap-2">
+          <h2 className="text-yellow-400 font-black text-sm tracking-wider mb-3 flex items-center gap-2">
             <span className="text-yellow-400/60">01 //</span> ARCHETYPE
           </h2>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 gap-1.5">
             {AVATAR_STYLES.map((style) => (
               <button
                 key={style.id}
                 onClick={() =>
                   setPhysiognomy({ ...physiognomy, style: style.id })
                 }
-                className={`p-3 rounded-lg text-left transition-all ${
+                className={`p-2.5 rounded-lg text-left transition-all ${
                   physiognomy.style === style.id
                     ? "bg-yellow-400 text-black ring-2 ring-yellow-300"
                     : "bg-[#1a1a1a] border border-gray-800 text-gray-200 hover:border-yellow-400/50"
                 }`}
               >
                 <div className="font-bold text-sm uppercase">{style.label}</div>
-                <div className="text-xs mt-0.5 opacity-70">{style.desc}</div>
+                <div className="text-[11px] mt-0.5 opacity-70 leading-tight">{style.desc}</div>
               </button>
             ))}
           </div>
         </section>
 
-        {/* Physiognomy */}
+        {/* Column 2: Physiognomy */}
         <section className="rounded-xl bg-[#111] border border-gray-800 p-4">
-          <h2 className="text-yellow-400 font-black text-base tracking-wider mb-3 flex items-center gap-2">
+          <h2 className="text-yellow-400 font-black text-sm tracking-wider mb-3 flex items-center gap-2">
             <span className="text-yellow-400/60">02 //</span> PHYSIOGNOMY
           </h2>
-          <div className="space-y-2.5">
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-                  Hair Style
-                </label>
-                <select
-                  value={physiognomy.hair}
-                  onChange={(e) =>
-                    setPhysiognomy({
-                      ...physiognomy,
-                      hair: e.target.value as typeof physiognomy.hair,
-                    })
-                  }
-                  className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none">
-
-                  <option value="short">Short Crop</option>
-                  <option value="undercut">Undercut</option>
-                  <option value="long">Long Hair</option>
-                  <option value="bald">Bald / Shaved</option>
-                  <option value="dreadlocks">Dreadlocks</option>
-                  <option value="mohawk">Cyber Mohawk</option>
-                  <option value="bob">Bob Cut</option>
-                </select>
-              </div>
-              <div>
-                <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-                  Facial Hair
-                </label>
-                <select
-                  value={physiognomy.beard}
-                  onChange={(e) =>
-                    setPhysiognomy({
-                      ...physiognomy,
-                      beard: e.target.value as typeof physiognomy.beard,
-                    })
-                  }
-                  className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
-                >
-                  <option value="none">Clean Shaven</option>
-                  <option value="stubble">Heavy Stubble</option>
-                  <option value="beard">Full Beard</option>
-                  <option value="mustache">Mustache</option>
-                </select>
-              </div>
+          <div className="space-y-3">
+            <div>
+              <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
+                Hair Style
+              </label>
+              <select
+                value={physiognomy.hair}
+                onChange={(e) =>
+                  setPhysiognomy({
+                    ...physiognomy,
+                    hair: e.target.value as typeof physiognomy.hair,
+                  })
+                }
+                className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
+              >
+                <option value="short">Short Crop</option>
+                <option value="undercut">Undercut</option>
+                <option value="long">Long Hair</option>
+                <option value="bald">Bald / Shaved</option>
+                <option value="dreadlocks">Dreadlocks</option>
+                <option value="mohawk">Cyber Mohawk</option>
+                <option value="bob">Bob Cut</option>
+              </select>
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-                  Skin Tone
-                </label>
-                <select
-                  value={physiognomy.skinTone}
-                  onChange={(e) =>
-                    setPhysiognomy({
-                      ...physiognomy,
-                      skinTone: e.target.value as typeof physiognomy.skinTone,
-                    })
-                  }
-                  className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
-                >
-                  <option value="light">Light</option>
-                  <option value="medium">Medium</option>
-                  <option value="dark">Dark</option>
-                  <option value="pale">Pale</option>
-                </select>
-              </div>
-              <div className="flex items-end">
-                <button
-                  onClick={() =>
-                    setPhysiognomy({
-                      ...physiognomy,
-                      glasses: !physiognomy.glasses,
-                    })
-                  }
-                  className={`w-full p-2.5 rounded-lg font-bold text-base transition-all ${
-                    physiognomy.glasses
-                      ? "bg-white text-black"
-                      : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
-                  }`}
-                >
-                  &#128083; Glasses
-                </button>
-              </div>
+            <div>
+              <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
+                Facial Hair
+              </label>
+              <select
+                value={physiognomy.beard}
+                onChange={(e) =>
+                  setPhysiognomy({
+                    ...physiognomy,
+                    beard: e.target.value as typeof physiognomy.beard,
+                  })
+                }
+                className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
+              >
+                <option value="none">Clean Shaven</option>
+                <option value="stubble">Heavy Stubble</option>
+                <option value="beard">Full Beard</option>
+                <option value="mustache">Mustache</option>
+              </select>
             </div>
+            <div>
+              <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
+                Skin Tone
+              </label>
+              <select
+                value={physiognomy.skinTone}
+                onChange={(e) =>
+                  setPhysiognomy({
+                    ...physiognomy,
+                    skinTone: e.target.value as typeof physiognomy.skinTone,
+                  })
+                }
+                className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
+              >
+                <option value="light">Light</option>
+                <option value="medium">Medium</option>
+                <option value="dark">Dark</option>
+                <option value="pale">Pale</option>
+              </select>
+            </div>
+            <button
+              onClick={() =>
+                setPhysiognomy({
+                  ...physiognomy,
+                  glasses: !physiognomy.glasses,
+                })
+              }
+              className={`w-full p-2.5 rounded-lg font-bold text-sm transition-all ${
+                physiognomy.glasses
+                  ? "bg-white text-black"
+                  : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
+              }`}
+            >
+              &#128083; Glasses
+            </button>
           </div>
         </section>
 
-        {/* Affiliation */}
+        {/* Column 3: Affiliation + Username */}
         <section className="rounded-xl bg-[#111] border border-gray-800 p-4">
-          <h2 className="text-yellow-400 font-black text-base tracking-wider mb-3 flex items-center gap-2">
+          <h2 className="text-yellow-400 font-black text-sm tracking-wider mb-3 flex items-center gap-2">
             <span className="text-yellow-400/60">03 //</span> AFFILIATION
           </h2>
           <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
             Organization Patch
           </label>
-          <div className="flex flex-wrap gap-2 mt-2">
+          <div className="flex flex-wrap gap-1.5 mt-2">
             {LOGOS.map((l) => (
               <button
                 key={l}
@@ -300,189 +294,126 @@ export default function Generator() {
               </button>
             ))}
           </div>
-        </section>
 
-        {/* Username */}
-        <section className="rounded-xl bg-[#111] border border-gray-800 p-4">
-          <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-            Terminal Alias
-          </label>
-          <input
-            type="text"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            placeholder="username"
-            className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-base mt-1 focus:border-yellow-400 focus:outline-none"
-          />
-        </section>
-
-        {/* ===== EDIT CURRENT AVATAR SECTION ===== */}
-        {/* This section only appears after an avatar has been generated AND after 3 generations */}
-        <section className="rounded-xl bg-[#111] border border-gray-800 p-4 relative overflow-hidden">
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="text-yellow-400 font-black text-base tracking-wider flex items-center gap-2">
-              <span className="text-yellow-400/60">04 //</span> EDIT AVATAR
-            </h2>
-            <div className="flex items-center gap-1.5">
-              <Sparkles className={`w-3.5 h-3.5 ${canUseCustomPrompt ? "text-yellow-400" : "text-gray-600"}`} />
-              <span className={`text-xs font-bold uppercase tracking-wider ${canUseCustomPrompt ? "text-yellow-400" : "text-gray-600"}`}>
-                {canUseCustomPrompt
-                  ? "UNLOCKED"
-                  : `${3 - generationCount} MORE TO UNLOCK`}
-              </span>
-            </div>
+          <div className="mt-4 pt-4 border-t border-gray-800">
+            <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
+              Terminal Alias
+            </label>
+            <input
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="username"
+              className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
+            />
           </div>
 
-          {canUseCustomPrompt ? (
-            <>
-              {currentPFP ? (
-                <div className="space-y-3">
-                  <div className="flex items-start gap-3 p-3 bg-[#0a0a0a] rounded-lg border border-gray-800">
-                    <img
-                      src={currentPFP.imageUrl}
-                      alt="Current avatar"
-                      className="w-14 h-14 rounded-lg object-cover border border-yellow-400/30 shrink-0"
-                    />
-                    <div className="min-w-0">
-                      <p className="text-yellow-400 text-xs uppercase tracking-wider font-bold">
-                        Editing this avatar
-                      </p>
-                      <p className="text-gray-300 text-xs mt-0.5">
-                        Your modifications will be applied to this exact avatar. The character's identity, style, and Zcash branding will be preserved.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-                      Describe what to add or change
-                    </label>
-                    <textarea
-                      value={editDescription}
-                      onChange={(e) => setEditDescription(e.target.value)}
-                      placeholder='e.g. "add earrings", "change hoodie to leather jacket", "add a scar on the cheek", "add a tattoo on the neck"'
-                      rows={2}
-                      maxLength={500}
-                      className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-base mt-1 focus:border-yellow-400 focus:outline-none resize-none"
-                    />
-                    <p className="text-gray-500 text-xs mt-1.5 italic">
-                      Only face, hair, expression, hoodie, and accessory changes are allowed. The Zcash logo and background are always preserved.
-                    </p>
-                  </div>
-
-                  <button
-                    onClick={editPFP}
-                    disabled={loading || !editDescription.trim()}
-                    className="w-full bg-[#111] border-2 border-yellow-400 text-yellow-400 font-black py-3 rounded-xl hover:bg-yellow-400/10 disabled:opacity-40 disabled:cursor-not-allowed transition-all text-base tracking-wider flex items-center justify-center gap-2"
-                  >
-                    {isEditing ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>{editSteps[stepIndex]}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Pencil className="w-4 h-4" />
-                        <span>EDIT CURRENT AVATAR</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              ) : (
-                <div className="text-center py-4">
-                  <p className="text-gray-500 text-xs">
-                    Generate an avatar first, then you can edit it here
-                  </p>
-                </div>
-              )}
-            </>
-          ) : (
-            <div className="text-center py-3">
-              <div className="flex justify-center gap-1 mb-2">
-                {[0, 1, 2].map((i) => (
-                  <div
-                    key={i}
-                    className={`w-8 h-1.5 rounded-full transition-all ${
-                      i < generationCount
-                        ? "bg-yellow-400"
-                        : "bg-gray-700"
-                    }`}
-                  />
-                ))}
-              </div>
-              <p className="text-gray-500 text-xs">
-                Generate {3 - generationCount} more avatar{3 - generationCount !== 1 ? "s" : ""} to unlock avatar editing
-              </p>
-            </div>
-          )}
+          {/* Generation Counter */}
+          <div className="mt-4 pt-4 border-t border-gray-800 flex items-center justify-between">
+            <span className="text-gray-400 text-xs uppercase tracking-wider font-bold">
+              Minted: {generationCount}
+            </span>
+            {sessionInfo.isLoading && (
+              <Loader2 className="w-3 h-3 animate-spin text-gray-500" />
+            )}
+          </div>
         </section>
-
-        {/* Generation Counter */}
-        <div className="flex items-center justify-between px-1">
-          <span className="text-gray-400 text-xs uppercase tracking-wider font-bold">
-            Identities Minted: {generationCount}
-          </span>
-          {sessionInfo.isLoading && (
-            <Loader2 className="w-3 h-3 animate-spin text-gray-500" />
-          )}
-        </div>
-
-        {/* Generate NEW Button */}
-        <button
-          onClick={generatePFP}
-          disabled={loading}
-          className="w-full bg-yellow-400 text-black font-black py-3.5 rounded-xl hover:bg-yellow-300 disabled:opacity-50 transition-all text-base tracking-wider shadow-lg shadow-yellow-400/20 flex items-center justify-center gap-2"
-        >
-          {generateMutation.isPending ? (
-            <>
-              <Loader2 className="w-4 h-4 animate-spin" />
-              <span>{generationSteps[stepIndex]}</span>
-            </>
-          ) : (
-            <>
-              <Zap className="w-4 h-4" />
-              <span>GENERATE NEW IDENTITY</span>
-            </>
-          )}
-        </button>
       </div>
 
-      {/* Avatar Preview */}
-      <div className="flex flex-col items-center justify-start lg:sticky lg:top-6">
+      {/* ===== ROW 2: Generate Button (full width, prominent) ===== */}
+      <button
+        onClick={generatePFP}
+        disabled={loading}
+        className="w-full bg-yellow-400 text-black font-black py-4 rounded-xl hover:bg-yellow-300 disabled:opacity-50 transition-all text-lg tracking-wider shadow-lg shadow-yellow-400/20 flex items-center justify-center gap-2"
+      >
+        {generateMutation.isPending ? (
+          <>
+            <Loader2 className="w-5 h-5 animate-spin" />
+            <span>{generationSteps[stepIndex]}</span>
+          </>
+        ) : (
+          <>
+            <Zap className="w-5 h-5" />
+            <span>GENERATE NEW IDENTITY</span>
+          </>
+        )}
+      </button>
+
+      {/* ===== ROW 3: Avatar Result ===== */}
+      <div className="flex justify-center">
         {currentPFP ? (
-          <div className="space-y-4 w-full max-w-[560px]">
-            <div className="rounded-2xl overflow-hidden bg-black border-2 border-yellow-400/30 shadow-2xl shadow-yellow-400/10">
-              <img
-                src={currentPFP.imageUrl}
-                alt="Generated Avatar"
-                className="w-full"
-              />
-            </div>
-            <div className="flex gap-3">
-              <a
-                href={currentPFP.imageUrl}
-                download={`zcash-pfp-${username || "avatar"}.png`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 bg-[#111] border border-yellow-400/40 text-yellow-400 font-bold py-2.5 rounded-xl hover:bg-yellow-400/10 transition-all text-base text-center flex items-center justify-center gap-2"
-              >
-                <Download className="w-4 h-4" />
-                DOWNLOAD
-              </a>
-            </div>
-            <div className="text-center">
-              <p className="text-gray-400 text-sm font-mono">
-                {`> ${currentPFP.username || "anon"}`} / {currentPFP.style}
-              </p>
+          <div className="w-full max-w-2xl">
+            <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr] gap-6 items-start">
+              {/* Avatar Image */}
+              <div className="space-y-3">
+                <div className="rounded-2xl overflow-hidden bg-black border-2 border-yellow-400/30 shadow-2xl shadow-yellow-400/10">
+                  <img
+                    src={currentPFP.imageUrl}
+                    alt="Generated Avatar"
+                    className="w-full"
+                  />
+                </div>
+                <div className="flex gap-3">
+                  <a
+                    href={currentPFP.imageUrl}
+                    download={`zcash-pfp-${username || "avatar"}.png`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 bg-[#111] border border-yellow-400/40 text-yellow-400 font-bold py-2.5 rounded-xl hover:bg-yellow-400/10 transition-all text-sm text-center flex items-center justify-center gap-2"
+                  >
+                    <Download className="w-4 h-4" />
+                    DOWNLOAD
+                  </a>
+                </div>
+                <div className="text-center">
+                  <p className="text-gray-400 text-sm font-mono">
+                    {`> ${currentPFP.username || "anon"}`} / {currentPFP.style}
+                  </p>
+                </div>
+              </div>
+
+              {/* Session avatars mini gallery */}
+              {sessionInfo.data?.avatars && sessionInfo.data.avatars.length > 0 && (
+                <div>
+                  <h3 className="text-gray-400 text-xs uppercase tracking-wider font-bold mb-3">
+                    Your Generated Identities
+                  </h3>
+                  <div className="grid grid-cols-3 gap-2">
+                    {sessionInfo.data.avatars.slice(0, 9).map((avatar) => (
+                      <button
+                        key={avatar.id}
+                        onClick={() =>
+                          setCurrentPFP({
+                            imageUrl: avatar.imageUrl,
+                            username: avatar.username || "anon",
+                            style: avatar.style,
+                          })
+                        }
+                        className={`rounded-lg overflow-hidden border transition-all ${
+                          currentPFP?.imageUrl === avatar.imageUrl
+                            ? "border-yellow-400 ring-2 ring-yellow-400/30"
+                            : "border-gray-800 hover:border-yellow-400/50"
+                        }`}
+                      >
+                        <img
+                          src={avatar.imageUrl}
+                          alt={avatar.username || "avatar"}
+                          className="w-full aspect-square object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         ) : loading ? (
-          <div className="text-center text-gray-500 py-20">
-            <div className="relative w-32 h-32 mx-auto mb-6">
+          <div className="text-center text-gray-500 py-16">
+            <div className="relative w-28 h-28 mx-auto mb-6">
               <div className="absolute inset-0 rounded-full border-2 border-yellow-400/20 animate-pulse" />
               <div className="absolute inset-2 rounded-full border-2 border-yellow-400/40 animate-ping" style={{ animationDuration: "2s" }} />
               <div className="absolute inset-4 rounded-full border-2 border-yellow-400/60 animate-pulse" style={{ animationDuration: "1.5s" }} />
-              <Loader2 className="absolute inset-0 m-auto w-12 h-12 text-yellow-400 animate-spin" />
+              <Loader2 className="absolute inset-0 m-auto w-10 h-10 text-yellow-400 animate-spin" />
             </div>
             <p className="text-base text-yellow-400/80 font-mono animate-pulse">
               {activeSteps[stepIndex]}
@@ -492,49 +423,118 @@ export default function Generator() {
             </p>
           </div>
         ) : (
-          <div className="text-center text-gray-500 py-20">
-            <Camera className="w-16 h-16 mx-auto mb-4 opacity-40" />
+          <div className="text-center text-gray-500 py-12">
+            <Camera className="w-14 h-14 mx-auto mb-3 opacity-40" />
             <p className="text-base text-gray-300">Configure your identity and hit Generate</p>
-            <p className="text-sm text-gray-500 mt-2">
+            <p className="text-sm text-gray-500 mt-1">
               Each avatar is unique and AI-generated
             </p>
           </div>
         )}
+      </div>
 
-        {/* Session avatars mini gallery */}
-        {sessionInfo.data?.avatars && sessionInfo.data.avatars.length > 0 && (
-          <div className="mt-8 w-full max-w-[560px]">
-            <h3 className="text-gray-400 text-xs uppercase tracking-wider font-bold mb-3">
-              Your Generated Identities
-            </h3>
-            <div className="grid grid-cols-4 gap-2">
-              {sessionInfo.data.avatars.slice(0, 8).map((avatar) => (
-                <button
-                  key={avatar.id}
-                  onClick={() =>
-                    setCurrentPFP({
-                      imageUrl: avatar.imageUrl,
-                      username: avatar.username || "anon",
-                      style: avatar.style,
-                    })
-                  }
-                  className={`rounded-lg overflow-hidden border transition-all ${
-                    currentPFP?.imageUrl === avatar.imageUrl
-                      ? "border-yellow-400 ring-2 ring-yellow-400/30"
-                      : "border-gray-800 hover:border-yellow-400/50"
-                  }`}
-                >
+      {/* ===== ROW 4: Edit Avatar (full width, bottom) ===== */}
+      <section className="rounded-xl bg-[#111] border border-gray-800 p-4 relative overflow-hidden">
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="text-yellow-400 font-black text-sm tracking-wider flex items-center gap-2">
+            <span className="text-yellow-400/60">04 //</span> EDIT AVATAR
+          </h2>
+          <div className="flex items-center gap-1.5">
+            <Sparkles className={`w-3.5 h-3.5 ${canUseCustomPrompt ? "text-yellow-400" : "text-gray-600"}`} />
+            <span className={`text-xs font-bold uppercase tracking-wider ${canUseCustomPrompt ? "text-yellow-400" : "text-gray-600"}`}>
+              {canUseCustomPrompt
+                ? "UNLOCKED"
+                : `${3 - generationCount} MORE TO UNLOCK`}
+            </span>
+          </div>
+        </div>
+
+        {canUseCustomPrompt ? (
+          <>
+            {currentPFP ? (
+              <div className="grid grid-cols-1 md:grid-cols-[auto_1fr_auto] gap-4 items-end">
+                {/* Thumbnail of current avatar */}
+                <div className="flex items-start gap-3">
                   <img
-                    src={avatar.imageUrl}
-                    alt={avatar.username || "avatar"}
-                    className="w-full aspect-square object-cover"
+                    src={currentPFP.imageUrl}
+                    alt="Current avatar"
+                    className="w-16 h-16 rounded-lg object-cover border border-yellow-400/30 shrink-0"
                   />
+                  <div className="min-w-0 hidden md:block">
+                    <p className="text-yellow-400 text-xs uppercase tracking-wider font-bold">
+                      Editing this avatar
+                    </p>
+                    <p className="text-gray-400 text-xs mt-0.5 leading-tight">
+                      Modifications applied to this exact avatar. Zcash branding preserved.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Edit input */}
+                <div className="flex-1">
+                  <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
+                    Describe what to add or change
+                  </label>
+                  <textarea
+                    value={editDescription}
+                    onChange={(e) => setEditDescription(e.target.value)}
+                    placeholder='e.g. "add earrings", "change hoodie to leather jacket", "add a scar on the cheek"'
+                    rows={2}
+                    maxLength={500}
+                    className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none resize-none"
+                  />
+                  <p className="text-gray-500 text-[11px] mt-1 italic">
+                    Only face, hair, expression, hoodie, and accessory changes are allowed. The Zcash logo and background are always preserved.
+                  </p>
+                </div>
+
+                {/* Edit button */}
+                <button
+                  onClick={editPFP}
+                  disabled={loading || !editDescription.trim()}
+                  className="bg-[#111] border-2 border-yellow-400 text-yellow-400 font-black py-3 px-6 rounded-xl hover:bg-yellow-400/10 disabled:opacity-40 disabled:cursor-not-allowed transition-all text-sm tracking-wider flex items-center justify-center gap-2 whitespace-nowrap"
+                >
+                  {isEditing ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>{editSteps[stepIndex]}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Pencil className="w-4 h-4" />
+                      <span>EDIT AVATAR</span>
+                    </>
+                  )}
                 </button>
+              </div>
+            ) : (
+              <div className="text-center py-3">
+                <p className="text-gray-500 text-sm">
+                  Generate an avatar first, then you can edit it here
+                </p>
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="flex items-center gap-4 py-2">
+            <div className="flex gap-1">
+              {[0, 1, 2].map((i) => (
+                <div
+                  key={i}
+                  className={`w-8 h-1.5 rounded-full transition-all ${
+                    i < generationCount
+                      ? "bg-yellow-400"
+                      : "bg-gray-700"
+                  }`}
+                />
               ))}
             </div>
+            <p className="text-gray-500 text-sm">
+              Generate {3 - generationCount} more avatar{3 - generationCount !== 1 ? "s" : ""} to unlock avatar editing
+            </p>
           </div>
         )}
-      </div>
+      </section>
     </div>
   );
 }

@@ -45,3 +45,7 @@
 - [x] Design: compact layout to fit normal web page without excessive scrolling
 - [x] Design: larger, whiter, more readable fonts throughout
 - [x] Design: reduce spacing/padding between sections for tighter layout
+- [x] UX/UI: Place Archetype, Physiognomy, Affiliation in 3-column row at top
+- [x] UX/UI: Avatar result + Generate button centered below the 3 columns
+- [x] UX/UI: Edit Avatar section at the bottom, full width
+- [x] UX/UI: Natural top-to-bottom flow: configure → generate → view → edit
