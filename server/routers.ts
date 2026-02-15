@@ -39,9 +39,9 @@ const ZCASH_LOGO_REFERENCE = "https://files.manuscdn.com/user_upload_by_module/s
 // Enhanced logo description based on the official Zcash brand guidelines.
 const BASE_STYLE_PROMPT = `Bold line art comic book illustration style portrait. The illustration uses ONLY black, golden yellow (#F4B728), and skin tone colors with strong black outlines. The background is SOLID BLACK (#050505) with a large GOLDEN YELLOW CIRCLE (halo/sun) centered behind the character's head. The character is shown from the chest up (bust portrait) wearing a dark black hoodie with golden yellow accent lines on the drawstrings and trim.
 
-IMPORTANT - CHEST AREA: The hoodie chest area must be CLEAN and PLAIN - do NOT draw any badge, pin, circle, logo, symbol, letter, or emblem on the hoodie. The chest area should show only the plain dark hoodie fabric with the drawstrings. The official Zcash logo will be added digitally in post-processing. Keep the left chest area (viewer's right) completely clean and undecorated.
+CHEST BADGE: On the left chest area of the hoodie (viewer's right side), draw a PROMINENT golden yellow circular badge/pin. Inside the circle, draw the Zcash currency symbol: a letter Z with two horizontal bars through it (like a dollar sign $ but with Z instead of S). The badge should be clearly visible, approximately 15-18% of the image width, with a golden yellow circle outline and the Ƶ symbol inside. Make the badge look like an embroidered or printed patch on the hoodie fabric.
 
-DO NOT place any logos, circles, or symbols anywhere on the clothing. DO NOT use 3D rendering, photorealism, or complex cyberpunk backgrounds. Keep the style flat, bold, and graphic like a comic book with minimal colors.`;
+DO NOT use 3D rendering, photorealism, or complex cyberpunk backgrounds. Keep the style flat, bold, and graphic like a comic book with minimal colors.`;
 
 // Archetype descriptions - these ONLY affect the character's personality/vibe
 const ARCHETYPE_DESCRIPTIONS: Record<string, string> = {
@@ -146,7 +146,7 @@ function sanitizeCustomPrompt(customPrompt: string): string {
   }
 
   const allowedPrefix =
-    "IMPORTANT: The following customization ONLY affects the character's face, hair, expression, hoodie/clothing, or accessories. It does NOT change the background in any way. Keep the chest area clean and plain with no badges or logos: ";
+    "IMPORTANT: The following customization ONLY affects the character's face, hair, expression, hoodie/clothing, or accessories. It does NOT change the background or the golden Zcash badge on the chest in any way. Keep the Zcash badge visible: ";
 
   return allowedPrefix + customPrompt.trim();
 }
@@ -195,7 +195,7 @@ function buildAvatarPrompt(filters: {
 CHARACTER DETAILS: The character is ${gender}. ${archetype}. ${physicalDetails}
 
 CRITICAL RULES - DO NOT VIOLATE:
-1. The hoodie chest area MUST be completely clean and plain - NO badges, pins, circles, logos, or symbols of any kind on the clothing. The Zcash logo will be digitally composited in post-processing.
+1. The hoodie MUST have a PROMINENT golden circular Zcash badge on the left chest (viewer's right). The badge contains the Ƶ symbol (Z with two horizontal bars). Make it large and clearly visible.
 2. The background MUST be solid black with a golden yellow circle behind the head - NEVER add other elements.
 3. The art style MUST be bold line art / comic book style with limited colors (black, golden yellow, skin tones) - NEVER use 3D, photorealism, neon, or complex backgrounds.
 4. The character MUST wear a dark hoodie with golden yellow accents - NEVER change the base clothing style.
@@ -226,7 +226,7 @@ DO NOT regenerate or reimagine the character. Keep the EXACT same person, just a
 
 ${sanitized}
 
-CRITICAL: Preserve the character's identity completely. The result should look like the same person with only the requested modification applied. The clothing/hoodie CAN be modified if requested. Do NOT change the art style, background, or overall composition. Keep the chest area of the hoodie clean and plain - do NOT add any badges, pins, circles, or logos on the clothing. The Zcash logo will be added digitally in post-processing.`;
+CRITICAL: Preserve the character's identity completely. The result should look like the same person with only the requested modification applied. The clothing/hoodie CAN be modified if requested. Do NOT change the art style, background, or overall composition. KEEP the golden circular Zcash badge (Ƶ symbol) on the chest visible and intact.`;
 }
 
 function generateAvatarHash(filters: {

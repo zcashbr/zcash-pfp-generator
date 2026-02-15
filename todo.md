@@ -78,3 +78,8 @@
 - [x] Update AI prompt to remove badge/circle drawing instructions from chest area
 - [x] Auto-select brandmark color variant based on hoodie darkness
 - [x] Test fixed overlay with multiple avatar generations
+- [x] Implement hybrid intelligent logo selection: use AI-generated logo when good, overlay when not
+- [x] Make the Zcash badge larger and more prominent on avatars
+- [x] Add AI logo quality detection (check if golden circle exists in correct position)
+- [x] Re-add badge instruction to AI prompt so it attempts to draw the logo
+- [x] Fallback to official brandmark overlay only when AI logo is poor quality
