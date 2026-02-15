@@ -28,10 +28,10 @@ describe("logoComposite — Full Ecosystem Logo Catalog", () => {
     expect(typeof mod.getLogosGrouped).toBe("function");
   });
 
-  it("getAvailableBrandmarks returns at least 16 logos", async () => {
+  it("getAvailableBrandmarks returns at least 11 logos", async () => {
     const mod = await import("./logoComposite");
     const logos = mod.getAvailableBrandmarks();
-    expect(logos.length).toBeGreaterThanOrEqual(16);
+    expect(logos.length).toBeGreaterThanOrEqual(11);
   });
 
   it("each logo has required fields: id, label, group, url, thumbnail", async () => {
@@ -46,16 +46,13 @@ describe("logoComposite — Full Ecosystem Logo Catalog", () => {
     }
   });
 
-  it("includes all 5 Zcash brandmark color variants plus icon", async () => {
+  it("includes 3 Zcash brandmark color variants", async () => {
     const mod = await import("./logoComposite");
     const logos = mod.getAvailableBrandmarks();
     const zcashIds = logos.filter((l) => l.group === "Zcash").map((l) => l.id);
     expect(zcashIds).toContain("zcash-yellow");
     expect(zcashIds).toContain("zcash-white");
     expect(zcashIds).toContain("zcash-black");
-    expect(zcashIds).toContain("zcash-gray");
-    expect(zcashIds).toContain("zcash-lightgray");
-    expect(zcashIds).toContain("zcash-icon");
   });
 
   it("includes ecosystem organizations", async () => {
@@ -69,9 +66,8 @@ describe("logoComposite — Full Ecosystem Logo Catalog", () => {
     expect(groups.has("Shielded Labs")).toBe(true);
     expect(groups.has("Zcash Brazil")).toBe(true);
     expect(groups.has("Brave")).toBe(true);
-    expect(groups.has("Free2z")).toBe(true);
-    expect(groups.has("Nighthawk")).toBe(true);
-    // Foundation (zf) was removed as duplicate — only Zcash group covers the main brandmarks
+    // Free2z, Nighthawk removed per user request
+    // Foundation (zf) was removed as duplicate
   });
 
   it("has unique IDs for all logos", async () => {
@@ -94,10 +90,10 @@ describe("logoComposite — Full Ecosystem Logo Catalog", () => {
     expect(total).toBe(flat.length);
   });
 
-  it("Zcash group has 6 variants", async () => {
+  it("Zcash group has 3 variants", async () => {
     const mod = await import("./logoComposite");
     const grouped = mod.getLogosGrouped();
-    expect(grouped["Zcash"].length).toBe(6);
+    expect(grouped["Zcash"].length).toBe(3);
   });
 
   it("sharp should be available and working", async () => {

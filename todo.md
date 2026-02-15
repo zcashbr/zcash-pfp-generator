@@ -115,3 +115,4 @@
 - [x] Fix inconsistent framing: some avatars are zoomed out too far, making logo not fit
 - [x] Enforce close-up framing in AI prompt: character must fill the frame, chest area visible
 - [x] Ensure consistent composition across all generations (same zoom level as reference)
+- [x] Remove logos at positions 4, 5, 6, 15, 16: Zcash Gray, Zcash Light Gray, Zcash Icon, Free2z, Nighthawk
