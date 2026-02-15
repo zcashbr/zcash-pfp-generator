@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Route, Switch } from "wouter";
@@ -41,6 +42,10 @@ function Router() {
 }
 
 function App() {
+  useEffect(() => {
+    document.title = "Zcash PFP Generator | AI Avatar Builder for Zcash";
+  }, []);
+
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="dark">
