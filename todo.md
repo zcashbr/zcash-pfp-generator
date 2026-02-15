@@ -59,3 +59,4 @@
 - [x] Remove Gallery page and route
 - [x] Show global Minted count on the Generator page
 - [x] Show user's own generated avatars in their session (mini gallery)
+- [x] Add official Zcash logo as favicon in browser tab
