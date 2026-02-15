@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { 
   Camera, 
   Download, 
@@ -31,6 +31,17 @@ async function generateSeed(config: any) {
   const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);
   const hashArray = Array.from(new Uint8Array(hashBuffer));
   return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+// Seeded random number generator
+function seededRandom(seed: string, index: number = 0): number {
+  const hash = seed + index.toString();
+  let h = 0;
+  for (let i = 0; i < hash.length; i++) {
+    h = ((h << 5) - h) + hash.charCodeAt(i);
+    h = h & h;
+  }
+  return ((h >>> 0) % 10000) / 10000;
 }
 
 // --- ASSETS ---
@@ -73,33 +84,7 @@ const App = () => {
 
       setGenerationStep('Creating Avatar...');
       
-      const prompt = `Create a vector art avatar for the Zcash cryptocurrency community.
-      
-      STRICT COMPOSITION:
-      - Subject: Bust portrait (head and shoulders only).
-      - Angle: 3/4 view facing the viewer.
-      - Background: SOLID YELLOW COLOR (#F4B728). No gradients. Just flat yellow.
-      - Clothing: Simple solid BLACK HOODIE. No logos on it yet.
-      
-      STYLE GUIDE:
-      - Art Style: Flat Vector Illustration.
-      - Lines: Thick, confident black outlines (marker style).
-      - Shading: Minimal cel-shading (2-3 tones max).
-      - Vibe: ${AVATAR_STYLES.find(s => s.id === physiognomy.style)?.desc || 'Professional'}
-      
-      CHARACTER FEATURES:
-      - Hair: ${physiognomy.hair}.
-      - Facial Hair: ${physiognomy.beard === 'none' ? 'Clean shaven' : physiognomy.beard}.
-      - Skin Tone: ${physiognomy.skinTone}.
-      ${physiognomy.glasses ? '- Accessories: Wearing modern eyeglasses.' : ''}
-      - Expression: Confident, slight smirk.
-      
-      NEGATIVE PROMPT:
-      - text, watermark, signature, gradient background, noise, photorealistic, 3d render, anime style, manga, messy lines, sketch.
-      `;
-
-      // Create a placeholder avatar using canvas
-      const finalImageData = await compositeAvatar(config);
+      const finalImageData = await compositeAvatar(config, seed);
 
       setGenerationStep('Minting Identity...');
       const pfpData = {
@@ -123,7 +108,292 @@ const App = () => {
     }
   };
 
-  const compositeAvatar = (config: any) => {
+  // --- SKIN TONE COLORS ---
+  const getSkinToneColor = (tone: string): string => {
+    const tones: { [key: string]: string } = {
+      light: '#f4c4a0',
+      medium: '#d4a574',
+      dark: '#8b6f47',
+      pale: '#e8d5c4'
+    };
+    return tones[tone] || tones.medium;
+  };
+
+  // --- DRAW FACE FEATURES ---
+  const drawFaceFeatures = (ctx: CanvasRenderingContext2D, config: any, seed: string) => {
+    const centerX = 512;
+    const centerY = 380;
+    const faceRadius = 140;
+    const skinColor = getSkinToneColor(config.physiognomy.skinTone);
+
+    // Draw face
+    ctx.fillStyle = skinColor;
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, faceRadius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Face outline
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // --- EYES ---
+    const eyeY = centerY - 40;
+    const eyeLeftX = centerX - 50;
+    const eyeRightX = centerX + 50;
+
+    // Eye whites
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.ellipse(eyeLeftX, eyeY, 20, 28, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(eyeRightX, eyeY, 20, 28, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Pupils
+    ctx.fillStyle = '#000000';
+    const pupilOffsetX = seededRandom(seed, 1) * 8 - 4;
+    const pupilOffsetY = seededRandom(seed, 2) * 6 - 3;
+    
+    ctx.beginPath();
+    ctx.arc(eyeLeftX + pupilOffsetX, eyeY + pupilOffsetY, 12, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(eyeRightX + pupilOffsetX, eyeY + pupilOffsetY, 12, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Eye highlights
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(eyeLeftX + pupilOffsetX + 4, eyeY + pupilOffsetY - 4, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(eyeRightX + pupilOffsetX + 4, eyeY + pupilOffsetY - 4, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // --- NOSE ---
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(centerX, centerY - 20);
+    ctx.lineTo(centerX, centerY + 20);
+    ctx.stroke();
+
+    // --- MOUTH ---
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(centerX, centerY + 60, 35, 0, Math.PI, false);
+    ctx.stroke();
+
+    // --- FACIAL HAIR ---
+    if (config.physiognomy.beard !== 'none') {
+      ctx.fillStyle = '#3d2817';
+      ctx.globalAlpha = 0.6;
+
+      if (config.physiognomy.beard === 'stubble') {
+        // Light stubble pattern
+        for (let i = 0; i < 8; i++) {
+          for (let j = 0; j < 6; j++) {
+            const x = centerX - 60 + (i * 15);
+            const y = centerY + 40 + (j * 8);
+            ctx.fillRect(x + seededRandom(seed, i + j) * 4, y, 2, 2);
+          }
+        }
+      } else if (config.physiognomy.beard === 'beard') {
+        // Full beard
+        ctx.beginPath();
+        ctx.ellipse(centerX, centerY + 70, 80, 50, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (config.physiognomy.beard === 'mustache') {
+        // Mustache
+        ctx.beginPath();
+        ctx.ellipse(centerX - 40, centerY + 30, 35, 18, 0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(centerX + 40, centerY + 30, 35, 18, -0.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.globalAlpha = 1.0;
+    }
+
+    // --- GLASSES ---
+    if (config.physiognomy.glasses) {
+      ctx.strokeStyle = '#8b7355';
+      ctx.lineWidth = 4;
+      ctx.fillStyle = 'rgba(200, 180, 150, 0.2)';
+
+      // Left lens
+      ctx.beginPath();
+      ctx.rect(centerX - 70, eyeY - 25, 40, 50);
+      ctx.fill();
+      ctx.stroke();
+
+      // Right lens
+      ctx.beginPath();
+      ctx.rect(centerX + 30, eyeY - 25, 40, 50);
+      ctx.fill();
+      ctx.stroke();
+
+      // Bridge
+      ctx.beginPath();
+      ctx.moveTo(centerX - 30, eyeY);
+      ctx.lineTo(centerX + 30, eyeY);
+      ctx.stroke();
+    }
+  };
+
+  // --- DRAW HAIR ---
+  const drawHair = (ctx: CanvasRenderingContext2D, config: any, seed: string) => {
+    const centerX = 512;
+    const centerY = 380;
+    const faceRadius = 140;
+    const hairColor = '#1a1a1a';
+
+    ctx.fillStyle = hairColor;
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 2;
+
+    switch (config.physiognomy.hair) {
+      case 'short':
+        // Short crop
+        ctx.beginPath();
+        ctx.arc(centerX, centerY - 140, 100, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        break;
+
+      case 'undercut':
+        // Undercut with fade
+        ctx.beginPath();
+        ctx.arc(centerX, centerY - 140, 100, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Sides
+        ctx.fillStyle = '#2a2a2a';
+        ctx.beginPath();
+        ctx.ellipse(centerX - 130, centerY - 80, 30, 80, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(centerX + 130, centerY - 80, 30, 80, -0.2, 0, Math.PI * 2);
+        ctx.fill();
+        break;
+
+      case 'long':
+        // Long hair
+        ctx.beginPath();
+        ctx.arc(centerX, centerY - 140, 110, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Long sides
+        ctx.beginPath();
+        ctx.ellipse(centerX - 120, centerY + 20, 50, 120, 0.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(centerX + 120, centerY + 20, 50, 120, -0.1, 0, Math.PI * 2);
+        ctx.fill();
+        break;
+
+      case 'bald':
+        // Bald - just the head
+        ctx.beginPath();
+        ctx.arc(centerX, centerY - 140, 100, Math.PI, Math.PI * 2);
+        ctx.fillStyle = getSkinToneColor(config.physiognomy.skinTone);
+        ctx.fill();
+        ctx.strokeStyle = '#000000';
+        ctx.stroke();
+        break;
+
+      case 'dreadlocks':
+        // Dreadlocks
+        ctx.beginPath();
+        ctx.arc(centerX, centerY - 140, 110, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Individual locks
+        for (let i = 0; i < 8; i++) {
+          const angle = (Math.PI / 8) * i + Math.PI / 2;
+          const startX = centerX + Math.cos(angle) * 110;
+          const startY = centerY - 140 + Math.sin(angle) * 110;
+          const endX = centerX + Math.cos(angle) * 200;
+          const endY = centerY + Math.sin(angle) * 150;
+
+          ctx.strokeStyle = '#000000';
+          ctx.lineWidth = 12;
+          ctx.beginPath();
+          ctx.moveTo(startX, startY);
+          ctx.quadraticCurveTo(
+            startX + Math.cos(angle + 0.3) * 50,
+            startY + Math.sin(angle + 0.3) * 50,
+            endX,
+            endY
+          );
+          ctx.stroke();
+        }
+        break;
+
+      case 'mohawk':
+        // Cyber mohawk
+        ctx.beginPath();
+        ctx.arc(centerX, centerY - 140, 95, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Spiky top
+        ctx.fillStyle = '#ff00ff';
+        for (let i = 0; i < 6; i++) {
+          const x = centerX - 80 + (i * 35);
+          ctx.beginPath();
+          ctx.moveTo(x, centerY - 240);
+          ctx.lineTo(x - 15, centerY - 300);
+          ctx.lineTo(x + 15, centerY - 300);
+          ctx.closePath();
+          ctx.fill();
+        }
+        break;
+
+      case 'bob':
+        // Bob cut
+        ctx.beginPath();
+        ctx.arc(centerX, centerY - 140, 105, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Sides
+        ctx.beginPath();
+        ctx.ellipse(centerX - 120, centerY - 20, 40, 100, 0.15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(centerX + 120, centerY - 20, 40, 100, -0.15, 0, Math.PI * 2);
+        ctx.fill();
+        break;
+    }
+  };
+
+  // --- DRAW CLOTHING ---
+  const drawClothing = (ctx: CanvasRenderingContext2D, config: any) => {
+    const centerX = 512;
+    const centerY = 380;
+
+    // Hoodie
+    ctx.fillStyle = '#1a1a1a';
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 3;
+
+    // Shoulders and chest
+    ctx.beginPath();
+    ctx.ellipse(centerX, centerY + 200, 200, 150, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Hood opening
+    ctx.fillStyle = '#0a0a0a';
+    ctx.beginPath();
+    ctx.ellipse(centerX, centerY + 100, 160, 120, 0, 0, Math.PI * 2);
+    ctx.fill();
+  };
+
+  const compositeAvatar = (config: any, seed: string) => {
     return new Promise<string>((resolve) => {
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
@@ -139,26 +409,26 @@ const App = () => {
       ctx.fillStyle = "#F4B728";
       ctx.fillRect(0, 0, 1024, 1024);
 
-      // --- LAYER 2: AVATAR CIRCLE PLACEHOLDER ---
-      ctx.save();
-      ctx.beginPath();
+      // --- LAYER 2: CLOTHING ---
+      drawClothing(ctx, config);
+
+      // --- LAYER 3: HAIR ---
+      drawHair(ctx, config, seed);
+
+      // --- LAYER 4: FACE FEATURES ---
+      drawFaceFeatures(ctx, config, seed);
+
+      // --- LAYER 5: THE RING ---
       const centerX = 512;
       const centerY = 400;
       const radius = 300;
-      
-      ctx.arc(centerX, centerY, radius, 0, Math.PI * 2); 
-      ctx.fillStyle = "#000000";
-      ctx.fill();
-      ctx.restore();
-
-      // --- LAYER 3: THE RING ---
       ctx.beginPath();
       ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
       ctx.strokeStyle = ZCASH_YELLOW;
       ctx.lineWidth = 16;
       ctx.stroke();
 
-      // --- LAYER 4: BRANDING (Logo) ---
+      // --- LAYER 6: BRANDING (Logo) ---
       const logoY = 850; 
       ctx.save();
       ctx.translate(centerX, logoY); 
@@ -315,7 +585,7 @@ const App = () => {
       }
       ctx.restore();
 
-      // --- LAYER 5: USERNAME ---
+      // --- LAYER 7: USERNAME ---
       if (config.username) {
          ctx.save();
          ctx.translate(40, 980);
