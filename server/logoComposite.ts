@@ -48,7 +48,11 @@ const LOGO_CATALOG: LogoEntry[] = [
   // ── Brave ──
   { id: "brave",           label: "Brave",            group: "Brave",          url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/efoolyLvLzTLfRKL.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/efoolyLvLzTLfRKL.png" },
 
+  // ── Zcash Foundation ──
+  { id: "zcash-foundation", label: "Zcash Foundation",  group: "Foundation",     url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/kJcJjAYkCJtKYYwE.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/kJcJjAYkCJtKYYwE.png" },
 
+  // ── Privacy is Normal ──
+  { id: "privacy-normal",   label: "Privacy is Normal", group: "Community",      url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/NpArUHzjjijGeTJx.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/NpArUHzjjijGeTJx.png" },
 ];
 
 // Build a lookup map for quick access

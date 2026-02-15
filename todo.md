@@ -118,3 +118,5 @@
 - [x] Remove logos at positions 4, 5, 6, 15, 16: Zcash Gray, Zcash Light Gray, Zcash Icon, Free2z, Nighthawk
 - [x] Clear all test avatars from database for production launch
 - [x] Verify and ensure PNG download button works correctly (fetch+Blob for reliable CDN download)
+- [x] Add "Privacy is Normal" text logo PNG to catalog (512x512, white text, transparent bg)
+- [x] Add Zcash Foundation logo (white background removed, transparent PNG) to catalog

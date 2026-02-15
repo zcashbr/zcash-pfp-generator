@@ -28,10 +28,10 @@ describe("logoComposite — Full Ecosystem Logo Catalog", () => {
     expect(typeof mod.getLogosGrouped).toBe("function");
   });
 
-  it("getAvailableBrandmarks returns at least 11 logos", async () => {
+  it("getAvailableBrandmarks returns at least 13 logos", async () => {
     const mod = await import("./logoComposite");
     const logos = mod.getAvailableBrandmarks();
-    expect(logos.length).toBeGreaterThanOrEqual(11);
+    expect(logos.length).toBeGreaterThanOrEqual(13);
   });
 
   it("each logo has required fields: id, label, group, url, thumbnail", async () => {
@@ -66,8 +66,8 @@ describe("logoComposite — Full Ecosystem Logo Catalog", () => {
     expect(groups.has("Shielded Labs")).toBe(true);
     expect(groups.has("Zcash Brazil")).toBe(true);
     expect(groups.has("Brave")).toBe(true);
-    // Free2z, Nighthawk removed per user request
-    // Foundation (zf) was removed as duplicate
+    expect(groups.has("Foundation")).toBe(true);
+    expect(groups.has("Community")).toBe(true);
   });
 
   it("has unique IDs for all logos", async () => {
