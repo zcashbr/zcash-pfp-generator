@@ -60,3 +60,8 @@
 - [x] Show global Minted count on the Generator page
 - [x] Show user's own generated avatars in their session (mini gallery)
 - [x] Add official Zcash logo as favicon in browser tab
+- [x] Fix: Zcash logo inconsistency in female avatars (wrong logo being generated)
+- [x] Fix: Show gender-appropriate filters (no facial hair for female, add feminine options)
+- [x] Frontend: When female selected, replace Facial Hair with Makeup/Accessories options
+- [x] Backend: Strengthen prompt to enforce correct Zcash Ƶ logo with two horizontal bars
+- [x] Backend: Add female-specific filter options to prompt builder

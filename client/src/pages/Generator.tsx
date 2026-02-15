@@ -12,6 +12,29 @@ const AVATAR_STYLES = [
   { id: "maxi" as const, label: "Zcash Maxi", desc: "Clean, corporate, sharp look." },
 ];
 
+const MALE_HAIR_OPTIONS = [
+  { value: "short", label: "Short Crop" },
+  { value: "undercut", label: "Undercut" },
+  { value: "long", label: "Long Hair" },
+  { value: "bald", label: "Bald / Shaved" },
+  { value: "dreadlocks", label: "Dreadlocks" },
+  { value: "mohawk", label: "Cyber Mohawk" },
+  { value: "bob", label: "Bob Cut" },
+];
+
+const FEMALE_HAIR_OPTIONS = [
+  { value: "long", label: "Long Straight" },
+  { value: "wavy", label: "Wavy" },
+  { value: "curly", label: "Curly" },
+  { value: "bob", label: "Bob Cut" },
+  { value: "pixie", label: "Pixie Cut" },
+  { value: "braids", label: "Braids" },
+  { value: "ponytail", label: "Ponytail" },
+  { value: "bangs", label: "With Bangs" },
+  { value: "dreadlocks", label: "Dreadlocks" },
+  { value: "short", label: "Short Crop" },
+];
+
 // Generate a persistent session ID
 function getSessionId(): string {
   let sid = localStorage.getItem("zcash-pfp-session-id");
@@ -28,10 +51,12 @@ export default function Generator() {
   const [physiognomy, setPhysiognomy] = useState({
     style: "cyberpunk" as "cyberpunk" | "dev" | "activist" | "node" | "maxi",
     gender: "male" as "male" | "female",
-    hair: "short" as "short" | "undercut" | "long" | "bald" | "dreadlocks" | "mohawk" | "bob",
+    hair: "short" as string,
     beard: "none" as "none" | "stubble" | "beard" | "mustache",
     skinTone: "medium" as "light" | "medium" | "dark" | "pale",
     glasses: false,
+    makeup: "none" as "none" | "subtle" | "bold" | "cyber" | "smoky",
+    accessory: "none" as "none" | "earrings" | "studs" | "choker" | "piercings",
   });
 
   const [username, setUsername] = useState("");
@@ -50,6 +75,29 @@ export default function Generator() {
 
   const generationCount = sessionInfo.data?.generationCount ?? 0;
   const canUseCustomPrompt = generationCount >= 3;
+
+  // When gender changes, reset gender-specific fields
+  const handleGenderChange = (newGender: "male" | "female") => {
+    if (newGender === "female") {
+      setPhysiognomy({
+        ...physiognomy,
+        gender: newGender,
+        hair: "long",
+        beard: "none",
+        makeup: "subtle",
+        accessory: "none",
+      });
+    } else {
+      setPhysiognomy({
+        ...physiognomy,
+        gender: newGender,
+        hair: "short",
+        beard: "none",
+        makeup: "none",
+        accessory: "none",
+      });
+    }
+  };
 
   // Generate mutation (creates a NEW avatar)
   const generateMutation = trpc.avatar.generate.useMutation({
@@ -96,11 +144,13 @@ export default function Generator() {
       username: username || undefined,
       gender: physiognomy.gender,
       style: physiognomy.style,
-      hair: physiognomy.hair,
+      hair: physiognomy.hair as any,
       beard: physiognomy.beard,
       skinTone: physiognomy.skinTone,
       glasses: physiognomy.glasses,
       logo: "Core",
+      makeup: physiognomy.gender === "female" ? physiognomy.makeup : undefined,
+      accessory: physiognomy.gender === "female" ? physiognomy.accessory : undefined,
     });
   }, [sessionId, username, physiognomy, generateMutation]);
 
@@ -146,6 +196,8 @@ export default function Generator() {
   }, [loading, isEditing]);
 
   const activeSteps = isEditing ? editSteps : generationSteps;
+  const isFemale = physiognomy.gender === "female";
+  const hairOptions = isFemale ? FEMALE_HAIR_OPTIONS : MALE_HAIR_OPTIONS;
 
   return (
     <div className="space-y-5">
@@ -189,7 +241,7 @@ export default function Generator() {
               </label>
               <div className="grid grid-cols-2 gap-2 mt-1">
                 <button
-                  onClick={() => setPhysiognomy({ ...physiognomy, gender: "male" })}
+                  onClick={() => handleGenderChange("male")}
                   className={`p-2 rounded-lg font-bold text-sm transition-all ${
                     physiognomy.gender === "male"
                       ? "bg-yellow-400 text-black"
@@ -199,7 +251,7 @@ export default function Generator() {
                   Male
                 </button>
                 <button
-                  onClick={() => setPhysiognomy({ ...physiognomy, gender: "female" })}
+                  onClick={() => handleGenderChange("female")}
                   className={`p-2 rounded-lg font-bold text-sm transition-all ${
                     physiognomy.gender === "female"
                       ? "bg-yellow-400 text-black"
@@ -211,6 +263,7 @@ export default function Generator() {
               </div>
             </div>
 
+            {/* Row: Hair + Gender-specific filter */}
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
@@ -221,41 +274,67 @@ export default function Generator() {
                   onChange={(e) =>
                     setPhysiognomy({
                       ...physiognomy,
-                      hair: e.target.value as typeof physiognomy.hair,
+                      hair: e.target.value,
                     })
                   }
                   className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
                 >
-                  <option value="short">Short Crop</option>
-                  <option value="undercut">Undercut</option>
-                  <option value="long">Long Hair</option>
-                  <option value="bald">Bald / Shaved</option>
-                  <option value="dreadlocks">Dreadlocks</option>
-                  <option value="mohawk">Cyber Mohawk</option>
-                  <option value="bob">Bob Cut</option>
+                  {hairOptions.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
                 </select>
               </div>
-              <div>
-                <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-                  Facial Hair
-                </label>
-                <select
-                  value={physiognomy.beard}
-                  onChange={(e) =>
-                    setPhysiognomy({
-                      ...physiognomy,
-                      beard: e.target.value as typeof physiognomy.beard,
-                    })
-                  }
-                  className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
-                >
-                  <option value="none">Clean Shaven</option>
-                  <option value="stubble">Heavy Stubble</option>
-                  <option value="beard">Full Beard</option>
-                  <option value="mustache">Mustache</option>
-                </select>
-              </div>
+
+              {/* Male: Facial Hair | Female: Makeup */}
+              {isFemale ? (
+                <div>
+                  <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
+                    Makeup
+                  </label>
+                  <select
+                    value={physiognomy.makeup}
+                    onChange={(e) =>
+                      setPhysiognomy({
+                        ...physiognomy,
+                        makeup: e.target.value as typeof physiognomy.makeup,
+                      })
+                    }
+                    className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
+                  >
+                    <option value="none">Natural</option>
+                    <option value="subtle">Subtle</option>
+                    <option value="bold">Bold</option>
+                    <option value="cyber">Cyber</option>
+                    <option value="smoky">Smoky Eye</option>
+                  </select>
+                </div>
+              ) : (
+                <div>
+                  <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
+                    Facial Hair
+                  </label>
+                  <select
+                    value={physiognomy.beard}
+                    onChange={(e) =>
+                      setPhysiognomy({
+                        ...physiognomy,
+                        beard: e.target.value as typeof physiognomy.beard,
+                      })
+                    }
+                    className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
+                  >
+                    <option value="none">Clean Shaven</option>
+                    <option value="stubble">Heavy Stubble</option>
+                    <option value="beard">Full Beard</option>
+                    <option value="mustache">Mustache</option>
+                  </select>
+                </div>
+              )}
             </div>
+
+            {/* Row: Skin Tone + Glasses/Accessory */}
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
@@ -277,7 +356,54 @@ export default function Generator() {
                   <option value="pale">Pale</option>
                 </select>
               </div>
-              <div className="flex items-end">
+
+              {/* Male: Glasses toggle | Female: Accessory dropdown */}
+              {isFemale ? (
+                <div>
+                  <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
+                    Accessory
+                  </label>
+                  <select
+                    value={physiognomy.accessory}
+                    onChange={(e) =>
+                      setPhysiognomy({
+                        ...physiognomy,
+                        accessory: e.target.value as typeof physiognomy.accessory,
+                      })
+                    }
+                    className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
+                  >
+                    <option value="none">None</option>
+                    <option value="earrings">Hoop Earrings</option>
+                    <option value="studs">Stud Earrings</option>
+                    <option value="choker">Choker Necklace</option>
+                    <option value="piercings">Nose Piercing</option>
+                  </select>
+                </div>
+              ) : (
+                <div className="flex items-end">
+                  <button
+                    onClick={() =>
+                      setPhysiognomy({
+                        ...physiognomy,
+                        glasses: !physiognomy.glasses,
+                      })
+                    }
+                    className={`w-full p-2.5 rounded-lg font-bold text-sm transition-all ${
+                      physiognomy.glasses
+                        ? "bg-white text-black"
+                        : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
+                    }`}
+                  >
+                    &#128083; Glasses
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* Female: Glasses as separate toggle */}
+            {isFemale && (
+              <div>
                 <button
                   onClick={() =>
                     setPhysiognomy({
@@ -294,7 +420,7 @@ export default function Generator() {
                   &#128083; Glasses
                 </button>
               </div>
-            </div>
+            )}
 
             {/* Terminal Alias */}
             <div className="pt-3 border-t border-gray-800">
@@ -444,7 +570,7 @@ export default function Generator() {
       <section className="rounded-xl bg-[#111] border border-gray-800 p-4 relative overflow-hidden">
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-yellow-400 font-black text-sm tracking-wider flex items-center gap-2">
-            <span className="text-yellow-400/60">04 //</span> EDIT AVATAR
+            <span className="text-yellow-400/60">03 //</span> EDIT AVATAR
           </h2>
           <div className="flex items-center gap-1.5">
             <Sparkles className={`w-3.5 h-3.5 ${canUseCustomPrompt ? "text-yellow-400" : "text-gray-600"}`} />

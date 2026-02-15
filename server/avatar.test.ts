@@ -271,6 +271,47 @@ describe("avatar.generate", () => {
     expect(femaleResult.avatar.imageUrl).toBeTruthy();
     expect(femaleResult.generationCount).toBe(2);
   });
+
+  it("accepts female-specific filters: makeup and accessory", async () => {
+    const ctx = createPublicContext();
+    const caller = appRouter.createCaller(ctx);
+
+    const result = await caller.avatar.generate({
+      sessionId: "test-female-filters",
+      gender: "female",
+      style: "cyberpunk",
+      hair: "braids",
+      beard: "none",
+      skinTone: "dark",
+      glasses: false,
+      logo: "Core",
+      makeup: "bold",
+      accessory: "earrings",
+    });
+    expect(result.avatar).toBeDefined();
+    expect(result.avatar.imageUrl).toBeTruthy();
+    expect(result.generationCount).toBe(1);
+  });
+
+  it("accepts female-specific hair styles", async () => {
+    const ctx = createPublicContext();
+    const caller = appRouter.createCaller(ctx);
+
+    const result = await caller.avatar.generate({
+      sessionId: "test-female-hair",
+      gender: "female",
+      style: "dev",
+      hair: "pixie",
+      beard: "none",
+      skinTone: "light",
+      glasses: true,
+      logo: "Core",
+      makeup: "cyber",
+      accessory: "choker",
+    });
+    expect(result.avatar).toBeDefined();
+    expect(result.avatar.imageUrl).toBeTruthy();
+  });
 });
 
 describe("avatar.getSessionInfo", () => {

@@ -1,10 +1,7 @@
-# Layout Verification - 3-Column Design
+# Zcash Logo Analysis
 
-## Result
-- 3 columns side by side: Archetype | Physiognomy | Affiliation ✅
-- Generate button full width below the 3 columns ✅
-- Avatar placeholder area centered below the button ✅
-- Edit Avatar section at the bottom with progress bar ✅
-- ENTIRE page fits in one viewport without scrolling ✅
-- Flow: configure → generate → view result → edit ✅
-- Clean, professional layout with proper spacing
+The official Zcash logo is: a golden/yellow circle with a white stylized Z that has a horizontal line through the middle (like a dollar sign but with Z). The Z has small horizontal bars at the top and bottom (serifs) and one horizontal bar through the center. It looks like: Ƶ with a horizontal crossbar through the middle.
+
+Key description for AI prompt: "golden yellow circle containing a white Z symbol with a horizontal crossbar through the center and small horizontal serifs at top and bottom of the Z"
+
+The logo on the pre-generated avatars appears as a small circular badge on the chest of the hoodie.
