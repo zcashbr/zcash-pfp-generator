@@ -163,6 +163,15 @@ const GENDER_DESCRIPTIONS: Record<string, string> = {
   female: "a female character / woman with feminine features",
 };
 
+// T-shirt color descriptions for the prompt
+const SHIRT_COLOR_DESCRIPTIONS: Record<string, { name: string; hex: string; promptDesc: string }> = {
+  black:     { name: "Black",      hex: "#050505", promptDesc: "SOLID BLACK" },
+  white:     { name: "White",      hex: "#FFFFFF", promptDesc: "SOLID WHITE" },
+  darkgray:  { name: "Dark Gray",  hex: "#333333", promptDesc: "DARK CHARCOAL GRAY" },
+  navy:      { name: "Navy",       hex: "#1B2A4A", promptDesc: "DARK NAVY BLUE" },
+  zcash:     { name: "Zcash Gold", hex: "#F4B728", promptDesc: "GOLDEN YELLOW (Zcash brand color #F4B728)" },
+};
+
 function buildAvatarPrompt(filters: {
   style: string;
   hair: string;
@@ -174,6 +183,7 @@ function buildAvatarPrompt(filters: {
   makeup?: string;
   accessory?: string;
   customPrompt?: string;
+  shirtColor?: string;
   uniqueSeed: string;
 }): string {
   const archetype =
@@ -197,16 +207,25 @@ function buildAvatarPrompt(filters: {
     physicalDetails = `The person has ${hair}, ${beard}, ${skin}, ${glasses}.`;
   }
 
+  // Get shirt color info
+  const shirtInfo = SHIRT_COLOR_DESCRIPTIONS[filters.shirtColor || "black"] || SHIRT_COLOR_DESCRIPTIONS.black;
+  const shirtColorPrompt = shirtInfo.promptDesc;
+  const shirtBlendNote = filters.shirtColor === "black" || !filters.shirtColor
+    ? "The t-shirt blends into the black background."
+    : `The ${shirtInfo.name.toLowerCase()} t-shirt should be clearly visible against the black background.`;
+
   let prompt = `${BASE_STYLE_PROMPT}
 
 CHARACTER DETAILS: The character is ${gender}. ${archetype}. ${physicalDetails}
 
+T-SHIRT COLOR: The character wears a ${shirtColorPrompt} crew-neck t-shirt. ${shirtBlendNote}
+
 CRITICAL RULES - DO NOT VIOLATE:
-1. The t-shirt MUST be COMPLETELY PLAIN - NO logos, NO badges, NO symbols, NO patches, NO circles, NO text on the clothing. Just a clean solid black crew-neck t-shirt.
+1. The t-shirt MUST be COMPLETELY PLAIN - NO logos, NO badges, NO symbols, NO patches, NO circles, NO text on the clothing. Just a clean solid ${shirtInfo.name.toLowerCase()} crew-neck t-shirt.
 2. The ENTIRE background MUST be solid black (#050505) with a golden yellow circle behind the head - NEVER add other elements. Every corner of the image must be black.
-3. The art style MUST be bold line art / comic book style with limited colors (black, golden yellow, skin tones) - NEVER use 3D, photorealism, neon, or complex backgrounds.
-4. The character MUST wear a plain solid black crew-neck t-shirt - NOT a hoodie, NOT a jacket. The t-shirt blends into the black background.
-5. Match the EXACT same art style and FIXED COMPOSITION as the reference image: solid black background, golden yellow circle behind head, character in black t-shirt from chest up.
+3. The art style MUST be bold line art / comic book style with limited colors (black, golden yellow, skin tones, and the t-shirt color) - NEVER use 3D, photorealism, neon, or complex backgrounds.
+4. The character MUST wear a plain solid ${shirtInfo.name.toLowerCase()} crew-neck t-shirt - NOT a hoodie, NOT a jacket.
+5. Match the EXACT same art style and FIXED COMPOSITION as the reference image: solid black background, golden yellow circle behind head, character in t-shirt from chest up.
 6. This FIXED LAYOUT must be IDENTICAL for both male and female characters - same background, same circle position, same framing.
 7. FRAMING: The character MUST be shown in a TIGHT CLOSE-UP. The character must be LARGE, filling 70-80% of the image. Head near the top, shoulders wide. Do NOT zoom out or make the character small. Match the exact same zoom level and framing as the reference image.
 
@@ -286,6 +305,7 @@ const generateAvatarInput = z.object({
   logo: z.string().min(1),
   makeup: z.enum(["none", "subtle", "bold", "cyber", "smoky"]).optional(),
   accessory: z.enum(["none", "earrings", "studs", "choker", "piercings"]).optional(),
+  shirtColor: z.enum(["black", "white", "darkgray", "navy", "zcash"]).optional().default("black"),
   customPrompt: z.string().optional(),
 });
 
@@ -345,6 +365,7 @@ export const appRouter = router({
           makeup: input.makeup,
           accessory: input.accessory,
           customPrompt: input.customPrompt,
+          shirtColor: input.shirtColor,
           uniqueSeed: avatarHash.substring(0, 16),
         });
 

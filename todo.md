@@ -120,3 +120,7 @@
 - [x] Verify and ensure PNG download button works correctly (fetch+Blob for reliable CDN download)
 - [x] Add "Privacy is Normal" text logo PNG to catalog (512x512, white text, transparent bg)
 - [x] Add Zcash Foundation logo (white background removed, transparent PNG) to catalog
+- [x] Add t-shirt color selector to Generator UI (5 colors: Black, White, Gray, Navy, Zcash Gold)
+- [x] Update backend prompt builder to include selected shirt color
+- [x] Add shirtColor field to tRPC input schema
+- [ ] Test avatar generation with different shirt colors

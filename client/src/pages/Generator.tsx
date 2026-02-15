@@ -57,6 +57,7 @@ export default function Generator() {
     glasses: false,
     makeup: "none" as "none" | "subtle" | "bold" | "cyber" | "smoky",
     accessory: "none" as "none" | "earrings" | "studs" | "choker" | "piercings",
+    shirtColor: "black" as "black" | "white" | "darkgray" | "navy" | "zcash",
   });
 
   const [username, setUsername] = useState("");
@@ -179,6 +180,7 @@ export default function Generator() {
       logo: "Core",
       makeup: physiognomy.gender === "female" ? physiognomy.makeup : undefined,
       accessory: physiognomy.gender === "female" ? physiognomy.accessory : undefined,
+      shirtColor: physiognomy.shirtColor,
     });
   }, [sessionId, username, physiognomy, generateMutation]);
 
@@ -449,6 +451,46 @@ export default function Generator() {
                 </button>
               </div>
             )}
+
+            {/* T-Shirt Color */}
+            <div>
+              <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
+                T-Shirt Color
+              </label>
+              <div className="flex gap-2 mt-1.5">
+                {[
+                  { id: "black" as const, label: "Black", color: "#050505", border: "border-gray-600" },
+                  { id: "white" as const, label: "White", color: "#FFFFFF", border: "border-gray-400" },
+                  { id: "darkgray" as const, label: "Gray", color: "#333333", border: "border-gray-600" },
+                  { id: "navy" as const, label: "Navy", color: "#1B2A4A", border: "border-gray-600" },
+                  { id: "zcash" as const, label: "Zcash", color: "#F4B728", border: "border-yellow-500" },
+                ].map((shirt) => (
+                  <button
+                    key={shirt.id}
+                    onClick={() =>
+                      setPhysiognomy({
+                        ...physiognomy,
+                        shirtColor: shirt.id,
+                      })
+                    }
+                    className={`flex-1 flex flex-col items-center gap-1 p-2 rounded-lg transition-all ${
+                      physiognomy.shirtColor === shirt.id
+                        ? "ring-2 ring-yellow-400 bg-[#1a1a1a]"
+                        : "bg-[#1a1a1a] border border-gray-800 hover:border-yellow-400/50"
+                    }`}
+                    title={shirt.label}
+                  >
+                    <div
+                      className={`w-6 h-6 rounded-full border-2 ${shirt.border}`}
+                      style={{ backgroundColor: shirt.color }}
+                    />
+                    <span className="text-[10px] text-gray-400 uppercase tracking-wider font-bold">
+                      {shirt.label}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
 
             {/* Terminal Alias */}
             <div className="pt-3 border-t border-gray-800">
