@@ -51,10 +51,10 @@ const LOGO_CATALOG: LogoEntry[] = [
   { id: "brave",           label: "Brave",            group: "Brave",          url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/efoolyLvLzTLfRKL.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/efoolyLvLzTLfRKL.png" },
 
   // ── Free2z ──
-  { id: "free2z",          label: "Free2z",           group: "Free2z",         url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/IYHWuqkOqSPXwwDR.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/IYHWuqkOqSPXwwDR.png" },
+  { id: "free2z",          label: "Free2z",           group: "Free2z",         url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/ZOzoivQkKGlfddhb.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/ZOzoivQkKGlfddhb.png" },
 
   // ── Nighthawk ──
-  { id: "nighthawk",       label: "Nighthawk",        group: "Nighthawk",      url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/VPjHMKnJDHGqjkKo.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/VPjHMKnJDHGqjkKo.png" },
+  { id: "nighthawk",       label: "Nighthawk",        group: "Nighthawk",      url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/asAyRIejkKtTXVSn.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/asAyRIejkKtTXVSn.png" },
 ];
 
 // Build a lookup map for quick access

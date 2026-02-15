@@ -112,3 +112,6 @@
 - [x] Remove white background from Free2z logo (cleaned PNG)
 - [x] Remove white background from Nighthawk logo (cleaned PNG)
 - [x] Update all hoodie references to t-shirt in code and UI text
+- [x] Fix inconsistent framing: some avatars are zoomed out too far, making logo not fit
+- [x] Enforce close-up framing in AI prompt: character must fill the frame, chest area visible
+- [x] Ensure consistent composition across all generations (same zoom level as reference)

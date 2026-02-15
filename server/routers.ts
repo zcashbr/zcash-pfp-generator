@@ -38,15 +38,17 @@ const MALE_REFERENCE_IMAGES = [
 const BASE_STYLE_PROMPT = `Bold line art comic book illustration style portrait. FIXED COMPOSITION LAYOUT that MUST be followed exactly:
 
 1. BACKGROUND: The ENTIRE image background is SOLID BLACK (#050505). Every corner and edge of the image must be solid black.
-2. YELLOW CIRCLE: A large GOLDEN YELLOW (#F4B728) circle (halo/sun) is centered behind the character's head, roughly in the upper-center of the image.
-3. CHARACTER: Shown from the chest up (bust portrait), positioned so the head is in front of the yellow circle and the chest/torso extends below it into the black background area.
-4. CLOTHING: The character wears a PLAIN SOLID BLACK crew-neck T-SHIRT (not a hoodie). The t-shirt blends into the black background.
+2. YELLOW CIRCLE: A large GOLDEN YELLOW (#F4B728) circle (halo/sun) is centered behind the character's head, roughly in the upper-center of the image. The circle should be LARGE, taking up about 50-60% of the image width.
+3. CHARACTER: TIGHT CLOSE-UP bust portrait. The character must be LARGE in the frame — head nearly touching the top of the image, shoulders extending to both sides. The character's face should be the dominant element. The chest/torso extends below the yellow circle into the black background area. The bottom of the image should cut off at mid-chest level. DO NOT zoom out. DO NOT show the character small or far away.
+4. CLOTHING: The character wears a PLAIN SOLID BLACK crew-neck T-SHIRT (not a hoodie). The t-shirt blends into the black background. The t-shirt neckline should be clearly visible.
+
+FRAMING IS CRITICAL: The character must fill at least 70-80% of the image. The head should be large and prominent. This is a TIGHT CLOSE-UP portrait, NOT a medium shot or full body shot. Think of it like a profile picture crop — face and upper chest only, filling the entire frame.
 
 The illustration uses ONLY black, golden yellow (#F4B728), and skin tone colors with strong black outlines.
 
 IMPORTANT: The t-shirt must be COMPLETELY PLAIN with NO logos, NO badges, NO symbols, NO patches, NO emblems, NO text, NO circles, NO icons anywhere on the clothing. The t-shirt is a clean, solid black garment. Do NOT add any decorative elements to the t-shirt.
 
-DO NOT use 3D rendering, photorealism, or complex cyberpunk backgrounds. Keep the style flat, bold, and graphic like a comic book with minimal colors. The composition must ALWAYS be: solid black background filling the entire image, golden yellow circle behind the head, character in plain black t-shirt.`;
+DO NOT use 3D rendering, photorealism, or complex cyberpunk backgrounds. Keep the style flat, bold, and graphic like a comic book with minimal colors. The composition must ALWAYS be: solid black background filling the entire image, golden yellow circle behind the head, character in plain black t-shirt filling the frame in a tight close-up.`;
 
 // Archetype descriptions - these ONLY affect the character's personality/vibe
 const ARCHETYPE_DESCRIPTIONS: Record<string, string> = {
@@ -206,6 +208,7 @@ CRITICAL RULES - DO NOT VIOLATE:
 4. The character MUST wear a plain solid black crew-neck t-shirt - NOT a hoodie, NOT a jacket. The t-shirt blends into the black background.
 5. Match the EXACT same art style and FIXED COMPOSITION as the reference image: solid black background, golden yellow circle behind head, character in black t-shirt from chest up.
 6. This FIXED LAYOUT must be IDENTICAL for both male and female characters - same background, same circle position, same framing.
+7. FRAMING: The character MUST be shown in a TIGHT CLOSE-UP. The character must be LARGE, filling 70-80% of the image. Head near the top, shoulders wide. Do NOT zoom out or make the character small. Match the exact same zoom level and framing as the reference image.
 
 Unique variation identifier: ${filters.uniqueSeed}`;
 
