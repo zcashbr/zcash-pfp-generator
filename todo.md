@@ -127,3 +127,6 @@
 - [x] Ensure all site text is in English (verified - all UI text already in English)
 - [x] Update Open Graph / Twitter Card meta tags for proper link preview (title, description, image)
 - [x] Replace "Manus AI" with "Zcash PFP Generator" in link preview (OG + Twitter Card meta tags added)
+- [ ] Fix link preview description: change from Portuguese to English
+- [x] SEO: Add meta keywords (Zcash, PFP, avatar, AI generator, crypto, privacy, blockchain, etc.)
+- [x] SEO: Expand page title to 49 chars: "Zcash PFP Generator | AI Avatar Builder for Zcash"
