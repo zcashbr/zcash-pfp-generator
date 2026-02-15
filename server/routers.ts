@@ -13,6 +13,7 @@ import {
   getTotalAvatarCount,
 } from "./db";
 import crypto from "crypto";
+import { ensureZcashBadge } from "./logoComposite";
 
 // ========== AVATAR PROMPT BUILDER ==========
 
@@ -38,9 +39,9 @@ const ZCASH_LOGO_REFERENCE = "https://files.manuscdn.com/user_upload_by_module/s
 // Enhanced logo description based on the official Zcash brand guidelines.
 const BASE_STYLE_PROMPT = `Bold line art comic book illustration style portrait. The illustration uses ONLY black, golden yellow (#F4B728), and skin tone colors with strong black outlines. The background is SOLID BLACK (#050505) with a large GOLDEN YELLOW CIRCLE (halo/sun) centered behind the character's head. The character is shown from the chest up (bust portrait) wearing a dark black hoodie with golden yellow accent lines on the drawstrings and trim.
 
-ZCASH LOGO BADGE - CRITICAL: The hoodie has a small circular badge on the LEFT chest area. This badge is the OFFICIAL Zcash cryptocurrency logo: a golden yellow circle containing a WHITE letter Z with a HORIZONTAL LINE through the CENTER of the Z (like a currency symbol). The Z also has small horizontal serif bars at the top and bottom. This is the EXACT same symbol as the Zcash cryptocurrency coin logo. DO NOT invent a different logo. DO NOT use "ZZ", "ZN", or any other variation. The badge must look EXACTLY like the official Zcash coin: golden circle, white Z with horizontal crossbar.
+IMPORTANT - CHEST AREA: The hoodie chest area must be CLEAN and PLAIN - do NOT draw any badge, pin, circle, logo, symbol, letter, or emblem on the hoodie. The chest area should show only the plain dark hoodie fabric with the drawstrings. The official Zcash logo will be added digitally in post-processing. Keep the left chest area (viewer's right) completely clean and undecorated.
 
-DO NOT place any large logos in the background. DO NOT use 3D rendering, photorealism, or complex cyberpunk backgrounds. Keep the style flat, bold, and graphic like a comic book with minimal colors.`;
+DO NOT place any logos, circles, or symbols anywhere on the clothing. DO NOT use 3D rendering, photorealism, or complex cyberpunk backgrounds. Keep the style flat, bold, and graphic like a comic book with minimal colors.`;
 
 // Archetype descriptions - these ONLY affect the character's personality/vibe
 const ARCHETYPE_DESCRIPTIONS: Record<string, string> = {
@@ -145,7 +146,7 @@ function sanitizeCustomPrompt(customPrompt: string): string {
   }
 
   const allowedPrefix =
-    "IMPORTANT: The following customization ONLY affects the character's face, hair, expression, hoodie/clothing, or accessories. It does NOT change the Zcash logo badge or background in any way. The Zcash badge on the chest MUST always remain: ";
+    "IMPORTANT: The following customization ONLY affects the character's face, hair, expression, hoodie/clothing, or accessories. It does NOT change the background in any way. Keep the chest area clean and plain with no badges or logos: ";
 
   return allowedPrefix + customPrompt.trim();
 }
@@ -194,7 +195,7 @@ function buildAvatarPrompt(filters: {
 CHARACTER DETAILS: The character is ${gender}. ${archetype}. ${physicalDetails}
 
 CRITICAL RULES - DO NOT VIOLATE:
-1. The Zcash logo on the hoodie MUST be EXACTLY the official Zcash cryptocurrency coin logo: a golden yellow circle with a white Z that has a horizontal line through the center. Copy it EXACTLY from the reference. NEVER use "ZZ", "ZN", or any invented symbol.
+1. The hoodie chest area MUST be completely clean and plain - NO badges, pins, circles, logos, or symbols of any kind on the clothing. The Zcash logo will be digitally composited in post-processing.
 2. The background MUST be solid black with a golden yellow circle behind the head - NEVER add other elements.
 3. The art style MUST be bold line art / comic book style with limited colors (black, golden yellow, skin tones) - NEVER use 3D, photorealism, neon, or complex backgrounds.
 4. The character MUST wear a dark hoodie with golden yellow accents - NEVER change the base clothing style.
@@ -219,13 +220,13 @@ Unique variation identifier: ${filters.uniqueSeed}`;
 function buildEditPrompt(editDescription: string): string {
   const sanitized = sanitizeCustomPrompt(editDescription);
 
-  return `Edit this existing avatar image. Make ONLY the following specific modification to the character, keeping EVERYTHING else exactly the same - same face, same pose, same expression, same background, same art style, same colors, same Zcash logo badge on the chest (the official Zcash coin logo: golden circle with white Z and horizontal crossbar), same golden circle behind the head, same solid black background.
+  return `Edit this existing avatar image. Make ONLY the following specific modification to the character, keeping EVERYTHING else exactly the same - same face, same pose, same expression, same background, same art style, same colors, same golden circle behind the head, same solid black background.
 
 DO NOT regenerate or reimagine the character. Keep the EXACT same person, just apply this one change:
 
 ${sanitized}
 
-CRITICAL: Preserve the character's identity completely. The result should look like the same person with only the requested modification applied. The clothing/hoodie CAN be modified if requested. Do NOT change the art style, background, Zcash logo badge, or overall composition. The Zcash badge must remain the EXACT official logo (golden circle, white Z with horizontal crossbar).`;
+CRITICAL: Preserve the character's identity completely. The result should look like the same person with only the requested modification applied. The clothing/hoodie CAN be modified if requested. Do NOT change the art style, background, or overall composition. Keep the chest area of the hoodie clean and plain - do NOT add any badges, pins, circles, or logos on the clothing. The Zcash logo will be added digitally in post-processing.`;
 }
 
 function generateAvatarHash(filters: {
@@ -362,6 +363,10 @@ export const appRouter = router({
           throw new Error("Image generation failed - no URL returned");
         }
 
+        // Post-process: composite the official Zcash badge onto the avatar
+        // This guarantees 100% correct logo regardless of AI output
+        const finalImageUrl = await ensureZcashBadge(imageUrl);
+
         const saved = await saveAvatar({
           sessionId: input.sessionId,
           username: input.username || null,
@@ -373,7 +378,7 @@ export const appRouter = router({
           logo: input.logo,
           customPrompt: input.customPrompt || null,
           referenceUrl: styleRef,
-          imageUrl,
+          imageUrl: finalImageUrl,
           avatarHash,
         });
 
@@ -414,6 +419,9 @@ export const appRouter = router({
           throw new Error("Image editing failed - no URL returned");
         }
 
+        // Post-process: composite the official Zcash badge onto the edited avatar
+        const finalImageUrl = await ensureZcashBadge(imageUrl);
+
         const avatarHash = crypto
           .createHash("sha256")
           .update(
@@ -437,7 +445,7 @@ export const appRouter = router({
           logo: input.logo || "Core",
           customPrompt: `[EDIT] ${input.editDescription}`,
           referenceUrl: input.sourceAvatarUrl,
-          imageUrl,
+          imageUrl: finalImageUrl,
           avatarHash,
         });
 
