@@ -143,81 +143,9 @@ async function compositeAvatar(
 ): Promise<{ baseUrl: string; overlayDataUrl: string }> {
   const bestAvatar = findBestAvatar(config.physiognomy);
 
-  // Create overlay canvas for badges only
-  const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 1024;
-  const ctx = canvas.getContext('2d')!;
-
-  // Draw organization logo badge at bottom center
-  const logoX = 512;
-  const logoY = 880;
-  const logoR = 42;
-
-  // Logo circle background
-  ctx.fillStyle = '#000000';
-  ctx.strokeStyle = ZCASH_YELLOW;
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.arc(logoX, logoY, logoR, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  // Inner circle
-  ctx.strokeStyle = '#333';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.arc(logoX, logoY, logoR - 6, 0, Math.PI * 2);
-  ctx.stroke();
-
-  // Z symbol
-  ctx.fillStyle = ZCASH_YELLOW;
-  ctx.font = 'bold 38px Arial, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('Z', logoX, logoY + 2);
-
-  // Vertical line through Z
-  ctx.strokeStyle = ZCASH_YELLOW;
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.moveTo(logoX, logoY - 16);
-  ctx.lineTo(logoX, logoY + 16);
-  ctx.stroke();
-
-  // Draw username at bottom
-  if (config.username) {
-    ctx.font = 'bold 28px "Courier New", monospace';
-    const textWidth = ctx.measureText(`> ${config.username}`).width;
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.8)';
-    ctx.fillRect(512 - textWidth / 2 - 20, 945, textWidth + 40, 45);
-    ctx.fillStyle = ZCASH_YELLOW;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(`> ${config.username}`, 512, 968);
-  }
-
-  // Draw organization name badge (top-right corner)
-  if (config.logo) {
-    const badgeText = config.logo.toUpperCase();
-    ctx.font = 'bold 14px "Courier New", monospace';
-    const badgeWidth = ctx.measureText(badgeText).width;
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
-    const bx = 1024 - badgeWidth - 40;
-    const by = 30;
-    ctx.beginPath();
-    ctx.roundRect(bx, by, badgeWidth + 30, 32, 16);
-    ctx.fill();
-    ctx.strokeStyle = ZCASH_YELLOW;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-    ctx.fillStyle = ZCASH_YELLOW;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(badgeText, bx + (badgeWidth + 30) / 2, by + 16);
-  }
-
-  return { baseUrl: bestAvatar.url, overlayDataUrl: canvas.toDataURL('image/png') };
+  // No overlay needed - the pre-generated images already have the Zcash logo
+  // Just return the base URL directly
+  return { baseUrl: bestAvatar.url, overlayDataUrl: '' };
 }
 
 // ============ MAIN APP COMPONENT ============
@@ -485,9 +413,8 @@ const App = () => {
             <div className="flex flex-col items-center justify-start lg:sticky lg:top-6">
               {currentPFP ? (
                 <div className="space-y-4 w-full max-w-[560px]">
-                  <div className="rounded-2xl overflow-hidden bg-black border-2 border-yellow-400/30 shadow-2xl shadow-yellow-400/10 relative">
+                  <div className="rounded-2xl overflow-hidden bg-black border-2 border-yellow-400/30 shadow-2xl shadow-yellow-400/10">
                     <img src={currentPFP.baseUrl} alt="Avatar" className="w-full" />
-                    <img src={currentPFP.overlayDataUrl} alt="" className="absolute inset-0 w-full h-full pointer-events-none" />
                   </div>
                   <div className="flex gap-3">
                     <button
@@ -536,10 +463,7 @@ const App = () => {
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                 {gallery.map((pfp, idx) => (
                   <div key={idx} className="rounded-xl overflow-hidden bg-[#111] border border-gray-800 hover:border-yellow-400/50 transition-all hover:shadow-lg hover:shadow-yellow-400/10">
-                    <div className="relative">
-                      <img src={pfp.baseUrl} alt={pfp.config.username} className="w-full" />
-                      <img src={pfp.overlayDataUrl} alt="" className="absolute inset-0 w-full h-full pointer-events-none" />
-                    </div>
+                    <img src={pfp.baseUrl} alt={pfp.config.username} className="w-full" />
                     <div className="p-2 text-center text-xs text-yellow-400 font-bold font-mono">
                       {`> ${pfp.config.username || 'anon'}`}
                     </div>
