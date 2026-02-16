@@ -181,3 +181,9 @@
 - [x] Ensure edits modify ONLY what user requests (surgical precision)
 - [x] Test edit prompt with various modification types (hair, accessories, expression, facial features)
 - [x] Validate that quality matches the successful mouth/expression edit example
+- [x] Implement debounce on logo position sliders to prevent excessive API calls
+- [x] Add 300-500ms delay before applying logo changes when user drags sliders
+- [x] Update X Position slider with debounce logic
+- [x] Update Y Position slider with debounce logic
+- [x] Update Size/Scale slider with debounce logic
+- [x] Test that API calls only trigger after user stops adjusting

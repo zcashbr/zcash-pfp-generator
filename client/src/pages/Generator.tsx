@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { trpc } from "@/lib/trpc";
 import { Camera, Download, Loader2, Sparkles, Zap, Pencil, Stamp } from "lucide-react";
 import { toast } from "sonner";
@@ -67,6 +67,11 @@ export default function Generator() {
   const [logoOffsetX, setLogoOffsetX] = useState(0);
   const [logoOffsetY, setLogoOffsetY] = useState(0);
   const [logoScale, setLogoScale] = useState(100);
+  
+  // Debounce timers for logo position sliders
+  const debounceTimerX = useRef<NodeJS.Timeout | null>(null);
+  const debounceTimerY = useRef<NodeJS.Timeout | null>(null);
+  const debounceTimerScale = useRef<NodeJS.Timeout | null>(null);
   const [currentPFP, setCurrentPFP] = useState<{
     imageUrl: string;
     baseImageUrl: string; // The plain avatar without logo
@@ -766,17 +771,26 @@ export default function Generator() {
                       onChange={(e) => {
                         const newOffsetX = parseInt(e.target.value);
                         setLogoOffsetX(newOffsetX);
-                        if (currentPFP && selectedLogoVariant) {
-                          applyLogoMutation.mutate({
-                            avatarUrl: currentPFP.baseImageUrl,
-                            logoId: selectedLogoVariant,
-                            sessionId,
-                            faceDirection: currentPFP.faceDirection,
-                            offsetX: newOffsetX,
-                            offsetY: logoOffsetY,
-                            scale: logoScale,
-                          });
+                        
+                        // Clear existing timer
+                        if (debounceTimerX.current) {
+                          clearTimeout(debounceTimerX.current);
                         }
+                        
+                        // Set new timer - only apply after 400ms of no changes
+                        debounceTimerX.current = setTimeout(() => {
+                          if (currentPFP && selectedLogoVariant) {
+                            applyLogoMutation.mutate({
+                              avatarUrl: currentPFP.baseImageUrl,
+                              logoId: selectedLogoVariant,
+                              sessionId,
+                              faceDirection: currentPFP.faceDirection,
+                              offsetX: newOffsetX,
+                              offsetY: logoOffsetY,
+                              scale: logoScale,
+                            });
+                          }
+                        }, 400);
                       }}
                       className="w-full h-1.5 bg-gray-800 rounded-lg appearance-none cursor-pointer"
                       style={{
@@ -799,17 +813,26 @@ export default function Generator() {
                       onChange={(e) => {
                         const newOffsetY = parseInt(e.target.value);
                         setLogoOffsetY(newOffsetY);
-                        if (currentPFP && selectedLogoVariant) {
-                          applyLogoMutation.mutate({
-                            avatarUrl: currentPFP.baseImageUrl,
-                            logoId: selectedLogoVariant,
-                            sessionId,
-                            faceDirection: currentPFP.faceDirection,
-                            offsetX: logoOffsetX,
-                            offsetY: newOffsetY,
-                            scale: logoScale,
-                          });
+                        
+                        // Clear existing timer
+                        if (debounceTimerY.current) {
+                          clearTimeout(debounceTimerY.current);
                         }
+                        
+                        // Set new timer - only apply after 400ms of no changes
+                        debounceTimerY.current = setTimeout(() => {
+                          if (currentPFP && selectedLogoVariant) {
+                            applyLogoMutation.mutate({
+                              avatarUrl: currentPFP.baseImageUrl,
+                              logoId: selectedLogoVariant,
+                              sessionId,
+                              faceDirection: currentPFP.faceDirection,
+                              offsetX: logoOffsetX,
+                              offsetY: newOffsetY,
+                              scale: logoScale,
+                            });
+                          }
+                        }, 400);
                       }}
                       className="w-full h-1.5 bg-gray-800 rounded-lg appearance-none cursor-pointer"
                       style={{
@@ -832,17 +855,26 @@ export default function Generator() {
                       onChange={(e) => {
                         const newScale = parseInt(e.target.value);
                         setLogoScale(newScale);
-                        if (currentPFP && selectedLogoVariant) {
-                          applyLogoMutation.mutate({
-                            avatarUrl: currentPFP.baseImageUrl,
-                            logoId: selectedLogoVariant,
-                            sessionId,
-                            faceDirection: currentPFP.faceDirection,
-                            offsetX: logoOffsetX,
-                            offsetY: logoOffsetY,
-                            scale: newScale,
-                          });
+                        
+                        // Clear existing timer
+                        if (debounceTimerScale.current) {
+                          clearTimeout(debounceTimerScale.current);
                         }
+                        
+                        // Set new timer - only apply after 400ms of no changes
+                        debounceTimerScale.current = setTimeout(() => {
+                          if (currentPFP && selectedLogoVariant) {
+                            applyLogoMutation.mutate({
+                              avatarUrl: currentPFP.baseImageUrl,
+                              logoId: selectedLogoVariant,
+                              sessionId,
+                              faceDirection: currentPFP.faceDirection,
+                              offsetX: logoOffsetX,
+                              offsetY: logoOffsetY,
+                              scale: newScale,
+                            });
+                          }
+                        }, 400);
                       }}
                       className="w-full h-1.5 bg-gray-800 rounded-lg appearance-none cursor-pointer"
                       style={{
