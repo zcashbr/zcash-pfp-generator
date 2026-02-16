@@ -168,3 +168,5 @@
 - [x] Fix white background still appearing on generated avatars
 - [x] Review and strengthen prompt for face direction and black background enforcement
 - [x] Add ZODL logo to the catalog (process transparent PNG, upload, add to logoComposite)
+- [x] Move "03 // LOGO POSITION" section from left column to below logo gallery (right column)
+- [x] Verify ZODL logo appears in the frontend logo picker
