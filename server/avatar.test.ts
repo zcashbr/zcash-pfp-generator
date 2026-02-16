@@ -100,14 +100,14 @@ describe("avatar.generate", () => {
     expect(result.avatar.logo).toBe("Core");
     expect(result.avatar.avatarHash).toBeTruthy();
     expect(result.generationCount).toBe(1);
-    expect(result.canUseCustomPrompt).toBe(false);
+    expect(result.canUseCustomPrompt).toBe(true);
   });
 
-  it("tracks generation count per session", async () => {
+  it("tracks generation count per session and unlocks edit after first avatar", async () => {
     const ctx = createPublicContext();
     const caller = appRouter.createCaller(ctx);
 
-    // Generate 3 avatars
+    // Generate first avatar - should unlock edit mode immediately
     const result1 = await caller.avatar.generate({
       sessionId: "test-session-count",
       style: "cyberpunk",
@@ -118,7 +118,7 @@ describe("avatar.generate", () => {
       logo: "Core",
     });
     expect(result1.generationCount).toBe(1);
-    expect(result1.canUseCustomPrompt).toBe(false);
+    expect(result1.canUseCustomPrompt).toBe(true);
 
     const result2 = await caller.avatar.generate({
       sessionId: "test-session-count",
@@ -130,7 +130,7 @@ describe("avatar.generate", () => {
       logo: "Foundation",
     });
     expect(result2.generationCount).toBe(2);
-    expect(result2.canUseCustomPrompt).toBe(false);
+    expect(result2.canUseCustomPrompt).toBe(true);
 
     const result3 = await caller.avatar.generate({
       sessionId: "test-session-count",
@@ -173,24 +173,22 @@ describe("avatar.generate", () => {
     expect(result1.avatar.avatarHash).not.toBe(result2.avatar.avatarHash);
   });
 
-  it("accepts custom prompt after 3 generations", async () => {
+  it("accepts custom prompt after first generation (edit unlocked at 1)", async () => {
     const ctx = createPublicContext();
     const caller = appRouter.createCaller(ctx);
 
-    // Generate 3 avatars first
-    for (let i = 0; i < 3; i++) {
-      await caller.avatar.generate({
-        sessionId: "test-session-custom",
-        style: "cyberpunk",
-        hair: "short",
-        beard: "none",
-        skinTone: "medium",
-        glasses: false,
-        logo: "Core",
-      });
-    }
+    // Generate 1 avatar first - edit should be unlocked
+    await caller.avatar.generate({
+      sessionId: "test-session-custom",
+      style: "cyberpunk",
+      hair: "short",
+      beard: "none",
+      skinTone: "medium",
+      glasses: false,
+      logo: "Core",
+    });
 
-    // 4th generation with custom prompt
+    // 2nd generation with custom prompt - should work immediately
     const result = await caller.avatar.generate({
       sessionId: "test-session-custom",
       style: "cyberpunk",
@@ -362,7 +360,7 @@ describe("avatar.getSessionInfo", () => {
     });
 
     expect(result.generationCount).toBe(2);
-    expect(result.canUseCustomPrompt).toBe(false);
+    expect(result.canUseCustomPrompt).toBe(true);
     expect(result.avatars).toHaveLength(2);
   });
 });

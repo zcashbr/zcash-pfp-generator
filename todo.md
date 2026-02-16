@@ -130,3 +130,8 @@
 - [ ] Fix link preview description: change from Portuguese to English
 - [x] SEO: Add meta keywords (Zcash, PFP, avatar, AI generator, crypto, privacy, blockchain, etc.)
 - [x] SEO: Expand page title to 49 chars: "Zcash PFP Generator | AI Avatar Builder for Zcash"
+- [x] Remove 3-avatar generation limit for edit mode unlock
+- [x] Enable editing after first avatar is generated (threshold from 3 to 1)
+- [x] Update backend: change canUseCustomPrompt threshold from >= 3 to >= 1
+- [x] Update frontend: remove "generate 3 avatars" messaging, show edit after first generation
+- [x] Write/update tests to verify new threshold

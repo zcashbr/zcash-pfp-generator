@@ -412,7 +412,7 @@ export const appRouter = router({
         return {
           avatar: saved,
           generationCount,
-          canUseCustomPrompt: generationCount >= 3,
+          canUseCustomPrompt: generationCount >= 1,
         };
       }),
 
@@ -477,7 +477,7 @@ export const appRouter = router({
         return {
           avatar: saved,
           generationCount,
-          canUseCustomPrompt: generationCount >= 3,
+          canUseCustomPrompt: generationCount >= 1,
         };
       }),
 
@@ -517,7 +517,7 @@ export const appRouter = router({
 
         return {
           generationCount,
-          canUseCustomPrompt: generationCount >= 3,
+          canUseCustomPrompt: generationCount >= 1,
           avatars: sessionAvatars,
           totalMinted,
         };

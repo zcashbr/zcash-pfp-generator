@@ -77,7 +77,7 @@ export default function Generator() {
   );
 
   const generationCount = sessionInfo.data?.generationCount ?? 0;
-  const canUseCustomPrompt = generationCount >= 3;
+  const canUseCustomPrompt = generationCount >= 1;
 
   // When gender changes, reset gender-specific fields
   const handleGenderChange = (newGender: "male" | "female") => {
@@ -745,7 +745,7 @@ export default function Generator() {
             <span className={`text-xs font-bold uppercase tracking-wider ${canUseCustomPrompt ? "text-yellow-400" : "text-gray-600"}`}>
               {canUseCustomPrompt
                 ? "UNLOCKED"
-                : `${3 - generationCount} MORE TO UNLOCK`}
+                : `${1 - generationCount} MORE TO UNLOCK`}
             </span>
           </div>
         </div>
@@ -831,7 +831,7 @@ export default function Generator() {
               ))}
             </div>
             <p className="text-gray-500 text-sm">
-              Generate {3 - generationCount} more avatar{3 - generationCount !== 1 ? "s" : ""} to unlock avatar editing
+              Generate your first avatar to unlock editing
             </p>
           </div>
         )}
