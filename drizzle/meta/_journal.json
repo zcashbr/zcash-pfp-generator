@@ -36,6 +36,13 @@
       "when": 1771264706691,
       "tag": "0004_mature_black_bolt",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1771286037418,
+      "tag": "0005_first_cammi",
+      "breakpoints": true
     }
   ]
 }

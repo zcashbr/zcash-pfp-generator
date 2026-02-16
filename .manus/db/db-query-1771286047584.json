@@ -1,0 +1,9 @@
+{
+  "query": "CREATE INDEX `sessionId_idx` ON `avatars` (`sessionId`);\nCREATE INDEX `createdAt_idx` ON `avatars` (`createdAt`);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway04.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2vzTDsfUBuj8BGH.root --database hVfx5jJpHpsbbdxYXBTkjQ --execute CREATE INDEX `sessionId_idx` ON `avatars` (`sessionId`);\nCREATE INDEX `createdAt_idx` ON `avatars` (`createdAt`);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 599
+}

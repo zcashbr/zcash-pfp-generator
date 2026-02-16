@@ -222,3 +222,13 @@
 - [ ] Fix any overflow or horizontal scroll issues on mobile
 - [ ] Ensure text remains readable on all screen sizes
 - [x] Remove Session Manager section from Generator page (user request)
+- [x] Conduct comprehensive code audit for credit waste and inefficiencies
+- [x] Audit frontend: check for redundant API calls, missing debounce, unnecessary re-renders
+- [x] Audit backend: check for duplicate image generations, missing caching, inefficient queries
+- [x] Audit database: check for N+1 queries, missing indexes, inefficient data fetching
+- [x] Create optimization recommendations report with findings and solutions
+- [x] Optimization 1: Add database indexes on sessionId and createdAt columns
+- [x] Optimization 2: Add staleTime cache to sessionInfo query (5 min cache)
+- [x] Optimization 3: Add infinite cache to brandmarks query (logos never change)
+- [x] Optimization 4: Add loading indicator overlay during logo application (already implemented)
+- [x] Optimization 5: Implement gallery pagination (20 avatars per page with Load More button)

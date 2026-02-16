@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { index, int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -59,7 +59,12 @@ export const avatars = mysqlTable("avatars", {
   /** Logo scale multiplier (percentage, 50 to 200, default 100) */
   logoScale: int("logoScale").default(100),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
-});
+}, (table) => ({
+  // Index on sessionId for fast gallery queries by session
+  sessionIdIdx: index("sessionId_idx").on(table.sessionId),
+  // Index on createdAt for fast ordering by creation time
+  createdAtIdx: index("createdAt_idx").on(table.createdAt),
+}));
 
 export type Avatar = typeof avatars.$inferSelect;
 export type InsertAvatar = typeof avatars.$inferInsert;

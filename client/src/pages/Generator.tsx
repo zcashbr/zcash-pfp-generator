@@ -67,6 +67,8 @@ export default function Generator() {
   const [logoOffsetX, setLogoOffsetX] = useState(0);
   const [logoOffsetY, setLogoOffsetY] = useState(0);
   const [logoScale, setLogoScale] = useState(100);
+  const [galleryOffset, setGalleryOffset] = useState(0);
+  const GALLERY_PAGE_SIZE = 20;
   
   // Debounce timers for logo position sliders
   const debounceTimerX = useRef<NodeJS.Timeout | null>(null);
@@ -82,8 +84,12 @@ export default function Generator() {
 
   // Get session info (generation count)
   const sessionInfo = trpc.avatar.getSessionInfo.useQuery(
-    { sessionId },
-    { refetchOnWindowFocus: false }
+    { sessionId, limit: GALLERY_PAGE_SIZE, offset: galleryOffset },
+    { 
+      refetchOnWindowFocus: false,
+      staleTime: 5 * 60 * 1000,  // Cache for 5 minutes
+      gcTime: 10 * 60 * 1000, // Keep in cache for 10 minutes (renamed from cacheTime in v5)
+    }
   );
 
   const generationCount = sessionInfo.data?.generationCount ?? 0;
@@ -115,6 +121,8 @@ export default function Generator() {
   // Fetch available brandmark variants
   const brandmarksQuery = trpc.avatar.brandmarks.useQuery(undefined, {
     refetchOnWindowFocus: false,
+    staleTime: Infinity,  // Never refetch (logos don't change)
+    gcTime: Infinity,  // Keep in cache forever (renamed from cacheTime in v5)
   });
 
   // Apply logo mutation
@@ -1055,6 +1063,17 @@ export default function Generator() {
                 </div>
               ))}
             </div>
+            {/* Load More Button */}
+            {sessionInfo.data.hasMore && (
+              <div className="mt-4 flex justify-center">
+                <button
+                  onClick={() => setGalleryOffset(galleryOffset + GALLERY_PAGE_SIZE)}
+                  className="px-6 py-2 bg-yellow-400/10 border border-yellow-400/30 text-yellow-400 rounded-lg hover:bg-yellow-400/20 hover:border-yellow-400 transition-all text-sm font-bold tracking-wider"
+                >
+                  LOAD MORE ({sessionInfo.data.avatars.length} shown)
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}
