@@ -139,3 +139,7 @@
 - [x] Upload processed logos to CDN
 - [x] Add new logos to logoComposite.ts catalog (ZK AV Club White, ZK AV Club Red, Zcash en Español, Zingo)
 - [x] Update tests for new logo count
+- [x] Investigate why edit commands like "cut the hair shorter" are not working
+- [x] Improve edit prompt to be more explicit and directive
+- [x] Add examples/context to help AI understand edit requests better
+- [x] Test improved edit logic with various commands

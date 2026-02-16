@@ -248,13 +248,29 @@ Unique variation identifier: ${filters.uniqueSeed}`;
 function buildEditPrompt(editDescription: string): string {
   const sanitized = sanitizeCustomPrompt(editDescription);
 
-  return `Edit this existing avatar image. Make ONLY the following specific modification to the character, keeping EVERYTHING else exactly the same - same face, same pose, same expression, same background, same art style, same colors, same golden circle behind the head, same solid black background.
+  return `You are editing an existing avatar illustration. Your task is to apply ONLY the specific modification described below while preserving everything else.
 
-DO NOT regenerate or reimagine the character. Keep the EXACT same person, just apply this one change:
-
+MODIFICATION TO APPLY:
 ${sanitized}
 
-CRITICAL: Preserve the character's identity completely. The result should look like the same person with only the requested modification applied. Do NOT change the art style, background (solid black), yellow circle, or overall composition. Keep the t-shirt plain with no logos or badges. The FIXED LAYOUT (solid black background + yellow circle + black t-shirt) must be preserved.`;
+CRITICAL PRESERVATION RULES:
+1. IDENTITY: Keep the EXACT same face, facial features, skin tone, and overall person. This must remain the same individual.
+2. COMPOSITION: Maintain the FIXED LAYOUT - solid black background (#050505), golden yellow circle (#F4B728) behind the head, character from chest up.
+3. ART STYLE: Preserve the bold line art comic book illustration style with the same color palette and line work.
+4. POSE & EXPRESSION: Keep the same head position, body angle, and facial expression unless the modification specifically requests changing these.
+5. CLOTHING: Keep the plain crew-neck t-shirt (same color as original) with NO logos or badges.
+6. FRAMING: Maintain the same tight close-up framing with the character filling 70-80% of the image.
+
+EXECUTION GUIDELINES:
+- If the modification is about hair: Change ONLY the hairstyle/length/color while keeping the face identical.
+- If the modification is about facial features: Adjust ONLY that specific feature (e.g., add glasses, change beard) while keeping everything else the same.
+- If the modification is about expression: Adjust ONLY the facial expression while keeping facial features and identity identical.
+- If the modification is about accessories: Add or remove ONLY the specified accessory.
+- If the modification is vague, interpret it in the most straightforward way that preserves the character's core identity.
+
+DO NOT: Regenerate the character from scratch, change the background, alter the art style, add logos to the t-shirt, or modify elements not mentioned in the modification request.
+
+Apply the modification precisely and preserve everything else exactly as it appears in the reference image.`;
 }
 
 function generateAvatarHash(filters: {
