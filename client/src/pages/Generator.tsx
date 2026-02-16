@@ -200,10 +200,8 @@ export default function Generator() {
   }, [sessionId, currentPFP, editDescription, username, physiognomy.style, editMutation]);
 
   const generationSteps = [
-    "Initializing Neural Network...",
     "Analyzing Biometric Parameters...",
     "Generating Unique Identity...",
-    "Minting Avatar to Blockchain...",
   ];
   const editSteps = [
     "Analyzing Current Avatar...",

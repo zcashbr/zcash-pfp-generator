@@ -143,3 +143,4 @@
 - [x] Improve edit prompt to be more explicit and directive
 - [x] Add examples/context to help AI understand edit requests better
 - [x] Test improved edit logic with various commands
+- [x] Remove "Neural network" and "Blockchain" from generation loading phrases
