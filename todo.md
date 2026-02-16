@@ -200,3 +200,12 @@
 - [x] Refresh gallery after successful deletion
 - [x] Handle edge case: prevent deleting currently displayed avatar (or clear display if deleted)
 - [x] Write tests for delete avatar functionality
+- [x] Fix gallery visibility issue: user has 62 avatars but gallery "YOUR IDENTITIES" is not showing on page load
+- [x] Investigate why gallery section is hidden or not rendering
+- [x] Make gallery visible and prominent when user enters the site
+- [x] Add visual indicator (text or icon) that gallery avatars are clickable to load without generating new ones
+- [x] Ensure clicking gallery avatar loads it into main preview for editing/logo application
+- [x] Add SessionID manager: show current sessionId and allow user to paste old sessionId to recover avatars
+- [x] Add "Copy Session ID" button to save current session for future recovery
+- [x] Add "Restore Session" input field to paste old sessionId and recover previous avatars
+- [x] Test session recovery functionality

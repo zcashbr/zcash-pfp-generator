@@ -254,6 +254,77 @@ export default function Generator() {
 
   return (
     <div className="space-y-5">
+      {/* ===== SESSION MANAGER (Collapsible) ===== */}
+      <details className="rounded-xl bg-[#0a0a0a] border border-gray-800/60 p-4 group">
+        <summary className="cursor-pointer text-gray-400 text-xs uppercase tracking-wider font-bold flex items-center gap-2 hover:text-yellow-400 transition-colors">
+          <span className="text-yellow-400/60">⚙️</span> Session Manager
+          <span className="text-gray-600 text-[10px] ml-auto">Click to expand</span>
+        </summary>
+        <div className="mt-4 space-y-3">
+          <div>
+            <label className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-1 block">
+              Current Session ID
+            </label>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={sessionId}
+                readOnly
+                className="flex-1 bg-[#1a1a1a] border border-gray-700 rounded-lg px-3 py-2 text-gray-300 text-xs font-mono"
+              />
+              <button
+                onClick={() => {
+                  navigator.clipboard.writeText(sessionId);
+                  toast.success("Session ID copied! Save it to recover your avatars later.");
+                }}
+                className="bg-yellow-400 text-black px-4 py-2 rounded-lg font-bold text-xs hover:bg-yellow-300 transition-all"
+              >
+                Copy
+              </button>
+            </div>
+            <p className="text-gray-500 text-[10px] mt-1">
+              Save this ID to access your {sessionInfo.data?.avatars.length || 0} avatar{(sessionInfo.data?.avatars.length || 0) !== 1 ? 's' : ''} from any device
+            </p>
+          </div>
+          <div>
+            <label className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-1 block">
+              Restore Old Session
+            </label>
+            <div className="flex gap-2">
+              <input
+                type="text"
+                placeholder="Paste your old session ID here..."
+                className="flex-1 bg-[#1a1a1a] border border-gray-700 rounded-lg px-3 py-2 text-gray-300 text-xs font-mono placeholder:text-gray-600"
+                id="restore-session-input"
+              />
+              <button
+                onClick={() => {
+                  const input = document.getElementById('restore-session-input') as HTMLInputElement;
+                  const newSessionId = input.value.trim();
+                  if (!newSessionId) {
+                    toast.error("Please paste a valid session ID");
+                    return;
+                  }
+                  if (newSessionId === sessionId) {
+                    toast.info("This is already your current session");
+                    return;
+                  }
+                  localStorage.setItem("zcash-pfp-session-id", newSessionId);
+                  toast.success("Session restored! Reloading...");
+                  setTimeout(() => window.location.reload(), 1000);
+                }}
+                className="bg-green-600 text-white px-4 py-2 rounded-lg font-bold text-xs hover:bg-green-500 transition-all"
+              >
+                Restore
+              </button>
+            </div>
+            <p className="text-gray-500 text-[10px] mt-1">
+              Paste a session ID from another device to access those avatars here
+            </p>
+          </div>
+        </div>
+      </details>
+
       {/* ===== ROW 1: Two configuration columns ===== */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Column 1: Archetype */}
@@ -994,6 +1065,70 @@ export default function Generator() {
           </div>
         )}
       </div>
+
+      {/* ===== YOUR IDENTITIES GALLERY (Always visible when user has avatars) ===== */}
+      {sessionInfo.data?.avatars && sessionInfo.data.avatars.length > 0 && (
+        <div className="rounded-xl bg-[#111] border border-gray-800 p-5">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-yellow-400 font-black text-sm tracking-wider flex items-center gap-2">
+              <span className="text-yellow-400/60">💾</span> YOUR IDENTITIES
+            </h3>
+            <span className="text-gray-500 text-xs font-mono">
+              {sessionInfo.data.avatars.length} avatar{sessionInfo.data.avatars.length !== 1 ? 's' : ''}
+            </span>
+          </div>
+          <p className="text-gray-400 text-xs mb-4">
+            Click any avatar to load it and apply logos or make edits without generating a new one
+          </p>
+          <div className="max-h-[400px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-gray-900">
+            <div className="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2">
+              {sessionInfo.data.avatars.map((avatar) => (
+                <div key={avatar.id} className="relative group">
+                  <button
+                    onClick={() => {
+                      setCurrentPFP({
+                        imageUrl: avatar.imageUrl,
+                        baseImageUrl: avatar.imageUrl,
+                        username: avatar.username || "anon",
+                        style: avatar.style,
+                        faceDirection: avatar.faceDirection as "left" | "center" | "right" | undefined,
+                      });
+                      setSelectedLogoVariant(null);
+                      toast.success(`Loaded ${avatar.username || 'anon'}'s avatar!`);
+                    }}
+                    className={`w-full rounded-lg overflow-hidden border-2 transition-all ${
+                      currentPFP?.baseImageUrl === avatar.imageUrl
+                        ? "border-yellow-400 ring-2 ring-yellow-400/30 scale-[1.05]"
+                        : "border-gray-800 hover:border-yellow-400/50 hover:scale-105"
+                    }`}
+                  >
+                    <img
+                      src={avatar.imageUrl}
+                      alt={avatar.username || "avatar"}
+                      className="w-full aspect-square object-cover"
+                    />
+                  </button>
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (confirm("Are you sure you want to delete this avatar? This action cannot be undone.")) {
+                        deleteMutation.mutate({
+                          avatarId: avatar.id,
+                          sessionId,
+                        });
+                      }
+                    }}
+                    className="absolute top-1 right-1 bg-red-600 hover:bg-red-700 text-white rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
+                    title="Delete avatar"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ===== ROW 4: Edit Avatar (full width, bottom) ===== */}
       <section className="rounded-xl bg-[#111] border border-gray-800 p-4 relative overflow-hidden">
