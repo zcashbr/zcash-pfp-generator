@@ -69,6 +69,7 @@ export default function Generator() {
     baseImageUrl: string; // The plain avatar without logo
     username: string;
     style: string;
+    faceDirection?: "left" | "center" | "right";
   } | null>(null);
 
   // Get session info (generation count)
@@ -133,6 +134,7 @@ export default function Generator() {
         baseImageUrl: data.avatar.imageUrl,
         username: data.avatar.username || "anon",
         style: data.avatar.style,
+        faceDirection: data.avatar.faceDirection as "left" | "center" | "right" | undefined,
       });
       setEditDescription("");
       setSelectedLogoVariant(null);
@@ -153,6 +155,7 @@ export default function Generator() {
         baseImageUrl: data.avatar.imageUrl,
         username: data.avatar.username || "anon",
         style: data.avatar.style,
+        faceDirection: data.avatar.faceDirection as "left" | "center" | "right" | undefined,
       });
       setEditDescription("");
       setSelectedLogoVariant(null);
@@ -642,6 +645,7 @@ export default function Generator() {
                             baseImageUrl: avatar.imageUrl,
                             username: avatar.username || "anon",
                             style: avatar.style,
+                            faceDirection: avatar.faceDirection as "left" | "center" | "right" | undefined,
                           });
                           setSelectedLogoVariant(null);
                         }}
@@ -688,6 +692,7 @@ export default function Generator() {
                         avatarUrl: currentPFP.baseImageUrl,
                         logoId: logo.id,
                         sessionId,
+                        faceDirection: currentPFP.faceDirection,
                       });
                     }}
                     disabled={applyLogoMutation.isPending}

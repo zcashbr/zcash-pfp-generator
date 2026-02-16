@@ -150,3 +150,8 @@
 - [x] Update prompt builder to include face direction instructions
 - [x] Test face direction feature with all combinations
 - [x] Update tests to cover new face direction parameter
+- [x] Fix logo positioning for left-facing avatars - logo doesn't align correctly
+- [x] Investigate logo composite logic to understand current positioning
+- [x] Update logo composite to detect face direction and adjust position accordingly
+- [x] Test logo application on left/center/right facing avatars
+- [x] Ensure logo stays on chest area regardless of face direction

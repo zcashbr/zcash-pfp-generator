@@ -522,9 +522,14 @@ export const appRouter = router({
         avatarUrl: z.string().url(),
         logoId: z.string().min(1),
         sessionId: z.string().min(1),
+        faceDirection: z.enum(["left", "center", "right"]).optional(),
       }))
       .mutation(async ({ input }) => {
-        const resultUrl = await compositeZcashBadge(input.avatarUrl, input.logoId);
+        const resultUrl = await compositeZcashBadge(
+          input.avatarUrl,
+          input.logoId,
+          input.faceDirection || "center"
+        );
         return { url: resultUrl };
       }),
 

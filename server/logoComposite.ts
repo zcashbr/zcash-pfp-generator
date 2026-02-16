@@ -92,25 +92,32 @@ async function getLogoBuffer(logoId: string): Promise<Buffer> {
 }
 
 /**
- * Fixed badge position configuration (relative to image dimensions, 0-1 range).
- * Positioned on the right chest area of the t-shirt (from observer's perspective).
+ * Badge position configuration (relative to image dimensions, 0-1 range).
+ * Positioned on the chest area of the t-shirt, adjusted based on face direction.
  */
 const BADGE_CONFIG = {
+  // Center position (for front-facing avatars)
   centerX: 0.66,     // Right side of chest (viewer's right) — pixel-verified against 3 reference images
   centerY: 0.88,     // Very low on chest, near bottom of image — pixel-verified match
   sizeRatio: 0.11,   // 11% of image width — user-requested reduction from 12%
+  
+  // Horizontal offset adjustments for different face directions
+  leftFacingX: 0.58,   // When avatar faces left, logo shifts left to stay on visible chest
+  rightFacingX: 0.74,  // When avatar faces right, logo shifts right to stay on visible chest
 };
 
 /**
- * Composite a logo onto an avatar image at a fixed chest position.
+ * Composite a logo onto an avatar image at a chest position adjusted for face direction.
  * 
  * @param avatarUrl - URL of the avatar image (plain black t-shirt, no logo)
  * @param logoId - Which logo to use (e.g. "zcash-yellow", "ecc-red", "zechub-blue")
+ * @param faceDirection - Direction the avatar is facing ("left", "center", "right")
  * @returns URL of the composited image stored in S3
  */
 export async function compositeZcashBadge(
   avatarUrl: string,
-  logoId: string = "zcash-yellow"
+  logoId: string = "zcash-yellow",
+  faceDirection: "left" | "center" | "right" = "center"
 ): Promise<string> {
   try {
     // Download the avatar
@@ -127,9 +134,20 @@ export async function compositeZcashBadge(
     // Get the logo
     const logoBuffer = await getLogoBuffer(logoId);
     
-    // Calculate badge size and position
+    // Calculate badge size and position based on face direction
     const badgeSize = Math.floor(imgWidth * BADGE_CONFIG.sizeRatio);
-    const centerX = Math.floor(imgWidth * BADGE_CONFIG.centerX);
+    
+    // Adjust horizontal position based on face direction
+    let centerXRatio: number;
+    if (faceDirection === "left") {
+      centerXRatio = BADGE_CONFIG.leftFacingX;
+    } else if (faceDirection === "right") {
+      centerXRatio = BADGE_CONFIG.rightFacingX;
+    } else {
+      centerXRatio = BADGE_CONFIG.centerX;
+    }
+    
+    const centerX = Math.floor(imgWidth * centerXRatio);
     const centerY = Math.floor(imgHeight * BADGE_CONFIG.centerY);
     
     // Trim transparent padding from the logo first, then resize
