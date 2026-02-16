@@ -192,3 +192,11 @@
 - [x] Remove or increase the limit to show all user-generated avatars
 - [x] Add pagination or "Load More" button if showing all avatars at once is too heavy
 - [x] Test gallery with 50+ avatars to ensure all are visible
+- [x] Implement delete avatar functionality in gallery
+- [x] Create deleteAvatar mutation in backend (routers.ts)
+- [x] Create deleteAvatarById helper function in db.ts
+- [x] Add delete button (X icon) overlay on each avatar thumbnail in gallery
+- [x] Implement confirmation dialog before deleting (using AlertDialog from shadcn)
+- [x] Refresh gallery after successful deletion
+- [x] Handle edge case: prevent deleting currently displayed avatar (or clear display if deleted)
+- [x] Write tests for delete avatar functionality

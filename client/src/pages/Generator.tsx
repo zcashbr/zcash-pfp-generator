@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { trpc } from "@/lib/trpc";
-import { Camera, Download, Loader2, Sparkles, Zap, Pencil, Stamp } from "lucide-react";
+import { Camera, Download, Loader2, Sparkles, Zap, Pencil, Stamp, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 
 // --- CONFIGURATION & CONSTANTS ---
@@ -173,6 +173,18 @@ export default function Generator() {
     onError: (error) => {
       console.error("Edit error:", error);
       toast.error("Error editing avatar. Please try again.");
+    },
+  });
+
+  // Delete mutation
+  const deleteMutation = trpc.avatar.deleteAvatar.useMutation({
+    onSuccess: () => {
+      sessionInfo.refetch();
+      toast.success("Avatar deleted successfully!");
+    },
+    onError: (error) => {
+      console.error("Delete error:", error);
+      toast.error("Error deleting avatar. Please try again.");
     },
   });
 
@@ -648,30 +660,46 @@ export default function Generator() {
                   <div className="max-h-[400px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-gray-900">
                     <div className="grid grid-cols-3 gap-2">
                       {sessionInfo.data.avatars.map((avatar) => (
-                        <button
-                          key={avatar.id}
-                          onClick={() => {
-                            setCurrentPFP({
-                              imageUrl: avatar.imageUrl,
-                              baseImageUrl: avatar.imageUrl,
-                              username: avatar.username || "anon",
-                              style: avatar.style,
-                              faceDirection: avatar.faceDirection as "left" | "center" | "right" | undefined,
-                            });
-                            setSelectedLogoVariant(null);
-                          }}
-                          className={`rounded-lg overflow-hidden border-2 transition-all ${
-                            currentPFP?.baseImageUrl === avatar.imageUrl
-                              ? "border-yellow-400 ring-2 ring-yellow-400/30 scale-[1.02]"
-                              : "border-gray-800 hover:border-yellow-400/50"
-                          }`}
-                        >
-                          <img
-                            src={avatar.imageUrl}
-                            alt={avatar.username || "avatar"}
-                            className="w-full aspect-square object-cover"
-                          />
-                        </button>
+                        <div key={avatar.id} className="relative group">
+                          <button
+                            onClick={() => {
+                              setCurrentPFP({
+                                imageUrl: avatar.imageUrl,
+                                baseImageUrl: avatar.imageUrl,
+                                username: avatar.username || "anon",
+                                style: avatar.style,
+                                faceDirection: avatar.faceDirection as "left" | "center" | "right" | undefined,
+                              });
+                              setSelectedLogoVariant(null);
+                            }}
+                            className={`w-full rounded-lg overflow-hidden border-2 transition-all ${
+                              currentPFP?.baseImageUrl === avatar.imageUrl
+                                ? "border-yellow-400 ring-2 ring-yellow-400/30 scale-[1.02]"
+                                : "border-gray-800 hover:border-yellow-400/50"
+                            }`}
+                          >
+                            <img
+                              src={avatar.imageUrl}
+                              alt={avatar.username || "avatar"}
+                              className="w-full aspect-square object-cover"
+                            />
+                          </button>
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (confirm("Are you sure you want to delete this avatar? This action cannot be undone.")) {
+                                deleteMutation.mutate({
+                                  avatarId: avatar.id,
+                                  sessionId,
+                                });
+                              }
+                            }}
+                            className="absolute top-1 right-1 bg-red-600 hover:bg-red-700 text-white rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-opacity shadow-lg"
+                            title="Delete avatar"
+                          >
+                            <Trash2 className="w-3 h-3" />
+                          </button>
+                        </div>
                       ))}
                     </div>
                   </div>

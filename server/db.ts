@@ -1,4 +1,4 @@
-import { eq, desc, sql, count } from "drizzle-orm";
+import { eq, desc, sql, count, and } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { InsertUser, users, avatars, InsertAvatar, Avatar } from "../drizzle/schema";
 import { ENV } from './_core/env';
@@ -177,4 +177,22 @@ export async function getTotalAvatarCount(): Promise<number> {
     .from(avatars);
 
   return result[0]?.count ?? 0;
+}
+
+/**
+ * Delete an avatar by ID (only if it belongs to the given sessionId)
+ */
+export async function deleteAvatarById(avatarId: number, sessionId: string): Promise<boolean> {
+  const db = await getDb();
+  if (!db) return false;
+
+  try {
+    await db
+      .delete(avatars)
+      .where(and(eq(avatars.id, avatarId), eq(avatars.sessionId, sessionId)));
+    return true;
+  } catch (error) {
+    console.error('[Database] Failed to delete avatar:', error);
+    return false;
+  }
 }

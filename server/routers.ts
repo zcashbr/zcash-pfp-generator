@@ -11,6 +11,7 @@ import {
   getGalleryAvatars,
   getSessionAvatars,
   getTotalAvatarCount,
+  deleteAvatarById,
 } from "./db";
 import crypto from "crypto";
 import { compositeZcashBadge, getAvailableBrandmarks } from "./logoComposite";
@@ -657,6 +658,21 @@ export const appRouter = router({
           total: totalCount,
           hasMore: input.offset + input.limit < totalCount,
         };
+      }),
+
+    /**
+     * Delete an avatar by ID (only if it belongs to the session)
+     */
+    deleteAvatar: publicProcedure
+      .input(
+        z.object({
+          avatarId: z.number(),
+          sessionId: z.string().min(1),
+        })
+      )
+      .mutation(async ({ input }) => {
+        const success = await deleteAvatarById(input.avatarId, input.sessionId);
+        return { success };
       }),
   }),
 });
