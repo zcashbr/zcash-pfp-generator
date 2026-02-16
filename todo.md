@@ -135,3 +135,7 @@
 - [x] Update backend: change canUseCustomPrompt threshold from >= 3 to >= 1
 - [x] Update frontend: remove "generate 3 avatars" messaging, show edit after first generation
 - [x] Write/update tests to verify new threshold
+- [x] Process 4 new brand logos: remove backgrounds to create transparent PNGs
+- [x] Upload processed logos to CDN
+- [x] Add new logos to logoComposite.ts catalog (ZK AV Club White, ZK AV Club Red, Zcash en Español, Zingo)
+- [x] Update tests for new logo count

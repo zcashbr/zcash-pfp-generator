@@ -53,6 +53,16 @@ const LOGO_CATALOG: LogoEntry[] = [
 
   // ── Privacy is Normal ──
   { id: "privacy-normal",   label: "Privacy is Normal", group: "Community",      url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/NpArUHzjjijGeTJx.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/NpArUHzjjijGeTJx.png" },
+
+  // ── ZK AV Club ──
+  { id: "zkavclub-white",   label: "ZK AV Club",        group: "ZK AV Club",     url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/yrSarAzVWMAzwlBx.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/yrSarAzVWMAzwlBx.png" },
+  { id: "zkavclub-red",     label: "ZK AV Club Red",    group: "ZK AV Club",     url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/ZPVhuAhKYuLZnvSc.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/ZPVhuAhKYuLZnvSc.png" },
+
+  // ── Zcash en Español ──
+  { id: "zcash-espanol",    label: "Zcash en Español",  group: "Zcash en Español", url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/rZUwwZXFpmJPDjWt.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/rZUwwZXFpmJPDjWt.png" },
+
+  // ── Zingo ──
+  { id: "zingo",            label: "Zingo",             group: "Zingo",          url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/DODtSTjGXndUjdCW.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/DODtSTjGXndUjdCW.png" },
 ];
 
 // Build a lookup map for quick access
