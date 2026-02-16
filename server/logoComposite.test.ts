@@ -28,10 +28,10 @@ describe("logoComposite — Full Ecosystem Logo Catalog", () => {
     expect(typeof mod.getLogosGrouped).toBe("function");
   });
 
-  it("getAvailableBrandmarks returns at least 17 logos", async () => {
+  it("getAvailableBrandmarks returns at least 18 logos", async () => {
     const mod = await import("./logoComposite");
     const logos = mod.getAvailableBrandmarks();
-    expect(logos.length).toBeGreaterThanOrEqual(17);
+    expect(logos.length).toBeGreaterThanOrEqual(18);
   });
 
   it("each logo has required fields: id, label, group, url, thumbnail", async () => {
@@ -71,6 +71,7 @@ describe("logoComposite — Full Ecosystem Logo Catalog", () => {
     expect(groups.has("ZK AV Club")).toBe(true);
     expect(groups.has("Zcash en Español")).toBe(true);
     expect(groups.has("Zingo")).toBe(true);
+    expect(groups.has("ZODL")).toBe(true);
   });
 
   it("has unique IDs for all logos", async () => {

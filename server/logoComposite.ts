@@ -63,6 +63,9 @@ const LOGO_CATALOG: LogoEntry[] = [
 
   // ── Zingo ──
   { id: "zingo",            label: "Zingo",             group: "Zingo",          url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/DODtSTjGXndUjdCW.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/DODtSTjGXndUjdCW.png" },
+
+  // ── ZODL ──
+  { id: "zodl",             label: "ZODL",              group: "ZODL",           url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/OkrECSFqbSQAOXGE.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/OkrECSFqbSQAOXGE.png" },
 ];
 
 // Build a lookup map for quick access

@@ -164,3 +164,7 @@
 - [x] Update logo composite to use custom position if provided
 - [x] Reorganize UI: move logo position controls to left column with configuration buttons
 - [x] Keep only avatar edit section below logo gallery
+- [x] Fix Face Direction not working correctly - avatars not changing direction
+- [x] Fix white background still appearing on generated avatars
+- [x] Review and strengthen prompt for face direction and black background enforcement
+- [x] Add ZODL logo to the catalog (process transparent PNG, upload, add to logoComposite)

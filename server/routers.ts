@@ -53,7 +53,7 @@ IMPORTANT: The t-shirt must be COMPLETELY PLAIN with NO logos, NO badges, NO sym
 
 DO NOT use 3D rendering, photorealism, or complex cyberpunk backgrounds. Keep the style flat, bold, and graphic like a comic book with minimal colors. The composition must ALWAYS be: solid black background filling the entire image, golden yellow circle behind the head, character in plain black t-shirt filling the frame in a tight close-up.
 
-NEGATIVE PROMPT (DO NOT include these): white background, gray background, gradient background, cropped character, half character, cut off sides, zoomed out, small character, distant shot, medium shot, full body, 3D render, photorealistic, neon lights, complex background, multiple colors, hoodie, jacket.`;
+ABSOLUTE PROHIBITIONS (NEVER include ANY of these): white background, gray background, light background, gradient background, any background color other than pure black, cropped character, half character, cut off sides, zoomed out, small character, distant shot, medium shot, full body, 3D render, photorealistic, neon lights, complex background, multiple colors, hoodie, jacket. THE BACKGROUND MUST BE 100% SOLID BLACK (#050505) WITH NO EXCEPTIONS.`;
 
 // Archetype descriptions - these ONLY affect the character's personality/vibe
 const ARCHETYPE_DESCRIPTIONS: Record<string, string> = {
@@ -168,11 +168,11 @@ const GENDER_DESCRIPTIONS: Record<string, string> = {
   female: "a female character / woman with feminine features",
 };
 
-// Face direction descriptions for the prompt
+// Face direction descriptions for the prompt - VERY EXPLICIT to override reference image pose
 const FACE_DIRECTION_DESCRIPTIONS: Record<string, string> = {
-  left: "The character is facing LEFT (viewer's left, character's right profile visible). The character's body and head are turned to the left side of the image, showing the right side of their face in a 3/4 profile view.",
-  center: "The character is facing FORWARD/CENTER, looking directly at the viewer. This is a straight-on frontal view with both sides of the face visible symmetrically.",
-  right: "The character is facing RIGHT (viewer's right, character's left profile visible). The character's body and head are turned to the right side of the image, showing the left side of their face in a 3/4 profile view.",
+  left: "MANDATORY FACE DIRECTION — LEFT PROFILE: The character MUST face to the LEFT side of the image. The head and body are rotated so the viewer sees the RIGHT side of the character's face (3/4 profile view facing left). The nose points to the LEFT edge of the image. The character's LEFT ear may be partially hidden. DO NOT draw the character facing forward or right — the character MUST look to the LEFT.",
+  center: "FACE DIRECTION — FRONTAL: The character faces FORWARD, looking directly at the viewer. Straight-on symmetrical frontal view.",
+  right: "MANDATORY FACE DIRECTION — RIGHT PROFILE: The character MUST face to the RIGHT side of the image. The head and body are rotated so the viewer sees the LEFT side of the character's face (3/4 profile view facing right). The nose points to the RIGHT edge of the image. The character's RIGHT ear may be partially hidden. DO NOT draw the character facing forward or left — the character MUST look to the RIGHT.",
 };
 
 // T-shirt color descriptions for the prompt
@@ -228,11 +228,13 @@ function buildAvatarPrompt(filters: {
     ? "The t-shirt blends into the black background."
     : `The ${shirtInfo.name.toLowerCase()} t-shirt should be clearly visible against the black background.`;
 
-  let prompt = `${BASE_STYLE_PROMPT}
+  // Put face direction FIRST and LOUDLY so it overrides the reference image pose
+  const faceDirectionPriority = filters.faceDirection && filters.faceDirection !== "center"
+    ? `\n\n⚠️ HIGHEST PRIORITY INSTRUCTION — OVERRIDE REFERENCE IMAGE POSE:\n${faceDirection}\nThe reference image is ONLY for art style and color palette. IGNORE the reference image's face direction/pose. The character in YOUR output MUST face ${filters.faceDirection.toUpperCase()} as described above.\n`
+    : `\nFACE DIRECTION: ${faceDirection}\n`;
 
+  let prompt = `${BASE_STYLE_PROMPT}${faceDirectionPriority}
 CHARACTER DETAILS: The character is ${gender}. ${archetype}. ${physicalDetails}
-
-FACE DIRECTION: ${faceDirection}
 
 T-SHIRT COLOR: The character wears a ${shirtColorPrompt} crew-neck t-shirt. ${shirtBlendNote}
 
@@ -244,6 +246,8 @@ CRITICAL RULES - DO NOT VIOLATE:
 5. Match the EXACT same art style and FIXED COMPOSITION as the reference image: solid black background, golden yellow circle behind head, character in t-shirt from chest up.
 6. This FIXED LAYOUT must be IDENTICAL for both male and female characters - same background, same circle position, same framing.
 7. FRAMING: The character MUST be shown in a TIGHT CLOSE-UP. The character must be LARGE, filling 70-80% of the image. Head near the top, shoulders wide. Do NOT zoom out or make the character small. Match the exact same zoom level and framing as the reference image.
+8. BACKGROUND ENFORCEMENT: ABSOLUTELY NO white, gray, or light-colored backgrounds. The ENTIRE canvas outside the yellow circle and character MUST be pure black (#050505). If you are uncertain, fill every pixel of the background with solid black. White backgrounds are STRICTLY FORBIDDEN.
+9. FACE DIRECTION: The character's face MUST point in the direction specified above. The reference image is ONLY for art style — IGNORE the reference image's face pose/direction entirely.
 
 Unique variation identifier: ${filters.uniqueSeed}`;
 
