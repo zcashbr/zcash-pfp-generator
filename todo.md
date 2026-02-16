@@ -155,3 +155,10 @@
 - [x] Update logo composite to detect face direction and adjust position accordingly
 - [x] Test logo application on left/center/right facing avatars
 - [x] Ensure logo stays on chest area regardless of face direction
+- [x] Fix avatar generation: some avatars have white backgrounds instead of black
+- [x] Fix avatar generation: some avatars are cropped/cut in half
+- [x] Update prompt to enforce full black background and complete avatar body
+- [x] Implement manual logo positioning system with X/Y controls
+- [x] Add UI sliders or +/- buttons for logo position adjustment
+- [x] Store custom logo position in database per avatar
+- [x] Update logo composite to use custom position if provided

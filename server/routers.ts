@@ -37,18 +37,23 @@ const MALE_REFERENCE_IMAGES = [
 // FIXED LAYOUT: Full black background + golden yellow circle behind head + black t-shirt. Same for male and female.
 const BASE_STYLE_PROMPT = `Bold line art comic book illustration style portrait. FIXED COMPOSITION LAYOUT that MUST be followed exactly:
 
-1. BACKGROUND: The ENTIRE image background is SOLID BLACK (#050505). Every corner and edge of the image must be solid black.
+1. BACKGROUND: The ENTIRE image background is SOLID BLACK (#050505). Every single pixel outside the character and yellow circle must be pure black. NO white backgrounds, NO gray backgrounds, NO gradients. Fill the entire canvas with solid black before drawing anything else.
+
 2. YELLOW CIRCLE: A large GOLDEN YELLOW (#F4B728) circle (halo/sun) is centered behind the character's head, roughly in the upper-center of the image. The circle should be LARGE, taking up about 50-60% of the image width.
-3. CHARACTER: TIGHT CLOSE-UP bust portrait. The character must be LARGE in the frame — head nearly touching the top of the image, shoulders extending to both sides. The character's face should be the dominant element. The chest/torso extends below the yellow circle into the black background area. The bottom of the image should cut off at mid-chest level. DO NOT zoom out. DO NOT show the character small or far away.
+
+3. CHARACTER: TIGHT CLOSE-UP bust portrait showing the COMPLETE character from head to mid-chest. The character must be LARGE in the frame — head nearly touching the top of the image, shoulders extending to both sides. The character's face should be the dominant element. The chest/torso extends below the yellow circle into the black background area. The bottom of the image should cut off at mid-chest level. CRITICAL: Show the ENTIRE head, BOTH shoulders, and upper chest - DO NOT crop the character in half. DO NOT cut off the sides. DO NOT zoom out. DO NOT show the character small or far away.
+
 4. CLOTHING: The character wears a PLAIN SOLID BLACK crew-neck T-SHIRT (not a hoodie). The t-shirt blends into the black background. The t-shirt neckline should be clearly visible.
 
-FRAMING IS CRITICAL: The character must fill at least 70-80% of the image. The head should be large and prominent. This is a TIGHT CLOSE-UP portrait, NOT a medium shot or full body shot. Think of it like a profile picture crop — face and upper chest only, filling the entire frame.
+FRAMING IS CRITICAL: The character must fill at least 70-80% of the image. The head should be large and prominent. This is a TIGHT CLOSE-UP portrait, NOT a medium shot or full body shot. Think of it like a profile picture crop — face and upper chest only, filling the entire frame. NEVER crop the character in half - always show the complete bust portrait.
 
 The illustration uses ONLY black, golden yellow (#F4B728), and skin tone colors with strong black outlines.
 
 IMPORTANT: The t-shirt must be COMPLETELY PLAIN with NO logos, NO badges, NO symbols, NO patches, NO emblems, NO text, NO circles, NO icons anywhere on the clothing. The t-shirt is a clean, solid black garment. Do NOT add any decorative elements to the t-shirt.
 
-DO NOT use 3D rendering, photorealism, or complex cyberpunk backgrounds. Keep the style flat, bold, and graphic like a comic book with minimal colors. The composition must ALWAYS be: solid black background filling the entire image, golden yellow circle behind the head, character in plain black t-shirt filling the frame in a tight close-up.`;
+DO NOT use 3D rendering, photorealism, or complex cyberpunk backgrounds. Keep the style flat, bold, and graphic like a comic book with minimal colors. The composition must ALWAYS be: solid black background filling the entire image, golden yellow circle behind the head, character in plain black t-shirt filling the frame in a tight close-up.
+
+NEGATIVE PROMPT (DO NOT include these): white background, gray background, gradient background, cropped character, half character, cut off sides, zoomed out, small character, distant shot, medium shot, full body, 3D render, photorealistic, neon lights, complex background, multiple colors, hoodie, jacket.`;
 
 // Archetype descriptions - these ONLY affect the character's personality/vibe
 const ARCHETYPE_DESCRIPTIONS: Record<string, string> = {
@@ -523,12 +528,16 @@ export const appRouter = router({
         logoId: z.string().min(1),
         sessionId: z.string().min(1),
         faceDirection: z.enum(["left", "center", "right"]).optional(),
+        offsetX: z.number().min(-50).max(50).optional(),
+        offsetY: z.number().min(-50).max(50).optional(),
       }))
       .mutation(async ({ input }) => {
         const resultUrl = await compositeZcashBadge(
           input.avatarUrl,
           input.logoId,
-          input.faceDirection || "center"
+          input.faceDirection || "center",
+          input.offsetX || 0,
+          input.offsetY || 0
         );
         return { url: resultUrl };
       }),

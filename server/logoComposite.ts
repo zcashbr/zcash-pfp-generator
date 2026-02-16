@@ -117,7 +117,9 @@ const BADGE_CONFIG = {
 export async function compositeZcashBadge(
   avatarUrl: string,
   logoId: string = "zcash-yellow",
-  faceDirection: "left" | "center" | "right" = "center"
+  faceDirection: "left" | "center" | "right" = "center",
+  offsetX: number = 0,  // Custom X offset in percentage (-50 to +50)
+  offsetY: number = 0   // Custom Y offset in percentage (-50 to +50)
 ): Promise<string> {
   try {
     // Download the avatar
@@ -147,8 +149,12 @@ export async function compositeZcashBadge(
       centerXRatio = BADGE_CONFIG.centerX;
     }
     
-    const centerX = Math.floor(imgWidth * centerXRatio);
-    const centerY = Math.floor(imgHeight * BADGE_CONFIG.centerY);
+    // Apply custom offsets (convert percentage to pixels)
+    const offsetXPixels = Math.floor(imgWidth * (offsetX / 100));
+    const offsetYPixels = Math.floor(imgHeight * (offsetY / 100));
+    
+    const centerX = Math.floor(imgWidth * centerXRatio) + offsetXPixels;
+    const centerY = Math.floor(imgHeight * BADGE_CONFIG.centerY) + offsetYPixels;
     
     // Trim transparent padding from the logo first, then resize
     const trimmedLogo = await sharp(logoBuffer)

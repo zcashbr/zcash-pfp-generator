@@ -52,6 +52,10 @@ export const avatars = mysqlTable("avatars", {
   imageUrl: text("imageUrl").notNull(),
   /** Unique hash to prevent duplicate avatars */
   avatarHash: varchar("avatarHash", { length: 128 }).notNull().unique(),
+  /** Custom logo X offset (percentage, -50 to +50) */
+  logoOffsetX: int("logoOffsetX").default(0),
+  /** Custom logo Y offset (percentage, -50 to +50) */
+  logoOffsetY: int("logoOffsetY").default(0),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 

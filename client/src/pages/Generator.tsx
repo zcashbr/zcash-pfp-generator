@@ -64,6 +64,8 @@ export default function Generator() {
   const [username, setUsername] = useState("");
   const [editDescription, setEditDescription] = useState("");
   const [selectedLogoVariant, setSelectedLogoVariant] = useState<string | null>(null);
+  const [logoOffsetX, setLogoOffsetX] = useState(0);
+  const [logoOffsetY, setLogoOffsetY] = useState(0);
   const [currentPFP, setCurrentPFP] = useState<{
     imageUrl: string;
     baseImageUrl: string; // The plain avatar without logo
@@ -693,6 +695,8 @@ export default function Generator() {
                         logoId: logo.id,
                         sessionId,
                         faceDirection: currentPFP.faceDirection,
+                        offsetX: logoOffsetX,
+                        offsetY: logoOffsetY,
                       });
                     }}
                     disabled={applyLogoMutation.isPending}
@@ -736,6 +740,102 @@ export default function Generator() {
                 </button>
               </div>
             </div>
+
+            {/* ── Logo Position Controls ── */}
+            {selectedLogoVariant && selectedLogoVariant !== "none" && (
+              <div className="mt-6 space-y-3">
+                <h3 className="text-yellow-400 font-bold text-xs uppercase tracking-wider flex items-center gap-2">
+                  <span className="text-yellow-400/60">⚙</span> Adjust Logo Position
+                </h3>
+                
+                {/* X Position Slider */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <label className="text-gray-400 text-xs font-medium">Horizontal (X)</label>
+                    <span className="text-yellow-400 text-xs font-mono">{logoOffsetX > 0 ? '+' : ''}{logoOffsetX}%</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="-50"
+                    max="50"
+                    value={logoOffsetX}
+                    onChange={(e) => {
+                      const newOffsetX = parseInt(e.target.value);
+                      setLogoOffsetX(newOffsetX);
+                      // Re-apply logo with new offset
+                      if (currentPFP && selectedLogoVariant) {
+                        applyLogoMutation.mutate({
+                          avatarUrl: currentPFP.baseImageUrl,
+                          logoId: selectedLogoVariant,
+                          sessionId,
+                          faceDirection: currentPFP.faceDirection,
+                          offsetX: newOffsetX,
+                          offsetY: logoOffsetY,
+                        });
+                      }
+                    }}
+                    className="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer slider"
+                    style={{
+                      background: `linear-gradient(to right, #F4B728 0%, #F4B728 ${((logoOffsetX + 50) / 100) * 100}%, #1a1a1a ${((logoOffsetX + 50) / 100) * 100}%, #1a1a1a 100%)`
+                    }}
+                  />
+                </div>
+
+                {/* Y Position Slider */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <label className="text-gray-400 text-xs font-medium">Vertical (Y)</label>
+                    <span className="text-yellow-400 text-xs font-mono">{logoOffsetY > 0 ? '+' : ''}{logoOffsetY}%</span>
+                  </div>
+                  <input
+                    type="range"
+                    min="-50"
+                    max="50"
+                    value={logoOffsetY}
+                    onChange={(e) => {
+                      const newOffsetY = parseInt(e.target.value);
+                      setLogoOffsetY(newOffsetY);
+                      // Re-apply logo with new offset
+                      if (currentPFP && selectedLogoVariant) {
+                        applyLogoMutation.mutate({
+                          avatarUrl: currentPFP.baseImageUrl,
+                          logoId: selectedLogoVariant,
+                          sessionId,
+                          faceDirection: currentPFP.faceDirection,
+                          offsetX: logoOffsetX,
+                          offsetY: newOffsetY,
+                        });
+                      }
+                    }}
+                    className="w-full h-2 bg-gray-800 rounded-lg appearance-none cursor-pointer slider"
+                    style={{
+                      background: `linear-gradient(to right, #F4B728 0%, #F4B728 ${((logoOffsetY + 50) / 100) * 100}%, #1a1a1a ${((logoOffsetY + 50) / 100) * 100}%, #1a1a1a 100%)`
+                    }}
+                  />
+                </div>
+
+                {/* Reset Button */}
+                <button
+                  onClick={() => {
+                    setLogoOffsetX(0);
+                    setLogoOffsetY(0);
+                    if (currentPFP && selectedLogoVariant) {
+                      applyLogoMutation.mutate({
+                        avatarUrl: currentPFP.baseImageUrl,
+                        logoId: selectedLogoVariant,
+                        sessionId,
+                        faceDirection: currentPFP.faceDirection,
+                        offsetX: 0,
+                        offsetY: 0,
+                      });
+                    }
+                  }}
+                  className="w-full py-2 px-3 bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-medium rounded-lg transition-colors"
+                >
+                  Reset to Default Position
+                </button>
+              </div>
+            )}
 
             {/* ── Download Button ── */}
             <div className="mt-4">
