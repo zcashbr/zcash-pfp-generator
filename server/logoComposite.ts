@@ -122,7 +122,8 @@ export async function compositeZcashBadge(
   logoId: string = "zcash-yellow",
   faceDirection: "left" | "center" | "right" = "center",
   offsetX: number = 0,  // Custom X offset in percentage (-50 to +50)
-  offsetY: number = 0   // Custom Y offset in percentage (-50 to +50)
+  offsetY: number = 0,  // Custom Y offset in percentage (-50 to +50)
+  scale: number = 100   // Logo scale in percentage (50 to 200, default 100)
 ): Promise<string> {
   try {
     // Download the avatar
@@ -140,7 +141,9 @@ export async function compositeZcashBadge(
     const logoBuffer = await getLogoBuffer(logoId);
     
     // Calculate badge size and position based on face direction
-    const badgeSize = Math.floor(imgWidth * BADGE_CONFIG.sizeRatio);
+    // Apply scale multiplier (scale is in percentage, so divide by 100)
+    const baseSize = Math.floor(imgWidth * BADGE_CONFIG.sizeRatio);
+    const badgeSize = Math.floor(baseSize * (scale / 100));
     
     // Adjust horizontal position based on face direction
     let centerXRatio: number;

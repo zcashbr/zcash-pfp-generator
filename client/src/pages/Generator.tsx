@@ -66,6 +66,7 @@ export default function Generator() {
   const [selectedLogoVariant, setSelectedLogoVariant] = useState<string | null>(null);
   const [logoOffsetX, setLogoOffsetX] = useState(0);
   const [logoOffsetY, setLogoOffsetY] = useState(0);
+  const [logoScale, setLogoScale] = useState(100);
   const [currentPFP, setCurrentPFP] = useState<{
     imageUrl: string;
     baseImageUrl: string; // The plain avatar without logo
@@ -699,6 +700,7 @@ export default function Generator() {
                         faceDirection: currentPFP.faceDirection,
                         offsetX: logoOffsetX,
                         offsetY: logoOffsetY,
+                        scale: logoScale,
                       });
                     }}
                     disabled={applyLogoMutation.isPending}
@@ -772,6 +774,7 @@ export default function Generator() {
                             faceDirection: currentPFP.faceDirection,
                             offsetX: newOffsetX,
                             offsetY: logoOffsetY,
+                            scale: logoScale,
                           });
                         }
                       }}
@@ -804,6 +807,7 @@ export default function Generator() {
                             faceDirection: currentPFP.faceDirection,
                             offsetX: logoOffsetX,
                             offsetY: newOffsetY,
+                            scale: logoScale,
                           });
                         }
                       }}
@@ -814,11 +818,45 @@ export default function Generator() {
                     />
                   </div>
 
+                  {/* Scale Slider */}
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <label className="text-gray-400 text-[10px] uppercase tracking-wider font-semibold">Size / Scale</label>
+                      <span className="text-yellow-400 text-[10px] font-mono">{logoScale}%</span>
+                    </div>
+                    <input
+                      type="range"
+                      min="50"
+                      max="200"
+                      value={logoScale}
+                      onChange={(e) => {
+                        const newScale = parseInt(e.target.value);
+                        setLogoScale(newScale);
+                        if (currentPFP && selectedLogoVariant) {
+                          applyLogoMutation.mutate({
+                            avatarUrl: currentPFP.baseImageUrl,
+                            logoId: selectedLogoVariant,
+                            sessionId,
+                            faceDirection: currentPFP.faceDirection,
+                            offsetX: logoOffsetX,
+                            offsetY: logoOffsetY,
+                            scale: newScale,
+                          });
+                        }
+                      }}
+                      className="w-full h-1.5 bg-gray-800 rounded-lg appearance-none cursor-pointer"
+                      style={{
+                        background: `linear-gradient(to right, #F4B728 0%, #F4B728 ${((logoScale - 50) / 150) * 100}%, #1a1a1a ${((logoScale - 50) / 150) * 100}%, #1a1a1a 100%)`
+                      }}
+                    />
+                  </div>
+
                   {/* Reset Button */}
                   <button
                     onClick={() => {
                       setLogoOffsetX(0);
                       setLogoOffsetY(0);
+                      setLogoScale(100);
                       if (currentPFP && selectedLogoVariant) {
                         applyLogoMutation.mutate({
                           avatarUrl: currentPFP.baseImageUrl,
@@ -827,6 +865,7 @@ export default function Generator() {
                           faceDirection: currentPFP.faceDirection,
                           offsetX: 0,
                           offsetY: 0,
+                          scale: 100,
                         });
                       }
                     }}

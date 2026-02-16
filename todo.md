@@ -170,3 +170,9 @@
 - [x] Add ZODL logo to the catalog (process transparent PNG, upload, add to logoComposite)
 - [x] Move "03 // LOGO POSITION" section from left column to below logo gallery (right column)
 - [x] Verify ZODL logo appears in the frontend logo picker
+- [x] Add logo scale/size control to "03 // LOGO POSITION" section
+- [x] Add logoScale field to database schema (50-200%, default 100)
+- [x] Update backend compositeZcashBadge to accept and apply scale parameter
+- [x] Add scale slider to frontend UI (50% to 200% range)
+- [x] Update all applyLogo mutation calls to include scale parameter
+- [x] Test logo scaling with different sizes and verify visual quality

@@ -56,6 +56,8 @@ export const avatars = mysqlTable("avatars", {
   logoOffsetX: int("logoOffsetX").default(0),
   /** Custom logo Y offset (percentage, -50 to +50) */
   logoOffsetY: int("logoOffsetY").default(0),
+  /** Logo scale multiplier (percentage, 50 to 200, default 100) */
+  logoScale: int("logoScale").default(100),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 

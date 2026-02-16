@@ -534,6 +534,7 @@ export const appRouter = router({
         faceDirection: z.enum(["left", "center", "right"]).optional(),
         offsetX: z.number().min(-50).max(50).optional(),
         offsetY: z.number().min(-50).max(50).optional(),
+        scale: z.number().min(50).max(200).optional(),
       }))
       .mutation(async ({ input }) => {
         const resultUrl = await compositeZcashBadge(
@@ -541,7 +542,8 @@ export const appRouter = router({
           input.logoId,
           input.faceDirection || "center",
           input.offsetX || 0,
-          input.offsetY || 0
+          input.offsetY || 0,
+          input.scale || 100
         );
         return { url: resultUrl };
       }),
