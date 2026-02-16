@@ -209,3 +209,16 @@
 - [x] Add "Copy Session ID" button to save current session for future recovery
 - [x] Add "Restore Session" input field to paste old sessionId and recover previous avatars
 - [x] Test session recovery functionality
+- [ ] Audit website responsiveness across different screen sizes (mobile, tablet, desktop)
+- [ ] Test mobile view (320px-480px width) - check if all elements fit and are usable
+- [ ] Test tablet view (768px-1024px width) - verify layout adapts properly
+- [ ] Test desktop view (1280px+ width) - ensure optimal use of space
+- [ ] Check if borders and rounded corners (border-radius) scale appropriately
+- [ ] Verify spacing (padding, margins) adjusts for smaller screens
+- [ ] Ensure buttons and interactive elements are touch-friendly on mobile (min 44px)
+- [ ] Test gallery grid responsiveness (should show fewer columns on mobile)
+- [ ] Verify Session Manager is usable on small screens
+- [ ] Check if sliders (logo position/scale) work well on touch devices
+- [ ] Fix any overflow or horizontal scroll issues on mobile
+- [ ] Ensure text remains readable on all screen sizes
+- [x] Remove Session Manager section from Generator page (user request)
