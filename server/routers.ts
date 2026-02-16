@@ -268,29 +268,90 @@ Unique variation identifier: ${filters.uniqueSeed}`;
 function buildEditPrompt(editDescription: string): string {
   const sanitized = sanitizeCustomPrompt(editDescription);
 
-  return `You are editing an existing avatar illustration. Your task is to apply ONLY the specific modification described below while preserving everything else.
+  return `You are editing an existing avatar illustration. Your task is to apply ONLY the specific modification described below while preserving everything else EXACTLY as it appears in the reference image.
 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 MODIFICATION TO APPLY:
 ${sanitized}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-CRITICAL PRESERVATION RULES:
-1. IDENTITY: Keep the EXACT same face, facial features, skin tone, and overall person. This must remain the same individual.
-2. COMPOSITION: Maintain the FIXED LAYOUT - solid black background (#050505), golden yellow circle (#F4B728) behind the head, character from chest up.
-3. ART STYLE: Preserve the bold line art comic book illustration style with the same color palette and line work.
-4. POSE & EXPRESSION: Keep the same head position, body angle, and facial expression unless the modification specifically requests changing these.
-5. CLOTHING: Keep the plain crew-neck t-shirt (same color as original) with NO logos or badges.
-6. FRAMING: Maintain the same tight close-up framing with the character filling 70-80% of the image.
+CRITICAL PRESERVATION RULES (ABSOLUTE REQUIREMENTS):
 
-EXECUTION GUIDELINES:
-- If the modification is about hair: Change ONLY the hairstyle/length/color while keeping the face identical.
-- If the modification is about facial features: Adjust ONLY that specific feature (e.g., add glasses, change beard) while keeping everything else the same.
-- If the modification is about expression: Adjust ONLY the facial expression while keeping facial features and identity identical.
-- If the modification is about accessories: Add or remove ONLY the specified accessory.
-- If the modification is vague, interpret it in the most straightforward way that preserves the character's core identity.
+1. IDENTITY PRESERVATION:
+   • Keep the EXACT same face structure, facial features, skin tone, and overall person
+   • This must remain the same individual - do not regenerate from scratch
+   • Preserve eye shape, nose shape, face shape, and all features NOT mentioned in the modification
 
-DO NOT: Regenerate the character from scratch, change the background, alter the art style, add logos to the t-shirt, or modify elements not mentioned in the modification request.
+2. COMPOSITION PRESERVATION:
+   • FIXED LAYOUT: Solid black background (#050505), golden yellow circle (#F4B728) behind head
+   • Character framing: From chest up, filling 70-80% of the image
+   • Same head position, body angle, and camera distance as reference
 
-Apply the modification precisely and preserve everything else exactly as it appears in the reference image.`;
+3. COMPANION/ANIMAL PRESERVATION:
+   • If the reference image has an animal companion (zebra, cat, dog, etc.), keep it EXACTLY as shown
+   • Preserve the companion's position, size, species, and visual style
+   • Do NOT remove, change, or regenerate the companion unless explicitly requested
+
+4. ART STYLE PRESERVATION:
+   • Bold line art comic book illustration style
+   • Same color palette, line weight, and shading technique
+   • Consistent visual quality and rendering style
+
+5. CLOTHING PRESERVATION:
+   • Keep the plain crew-neck t-shirt with the same color as original
+   • NO logos or badges on the t-shirt (logos are applied separately)
+   • Preserve any text printed on the shirt (e.g., "PRIVACY IS NORMAL")
+
+6. ACCESSORIES & DETAILS PRESERVATION:
+   • Keep all accessories NOT mentioned in the modification (glasses, jewelry, hats, etc.)
+   • Preserve facial hair style unless specifically requested to change
+   • Maintain hairstyle unless specifically requested to change
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+EXECUTION GUIDELINES (SURGICAL PRECISION):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+→ HAIR MODIFICATION:
+  • Change ONLY the hairstyle/length/color/texture
+  • Keep face, expression, accessories, clothing, companion, background identical
+
+→ FACIAL FEATURE MODIFICATION:
+  • Adjust ONLY the specific feature mentioned (eyes, nose, ears, etc.)
+  • Keep all other facial features, expression, hair, accessories identical
+
+→ EXPRESSION MODIFICATION:
+  • Adjust ONLY the mouth, eyebrows, and expression-related muscles
+  • Keep facial features, hair, accessories, clothing, companion identical
+  • Preserve the character's identity and face structure
+
+→ ACCESSORY MODIFICATION:
+  • Add or remove ONLY the specified accessory (glasses, earrings, hat, etc.)
+  • Keep face, hair, expression, clothing, companion identical
+
+→ FACIAL HAIR MODIFICATION:
+  • Change ONLY the beard/mustache style
+  • Keep face, hair, expression, accessories, clothing, companion identical
+
+→ VAGUE REQUESTS:
+  • Interpret in the most straightforward way that preserves character identity
+  • When in doubt, make minimal changes and preserve maximum detail
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ABSOLUTE PROHIBITIONS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✗ DO NOT regenerate the character from scratch
+✗ DO NOT change the background color or yellow circle
+✗ DO NOT alter the art style or rendering technique
+✗ DO NOT add logos to the t-shirt
+✗ DO NOT remove or change companion animals unless explicitly requested
+✗ DO NOT modify elements not mentioned in the modification request
+✗ DO NOT change the framing, zoom level, or composition
+✗ DO NOT alter the character's core identity or face structure
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+FINAL INSTRUCTION: Study the reference image carefully. Apply ONLY the requested modification with surgical precision. Preserve EVERYTHING else exactly as shown, including all visual elements, companions, accessories, and details not mentioned in the modification request. The goal is a targeted edit, not a regeneration.`;
 }
 
 function generateAvatarHash(filters: {

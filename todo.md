@@ -176,3 +176,8 @@
 - [x] Add scale slider to frontend UI (50% to 200% range)
 - [x] Update all applyLogo mutation calls to include scale parameter
 - [x] Test logo scaling with different sizes and verify visual quality
+- [x] Review and strengthen edit prompt to ensure consistent quality across all edit types
+- [x] Ensure edits preserve character identity (background, circle, companions, clothing, unchanged features)
+- [x] Ensure edits modify ONLY what user requests (surgical precision)
+- [x] Test edit prompt with various modification types (hair, accessories, expression, facial features)
+- [x] Validate that quality matches the successful mouth/expression edit example
