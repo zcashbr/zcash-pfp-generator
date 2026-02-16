@@ -162,3 +162,5 @@
 - [x] Add UI sliders or +/- buttons for logo position adjustment
 - [x] Store custom logo position in database per avatar
 - [x] Update logo composite to use custom position if provided
+- [x] Reorganize UI: move logo position controls to left column with configuration buttons
+- [x] Keep only avatar edit section below logo gallery
