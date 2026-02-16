@@ -645,33 +645,35 @@ export default function Generator() {
                   <h3 className="text-gray-400 text-xs uppercase tracking-wider font-bold mb-3">
                     Your Identities
                   </h3>
-                  <div className="grid grid-cols-3 gap-2">
-                    {sessionInfo.data.avatars.slice(0, 9).map((avatar) => (
-                      <button
-                        key={avatar.id}
-                        onClick={() => {
-                          setCurrentPFP({
-                            imageUrl: avatar.imageUrl,
-                            baseImageUrl: avatar.imageUrl,
-                            username: avatar.username || "anon",
-                            style: avatar.style,
-                            faceDirection: avatar.faceDirection as "left" | "center" | "right" | undefined,
-                          });
-                          setSelectedLogoVariant(null);
-                        }}
-                        className={`rounded-lg overflow-hidden border-2 transition-all ${
-                          currentPFP?.baseImageUrl === avatar.imageUrl
-                            ? "border-yellow-400 ring-2 ring-yellow-400/30 scale-[1.02]"
-                            : "border-gray-800 hover:border-yellow-400/50"
-                        }`}
-                      >
-                        <img
-                          src={avatar.imageUrl}
-                          alt={avatar.username || "avatar"}
-                          className="w-full aspect-square object-cover"
-                        />
-                      </button>
-                    ))}
+                  <div className="max-h-[400px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-gray-900">
+                    <div className="grid grid-cols-3 gap-2">
+                      {sessionInfo.data.avatars.map((avatar) => (
+                        <button
+                          key={avatar.id}
+                          onClick={() => {
+                            setCurrentPFP({
+                              imageUrl: avatar.imageUrl,
+                              baseImageUrl: avatar.imageUrl,
+                              username: avatar.username || "anon",
+                              style: avatar.style,
+                              faceDirection: avatar.faceDirection as "left" | "center" | "right" | undefined,
+                            });
+                            setSelectedLogoVariant(null);
+                          }}
+                          className={`rounded-lg overflow-hidden border-2 transition-all ${
+                            currentPFP?.baseImageUrl === avatar.imageUrl
+                              ? "border-yellow-400 ring-2 ring-yellow-400/30 scale-[1.02]"
+                              : "border-gray-800 hover:border-yellow-400/50"
+                          }`}
+                        >
+                          <img
+                            src={avatar.imageUrl}
+                            alt={avatar.username || "avatar"}
+                            className="w-full aspect-square object-cover"
+                          />
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
               )}

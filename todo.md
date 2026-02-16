@@ -187,3 +187,8 @@
 - [x] Update Y Position slider with debounce logic
 - [x] Update Size/Scale slider with debounce logic
 - [x] Test that API calls only trigger after user stops adjusting
+- [x] Fix gallery display bug: user has 51 avatars but only 9 are visible
+- [x] Investigate if there's a LIMIT in the database query for user avatars
+- [x] Remove or increase the limit to show all user-generated avatars
+- [x] Add pagination or "Load More" button if showing all avatars at once is too heavy
+- [x] Test gallery with 50+ avatars to ensure all are visible
