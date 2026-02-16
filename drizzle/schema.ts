@@ -40,6 +40,8 @@ export const avatars = mysqlTable("avatars", {
   skinTone: varchar("skinTone", { length: 32 }).notNull(),
   /** Whether glasses are enabled */
   glasses: int("glasses").notNull().default(0),
+  /** Face direction (left, center, right) */
+  faceDirection: varchar("faceDirection", { length: 16 }).notNull().default("center"),
   /** Organization affiliation */
   logo: varchar("logo", { length: 64 }).notNull(),
   /** Custom prompt (available after 3 generations) */

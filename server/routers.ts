@@ -163,6 +163,13 @@ const GENDER_DESCRIPTIONS: Record<string, string> = {
   female: "a female character / woman with feminine features",
 };
 
+// Face direction descriptions for the prompt
+const FACE_DIRECTION_DESCRIPTIONS: Record<string, string> = {
+  left: "The character is facing LEFT (viewer's left, character's right profile visible). The character's body and head are turned to the left side of the image, showing the right side of their face in a 3/4 profile view.",
+  center: "The character is facing FORWARD/CENTER, looking directly at the viewer. This is a straight-on frontal view with both sides of the face visible symmetrically.",
+  right: "The character is facing RIGHT (viewer's right, character's left profile visible). The character's body and head are turned to the right side of the image, showing the left side of their face in a 3/4 profile view.",
+};
+
 // T-shirt color descriptions for the prompt
 const SHIRT_COLOR_DESCRIPTIONS: Record<string, { name: string; hex: string; promptDesc: string }> = {
   black:     { name: "Black",      hex: "#050505", promptDesc: "SOLID BLACK" },
@@ -184,6 +191,7 @@ function buildAvatarPrompt(filters: {
   accessory?: string;
   customPrompt?: string;
   shirtColor?: string;
+  faceDirection?: string;
   uniqueSeed: string;
 }): string {
   const archetype =
@@ -195,6 +203,7 @@ function buildAvatarPrompt(filters: {
     ? "wearing rectangular dark-framed glasses"
     : "not wearing glasses";
   const gender = GENDER_DESCRIPTIONS[filters.gender] || GENDER_DESCRIPTIONS.male;
+  const faceDirection = FACE_DIRECTION_DESCRIPTIONS[filters.faceDirection || "center"] || FACE_DIRECTION_DESCRIPTIONS.center;
 
   // Build gender-specific physical description
   let physicalDetails: string;
@@ -217,6 +226,8 @@ function buildAvatarPrompt(filters: {
   let prompt = `${BASE_STYLE_PROMPT}
 
 CHARACTER DETAILS: The character is ${gender}. ${archetype}. ${physicalDetails}
+
+FACE DIRECTION: ${faceDirection}
 
 T-SHIRT COLOR: The character wears a ${shirtColorPrompt} crew-neck t-shirt. ${shirtBlendNote}
 
@@ -283,6 +294,7 @@ function generateAvatarHash(filters: {
   logo: string;
   makeup?: string;
   accessory?: string;
+  faceDirection?: string;
   customPrompt?: string;
 }): string {
   const data = JSON.stringify({
@@ -322,6 +334,7 @@ const generateAvatarInput = z.object({
   makeup: z.enum(["none", "subtle", "bold", "cyber", "smoky"]).optional(),
   accessory: z.enum(["none", "earrings", "studs", "choker", "piercings"]).optional(),
   shirtColor: z.enum(["black", "white", "darkgray", "navy", "zcash"]).optional().default("black"),
+  faceDirection: z.enum(["left", "center", "right"]).optional().default("center"),
   customPrompt: z.string().optional(),
 });
 
@@ -367,6 +380,7 @@ export const appRouter = router({
           logo: input.logo,
           makeup: input.makeup,
           accessory: input.accessory,
+          faceDirection: input.faceDirection,
           customPrompt: input.customPrompt,
         });
 
@@ -382,6 +396,7 @@ export const appRouter = router({
           accessory: input.accessory,
           customPrompt: input.customPrompt,
           shirtColor: input.shirtColor,
+          faceDirection: input.faceDirection,
           uniqueSeed: avatarHash.substring(0, 16),
         });
 
@@ -414,6 +429,7 @@ export const appRouter = router({
           beard: input.beard,
           skinTone: input.skinTone,
           glasses: input.glasses ? 1 : 0,
+          faceDirection: input.faceDirection || "center",
           logo: input.logo,
           customPrompt: input.customPrompt || null,
           referenceUrl: styleRef,

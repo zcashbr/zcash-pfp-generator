@@ -15,6 +15,13 @@
       "when": 1771124774956,
       "tag": "0001_massive_hex",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1771257961479,
+      "tag": "0002_quick_the_fury",
+      "breakpoints": true
     }
   ]
 }

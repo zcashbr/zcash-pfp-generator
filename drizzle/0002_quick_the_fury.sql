@@ -1,0 +1,1 @@
+ALTER TABLE `avatars` ADD `faceDirection` varchar(16) DEFAULT 'center' NOT NULL;

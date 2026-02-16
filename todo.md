@@ -144,3 +144,9 @@
 - [x] Add examples/context to help AI understand edit requests better
 - [x] Test improved edit logic with various commands
 - [x] Remove "Neural network" and "Blockchain" from generation loading phrases
+- [x] Add face direction option to avatar generation (left, center, right)
+- [x] Update backend: add faceDirection field to schema and prompt logic
+- [x] Update frontend: add face direction selector UI in physiognomy section
+- [x] Update prompt builder to include face direction instructions
+- [x] Test face direction feature with all combinations
+- [x] Update tests to cover new face direction parameter

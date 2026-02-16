@@ -58,6 +58,7 @@ export default function Generator() {
     makeup: "none" as "none" | "subtle" | "bold" | "cyber" | "smoky",
     accessory: "none" as "none" | "earrings" | "studs" | "choker" | "piercings",
     shirtColor: "black" as "black" | "white" | "darkgray" | "navy" | "zcash",
+    faceDirection: "center" as "left" | "center" | "right",
   });
 
   const [username, setUsername] = useState("");
@@ -181,6 +182,7 @@ export default function Generator() {
       makeup: physiognomy.gender === "female" ? physiognomy.makeup : undefined,
       accessory: physiognomy.gender === "female" ? physiognomy.accessory : undefined,
       shirtColor: physiognomy.shirtColor,
+      faceDirection: physiognomy.faceDirection,
     });
   }, [sessionId, username, physiognomy, generateMutation]);
 
@@ -449,6 +451,60 @@ export default function Generator() {
                 </button>
               </div>
             )}
+
+            {/* Face Direction */}
+            <div>
+              <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
+                Face Direction
+              </label>
+              <div className="grid grid-cols-3 gap-2 mt-1">
+                <button
+                  onClick={() =>
+                    setPhysiognomy({
+                      ...physiognomy,
+                      faceDirection: "left",
+                    })
+                  }
+                  className={`p-2 rounded-lg font-bold text-xs transition-all ${
+                    physiognomy.faceDirection === "left"
+                      ? "bg-yellow-400 text-black"
+                      : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
+                  }`}
+                >
+                  ← Left
+                </button>
+                <button
+                  onClick={() =>
+                    setPhysiognomy({
+                      ...physiognomy,
+                      faceDirection: "center",
+                    })
+                  }
+                  className={`p-2 rounded-lg font-bold text-xs transition-all ${
+                    physiognomy.faceDirection === "center"
+                      ? "bg-yellow-400 text-black"
+                      : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
+                  }`}
+                >
+                  ↑ Center
+                </button>
+                <button
+                  onClick={() =>
+                    setPhysiognomy({
+                      ...physiognomy,
+                      faceDirection: "right",
+                    })
+                  }
+                  className={`p-2 rounded-lg font-bold text-xs transition-all ${
+                    physiognomy.faceDirection === "right"
+                      ? "bg-yellow-400 text-black"
+                      : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
+                  }`}
+                >
+                  Right →
+                </button>
+              </div>
+            </div>
 
             {/* T-Shirt Color */}
             <div>
