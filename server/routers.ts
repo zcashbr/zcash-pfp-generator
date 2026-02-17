@@ -491,7 +491,14 @@ export const appRouter = router({
         
         let styleRef: string;
         if (input.style === "zepe") {
-          styleRef = ZEPE_REFERENCE_IMAGE;
+          // For ZEPE: flip the reference image horizontally when left/right face direction is selected
+          // This ensures ZEPE maintains the same appearance, just mirrored, instead of AI redrawing
+          if (input.faceDirection === "left" || input.faceDirection === "right") {
+            const { flipImageHorizontally } = await import("./imageFlip");
+            styleRef = await flipImageHorizontally(ZEPE_REFERENCE_IMAGE);
+          } else {
+            styleRef = ZEPE_REFERENCE_IMAGE;
+          }
         } else {
           styleRef = MALE_REFERENCE_IMAGES[
             Math.floor(Math.random() * MALE_REFERENCE_IMAGES.length)

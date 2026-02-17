@@ -245,3 +245,7 @@
 - [x] Backend: for "zebra" archetype, generate varied zebra faces without reference image
 - [x] Test both new archetypes with multiple generations
 - [x] Update tests to cover new archetype options
+- [x] Fix ZEPE face direction: when left/right selected, flip reference image horizontally instead of letting AI redraw
+- [x] Implement image flip function using canvas to mirror ZEPE reference image
+- [x] Update generate mutation: detect zepe + left/right, flip reference image before sending to AI
+- [x] Test ZEPE generation with all 3 face directions (left, center, right) to verify consistency
