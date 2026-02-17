@@ -10,6 +10,8 @@ const AVATAR_STYLES = [
   { id: "activist" as const, label: "Activist", desc: "Bold, outspoken, street-art vibe." },
   { id: "node" as const, label: "Node Operator", desc: "Industrial, hardware-focused, gritty." },
   { id: "maxi" as const, label: "Zcash Maxi", desc: "Clean, corporate, sharp look." },
+  { id: "zebra" as const, label: "Zebra", desc: "Random zebra face avatars with varied styles." },
+  { id: "zepe" as const, label: "ZEPE", desc: "The official ZEPE mascot character." },
 ];
 
 const MALE_HAIR_OPTIONS = [
@@ -49,7 +51,7 @@ export default function Generator() {
   const [sessionId] = useState(getSessionId);
 
   const [physiognomy, setPhysiognomy] = useState({
-    style: "cyberpunk" as "cyberpunk" | "dev" | "activist" | "node" | "maxi",
+    style: "cyberpunk" as "cyberpunk" | "dev" | "activist" | "node" | "maxi" | "zebra" | "zepe",
     gender: "male" as "male" | "female",
     hair: "short" as string,
     beard: "none" as "none" | "stubble" | "beard" | "mustache",

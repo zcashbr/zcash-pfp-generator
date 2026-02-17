@@ -478,3 +478,55 @@ describe("avatar.gallery", () => {
     expect(result.hasMore).toBe(false);
   });
 });
+
+  it("generates a zebra archetype avatar", async () => {
+    const ctx = createPublicContext();
+    const caller = appRouter.createCaller(ctx);
+
+    const result = await caller.avatar.generate({
+      sessionId: "test-session-zebra",
+      username: "zebra_user",
+      gender: "male",
+      style: "zebra",
+      hair: "short",
+      beard: "none",
+      skinTone: "medium",
+      glasses: false,
+      logo: "Core",
+    });
+
+    expect(result).toBeDefined();
+    expect(result.avatar).toBeDefined();
+    expect(result.avatar.style).toBe("zebra");
+    expect(result.avatar.imageUrl).toBe(
+      "https://storage.example.com/generated/test-avatar.png"
+    );
+    expect(result.generationCount).toBe(1);
+  });
+
+  it("generates a ZEPE archetype avatar with reference image", async () => {
+    const ctx = createPublicContext();
+    const caller = appRouter.createCaller(ctx);
+
+    const result = await caller.avatar.generate({
+      sessionId: "test-session-zepe",
+      username: "zepe_fan",
+      gender: "male",
+      style: "zepe",
+      hair: "short",
+      beard: "none",
+      skinTone: "medium",
+      glasses: false,
+      logo: "Core",
+    });
+
+    expect(result).toBeDefined();
+    expect(result.avatar).toBeDefined();
+    expect(result.avatar.style).toBe("zepe");
+    expect(result.avatar.imageUrl).toBe(
+      "https://storage.example.com/generated/test-avatar.png"
+    );
+    // ZEPE should use the specific reference image
+    expect(result.avatar.referenceUrl).toContain("QVCAIQaXNbzTbtLp.jpg");
+    expect(result.generationCount).toBe(1);
+  });

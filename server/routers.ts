@@ -65,6 +65,8 @@ const ARCHETYPE_DESCRIPTIONS: Record<string, string> = {
     "The character has a bold activist energy, confident and determined expression, strong presence",
   node: "The character has a rugged hardware operator vibe, tough and experienced look, weathered features",
   maxi: "The character has a sharp corporate crypto vibe, clean-cut and confident, polished appearance",
+  zebra: "The character is an anthropomorphic zebra with black and white stripes, expressive cartoon eyes, and a friendly personality",
+  zepe: "The character is ZEPE, the official Zcash mascot - an anthropomorphic zebra with distinctive large cartoon eyes, wide expressive mouth, black and white zebra stripes on the face and head, and a playful meme-like appearance",
 };
 
 // Hair descriptions - shared between genders
@@ -211,9 +213,13 @@ function buildAvatarPrompt(filters: {
   const gender = GENDER_DESCRIPTIONS[filters.gender] || GENDER_DESCRIPTIONS.male;
   const faceDirection = FACE_DIRECTION_DESCRIPTIONS[filters.faceDirection || "center"] || FACE_DIRECTION_DESCRIPTIONS.center;
 
-  // Build gender-specific physical description
+  // For zebra/zepe archetypes, skip human physical details
   let physicalDetails: string;
-  if (filters.gender === "female") {
+  if (filters.style === "zebra" || filters.style === "zepe") {
+    // Zebra characters don't have human hair, skin tone, or facial hair
+    // The archetype description already covers their appearance
+    physicalDetails = "";
+  } else if (filters.gender === "female") {
     const makeup = MAKEUP_DESCRIPTIONS[filters.makeup || "none"] || "natural look";
     const accessory = ACCESSORY_DESCRIPTIONS[filters.accessory || "none"] || "no additional accessories";
     physicalDetails = `The person has ${hair}, ${skin}, ${glasses}, ${makeup}, ${accessory}. No facial hair.`;
@@ -234,8 +240,17 @@ function buildAvatarPrompt(filters: {
     ? `\n\n⚠️ HIGHEST PRIORITY INSTRUCTION — OVERRIDE REFERENCE IMAGE POSE:\n${faceDirection}\nThe reference image is ONLY for art style and color palette. IGNORE the reference image's face direction/pose. The character in YOUR output MUST face ${filters.faceDirection.toUpperCase()} as described above.\n`
     : `\nFACE DIRECTION: ${faceDirection}\n`;
 
+  // Build character description based on archetype
+  let characterDescription: string;
+  if (filters.style === "zebra" || filters.style === "zepe") {
+    // For zebra characters, don't mention gender or human physical details
+    characterDescription = `CHARACTER DETAILS: ${archetype}.`;
+  } else {
+    characterDescription = `CHARACTER DETAILS: The character is ${gender}. ${archetype}. ${physicalDetails}`;
+  }
+
   let prompt = `${BASE_STYLE_PROMPT}${faceDirectionPriority}
-CHARACTER DETAILS: The character is ${gender}. ${archetype}. ${physicalDetails}
+${characterDescription}
 
 T-SHIRT COLOR: The character wears a ${shirtColorPrompt} crew-neck t-shirt. ${shirtBlendNote}
 
@@ -382,7 +397,7 @@ const generateAvatarInput = z.object({
   sessionId: z.string().min(1),
   username: z.string().optional().default(""),
   gender: z.enum(["male", "female"]).default("male"),
-  style: z.enum(["cyberpunk", "dev", "activist", "node", "maxi"]),
+  style: z.enum(["cyberpunk", "dev", "activist", "node", "maxi", "zebra", "zepe"]),
   hair: z.enum([
     "short",
     "undercut",
@@ -471,11 +486,17 @@ export const appRouter = router({
           uniqueSeed: avatarHash.substring(0, 16),
         });
 
-        // Always use a male reference image for style consistency
-        const styleRef =
-          MALE_REFERENCE_IMAGES[
+        // Use ZEPE reference image for zepe archetype, otherwise use male reference for style consistency
+        const ZEPE_REFERENCE_IMAGE = "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/QVCAIQaXNbzTbtLp.jpg";
+        
+        let styleRef: string;
+        if (input.style === "zepe") {
+          styleRef = ZEPE_REFERENCE_IMAGE;
+        } else {
+          styleRef = MALE_REFERENCE_IMAGES[
             Math.floor(Math.random() * MALE_REFERENCE_IMAGES.length)
           ];
+        }
 
         const { url: imageUrl } = await generateImage({
           prompt,

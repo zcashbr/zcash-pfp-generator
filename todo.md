@@ -234,3 +234,14 @@
 - [x] Optimization 5: Implement gallery pagination (20 avatars per page with Load More button)
 - [x] Move "03 // EDIT AVATAR" section to appear directly below "GENERATE NEW IDENTITY" button for better UX flow
 - [x] Remove 3 progress bars from "03 // EDIT AVATAR" section (no longer needed)
+- [x] Add 2 new archetype styles to "01 // ARCHETYPE" section
+- [x] Add "Zebra" archetype: generates random zebra face avatars (varied styles)
+- [x] Add "ZEPE" archetype: generates specific ZEPE mascot face (consistent character using reference image)
+- [x] Save ZEPE reference image to project assets
+- [x] Upload ZEPE reference image to CDN for backend access
+- [x] Update frontend: add "Zebra" and "ZEPE" buttons to archetype selector UI
+- [x] Update backend: add zebra and zepe handling to prompt builder
+- [x] Backend: for "zepe" archetype, use reference image to ensure consistent mascot appearance
+- [x] Backend: for "zebra" archetype, generate varied zebra faces without reference image
+- [x] Test both new archetypes with multiple generations
+- [x] Update tests to cover new archetype options
