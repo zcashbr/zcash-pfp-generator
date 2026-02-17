@@ -59,7 +59,7 @@ export default function Generator() {
     glasses: false,
     makeup: "none" as "none" | "subtle" | "bold" | "cyber" | "smoky",
     accessory: "none" as "none" | "earrings" | "studs" | "choker" | "piercings",
-    shirtColor: "black" as "black" | "white" | "darkgray" | "navy" | "zcash",
+    shirtColor: "black" as "black" | "white" | "darkgray" | "navy" | "zcash" | "green",
     faceDirection: "center" as "left" | "center" | "right",
   });
 
@@ -295,6 +295,11 @@ export default function Generator() {
         <section className="rounded-xl bg-[#111] border border-gray-800 p-4">
           <h2 className="text-yellow-400 font-black text-sm tracking-wider mb-3 flex items-center gap-2">
             <span className="text-yellow-400/60">02 //</span> PHYSIOGNOMY
+            {(physiognomy.style === "zebra" || physiognomy.style === "zepe") && (
+              <span className="ml-auto bg-yellow-400 text-black text-[10px] font-bold px-2 py-1 rounded-md flex items-center gap-1">
+                🦓 Animal Character
+              </span>
+            )}
           </h2>
           <div className="space-y-3">
             {/* Gender Toggle */}
@@ -558,6 +563,9 @@ export default function Generator() {
                   { id: "darkgray" as const, label: "Gray", color: "#333333", border: "border-gray-600" },
                   { id: "navy" as const, label: "Navy", color: "#1B2A4A", border: "border-gray-600" },
                   { id: "zcash" as const, label: "Zcash", color: "#F4B728", border: "border-yellow-500" },
+                  ...(physiognomy.style === "zebra" || physiognomy.style === "zepe" 
+                    ? [{ id: "green" as const, label: "Green", color: "#22C55E", border: "border-green-500" }] 
+                    : []),
                 ].map((shirt) => (
                   <button
                     key={shirt.id}

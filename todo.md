@@ -265,3 +265,8 @@
 - [x] Disable Facial Hair field when ZEPE or Zebra archetype is selected
 - [x] Disable Glasses button when ZEPE or Zebra archetype is selected
 - [x] Apply disabled state with visual feedback (opacity-40, cursor-not-allowed)
+- [x] Add GREEN color option to T-Shirt Color section
+- [x] Show green color button only when Zebra or ZEPE archetype is selected
+- [x] Add "🦓 Animal Character" badge next to PHYSIOGNOMY title when Zebra/ZEPE active
+- [x] Update backend schema to accept "green" as valid shirtColor value
+- [x] Update prompt builder to handle green shirt color

@@ -185,6 +185,7 @@ const SHIRT_COLOR_DESCRIPTIONS: Record<string, { name: string; hex: string; prom
   darkgray:  { name: "Dark Gray",  hex: "#333333", promptDesc: "DARK CHARCOAL GRAY" },
   navy:      { name: "Navy",       hex: "#1B2A4A", promptDesc: "DARK NAVY BLUE" },
   zcash:     { name: "Zcash Gold", hex: "#F4B728", promptDesc: "GOLDEN YELLOW (Zcash brand color #F4B728)" },
+  green:     { name: "Green",      hex: "#22C55E", promptDesc: "VIBRANT GREEN" },
 };
 
 function buildAvatarPrompt(filters: {
@@ -419,7 +420,7 @@ const generateAvatarInput = z.object({
   logo: z.string().min(1),
   makeup: z.enum(["none", "subtle", "bold", "cyber", "smoky"]).optional(),
   accessory: z.enum(["none", "earrings", "studs", "choker", "piercings"]).optional(),
-  shirtColor: z.enum(["black", "white", "darkgray", "navy", "zcash"]).optional().default("black"),
+  shirtColor: z.enum(["black", "white", "darkgray", "navy", "zcash", "green"]).optional().default("black"),
   faceDirection: z.enum(["left", "center", "right"]).optional().default("center"),
   customPrompt: z.string().optional(),
 });
