@@ -66,7 +66,7 @@ const ARCHETYPE_DESCRIPTIONS: Record<string, string> = {
   node: "The character has a rugged hardware operator vibe, tough and experienced look, weathered features",
   maxi: "The character has a sharp corporate crypto vibe, clean-cut and confident, polished appearance",
   zebra: "The character is an anthropomorphic zebra with black and white stripes, expressive cartoon eyes, and a friendly personality",
-  zepe: "The character is ZEPE, the official Zcash mascot - an anthropomorphic zebra with distinctive large cartoon eyes, wide expressive mouth, black and white zebra stripes on the face and head, and a playful meme-like appearance",
+  zepe: "The character is ZEPE, the official Zcash mascot. CRITICAL: You MUST recreate the EXACT character from the reference image with ZERO variation. This is a specific mascot character, NOT a random zebra. Copy the reference image's facial features EXACTLY: the specific stripe pattern on the face, the exact eye shape and size, the precise mouth/snout shape, the ear position and style. DO NOT create a new zebra character. DO NOT vary the stripes. DO NOT change the facial features. DO NOT interpret creatively. This is like drawing Mickey Mouse - there is only ONE correct appearance. Match the reference image with 100% accuracy.",
 };
 
 // Hair descriptions - shared between genders
@@ -243,7 +243,13 @@ function buildAvatarPrompt(filters: {
 
   // Build character description based on archetype
   let characterDescription: string;
-  if (filters.style === "zebra" || filters.style === "zepe") {
+  if (filters.style === "zepe") {
+    // ZEPE is a specific mascot character that MUST match the reference image exactly
+    characterDescription = `CHARACTER DETAILS: ${archetype}.
+
+🚨 ZEPE MASCOT ENFORCEMENT 🚨
+The reference image shows the ONE AND ONLY correct appearance of ZEPE. This is NOT a creative interpretation task. You are copying an existing character design with ZERO artistic freedom. Every stripe, every facial feature, every detail MUST be identical to the reference image. Think of this like tracing - your output should be indistinguishable from the reference except for the t-shirt color and face direction. DO NOT create variations. DO NOT add your own style. DO NOT make it "your version" of ZEPE. There is only ONE ZEPE and it looks EXACTLY like the reference image.`;
+  } else if (filters.style === "zebra") {
     // For zebra characters, don't mention gender or human physical details
     characterDescription = `CHARACTER DETAILS: ${archetype}.`;
   } else {
@@ -264,7 +270,7 @@ CRITICAL RULES - DO NOT VIOLATE:
 6. This FIXED LAYOUT must be IDENTICAL for both male and female characters - same background, same circle position, same framing.
 7. FRAMING: The character MUST be shown in a TIGHT CLOSE-UP. The character must be LARGE, filling 70-80% of the image. Head near the top, shoulders wide. Do NOT zoom out or make the character small. Match the exact same zoom level and framing as the reference image.
 8. BACKGROUND ENFORCEMENT: ABSOLUTELY NO white, gray, or light-colored backgrounds. The ENTIRE canvas outside the yellow circle and character MUST be pure black (#050505). If you are uncertain, fill every pixel of the background with solid black. White backgrounds are STRICTLY FORBIDDEN.
-9. FACE DIRECTION: The character's face MUST point in the direction specified above. The reference image is ONLY for art style — IGNORE the reference image's face pose/direction entirely.
+9. FACE DIRECTION: The character's face MUST point in the direction specified above. The reference image is ONLY for art style — IGNORE the reference image's face pose/direction entirely.${filters.style === "zepe" ? "\n10. ZEPE CHARACTER CONSISTENCY: This is the ZEPE mascot character. The reference image defines the ONLY correct appearance. Copy it EXACTLY with ZERO variation in facial features, stripe patterns, or character design. This is NOT open to interpretation." : ""}
 
 Unique variation identifier: ${filters.uniqueSeed}`;
 

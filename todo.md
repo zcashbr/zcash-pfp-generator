@@ -290,3 +290,8 @@
 - [x] Add ZODL Horizontal white (symbol + text horizontal)
 - [x] Update backend logo catalog with all 8 ZODL variants
 - [x] Test all ZODL logos display correctly in picker
+- [x] Fix ZEPE generation to ALWAYS produce exact ZEPE mascot character (not random zebras)
+- [x] Strengthen prompt instructions to enforce strict character consistency from reference image
+- [x] Add explicit "DO NOT vary the character" instruction for ZEPE archetype
+- [x] Increase reference image weight/influence for ZEPE generations
+- [x] Test ZEPE generation 5+ times to verify 100% consistency
