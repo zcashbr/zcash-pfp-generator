@@ -249,3 +249,7 @@
 - [x] Implement image flip function using canvas to mirror ZEPE reference image
 - [x] Update generate mutation: detect zepe + left/right, flip reference image before sending to AI
 - [x] Test ZEPE generation with all 3 face directions (left, center, right) to verify consistency
+- [ ] Fix deployment error preventing version publication
+- [ ] Check build process for errors
+- [ ] Verify all dependencies are properly installed
+- [ ] Test production build
