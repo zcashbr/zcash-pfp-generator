@@ -44,6 +44,8 @@ const BASE_STYLE_PROMPT = `Bold line art comic book illustration style portrait.
 
 3. CHARACTER: TIGHT CLOSE-UP bust portrait showing the COMPLETE character from head to mid-chest. The character must be LARGE in the frame — head nearly touching the top of the image, shoulders extending to both sides. The character's face should be the dominant element. The chest/torso extends below the yellow circle into the black background area. The bottom of the image should cut off at mid-chest level. CRITICAL: Show the ENTIRE head, BOTH shoulders, and upper chest - DO NOT crop the character in half. DO NOT cut off the sides. DO NOT zoom out. DO NOT show the character small or far away.
 
+   ⚠️ ARMS/HANDS PROHIBITION: DO NOT show arms, hands, fingers, or any body parts below the shoulders. The image MUST cut off at mid-chest/upper torso. NO hands visible. NO arms raised. NO pointing gestures. NO hand signs. The character's arms are OUT OF FRAME. This is a shoulders-up portrait ONLY.
+
 4. CLOTHING: The character wears a PLAIN SOLID BLACK crew-neck T-SHIRT (not a hoodie). The t-shirt blends into the black background. The t-shirt neckline should be clearly visible.
 
 FRAMING IS CRITICAL: The character must fill at least 70-80% of the image. The head should be large and prominent. This is a TIGHT CLOSE-UP portrait, NOT a medium shot or full body shot. Think of it like a profile picture crop — face and upper chest only, filling the entire frame. NEVER crop the character in half - always show the complete bust portrait.
@@ -54,7 +56,7 @@ IMPORTANT: The t-shirt must be COMPLETELY PLAIN with NO logos, NO badges, NO sym
 
 DO NOT use 3D rendering, photorealism, or complex cyberpunk backgrounds. Keep the style flat, bold, and graphic like a comic book with minimal colors. The composition must ALWAYS be: solid black background filling the entire image, golden yellow circle behind the head, character in plain black t-shirt filling the frame in a tight close-up.
 
-ABSOLUTE PROHIBITIONS (NEVER include ANY of these): white background, gray background, light background, gradient background, any background color other than pure black, cropped character, half character, cut off sides, zoomed out, small character, distant shot, medium shot, full body, 3D render, photorealistic, neon lights, complex background, multiple colors, hoodie, jacket. THE BACKGROUND MUST BE 100% SOLID BLACK (#050505) WITH NO EXCEPTIONS.`;
+ABSOLUTE PROHIBITIONS (NEVER include ANY of these): white background, gray background, light background, gradient background, any background color other than pure black, cropped character, half character, cut off sides, zoomed out, small character, distant shot, medium shot, full body, 3D render, photorealistic, neon lights, complex background, multiple colors, hoodie, jacket, arms, hands, fingers, pointing gestures, hand signs, raised arms, visible hands. THE BACKGROUND MUST BE 100% SOLID BLACK (#050505) WITH NO EXCEPTIONS. THE CHARACTER MUST BE SHOULDERS-UP ONLY WITH NO ARMS OR HANDS VISIBLE.`;
 
 // Archetype descriptions - these ONLY affect the character's personality/vibe
 const ARCHETYPE_DESCRIPTIONS: Record<string, string> = {
@@ -173,9 +175,9 @@ const GENDER_DESCRIPTIONS: Record<string, string> = {
 
 // Face direction descriptions for the prompt - VERY EXPLICIT to override reference image pose
 const FACE_DIRECTION_DESCRIPTIONS: Record<string, string> = {
-  left: "MANDATORY FACE DIRECTION — LEFT PROFILE: The character MUST face to the LEFT side of the image. The head and body are rotated so the viewer sees the RIGHT side of the character's face (3/4 profile view facing left). The nose points to the LEFT edge of the image. The character's LEFT ear may be partially hidden. DO NOT draw the character facing forward or right — the character MUST look to the LEFT.",
+  left: "MANDATORY FACE DIRECTION — LEFT PROFILE: The character's head and body are turned to face the LEFT side of the image. The viewer sees the LEFT side of the character's face (left profile/3-quarter view). The character's nose points toward the LEFT edge. The character is looking LEFT, not forward or right. The RIGHT ear may be partially or fully hidden behind the head.",
   center: "FACE DIRECTION — FRONTAL: The character faces FORWARD, looking directly at the viewer. Straight-on symmetrical frontal view.",
-  right: "MANDATORY FACE DIRECTION — RIGHT PROFILE: The character MUST face to the RIGHT side of the image. The head and body are rotated so the viewer sees the LEFT side of the character's face (3/4 profile view facing right). The nose points to the RIGHT edge of the image. The character's RIGHT ear may be partially hidden. DO NOT draw the character facing forward or left — the character MUST look to the RIGHT.",
+  right: "MANDATORY FACE DIRECTION — RIGHT PROFILE: The character's head and body are turned to face the RIGHT side of the image. The viewer sees the RIGHT side of the character's face (right profile/3-quarter view). The character's nose points toward the RIGHT edge. The character is looking RIGHT, not forward or left. The LEFT ear may be partially or fully hidden behind the head.",
 };
 
 // T-shirt color descriptions for the prompt

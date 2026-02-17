@@ -305,3 +305,7 @@
 - [x] Verify ZEBRA archetype generates varied but quality anthropomorphic zebras
 - [x] Verify ZEPE archetype maintains 100% mascot consistency (already tested)
 - [x] Test all archetypes with different shirt colors and logos for quality assurance
+- [x] Fix face direction not working - user selects "left" but avatar generates facing right
+- [x] Fix unwanted body parts appearing - arms/hands/fingers showing in avatars when they shouldn't
+- [x] Review and strengthen prompt to enforce shoulders-up framing only (no arms, hands, or torso)
+- [ ] Test face direction with all 3 options (left, center, right) to verify correct orientation
