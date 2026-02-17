@@ -629,6 +629,109 @@ export default function Generator() {
         )}
       </button>
 
+      {/* ===== EDIT AVATAR (moved here for better UX flow) ===== */}
+      <section className="rounded-xl bg-[#111] border border-gray-800 p-4 relative overflow-hidden">
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="text-yellow-400 font-black text-sm tracking-wider flex items-center gap-2">
+            <span className="text-yellow-400/60">03 //</span> EDIT AVATAR
+          </h2>
+          <div className="flex items-center gap-1.5">
+            <Sparkles className={`w-3.5 h-3.5 ${canUseCustomPrompt ? "text-yellow-400" : "text-gray-600"}`} />
+            <span className={`text-xs font-bold uppercase tracking-wider ${canUseCustomPrompt ? "text-yellow-400" : "text-gray-600"}`}>
+              {canUseCustomPrompt
+                ? "UNLOCKED"
+                : `${1 - generationCount} MORE TO UNLOCK`}
+            </span>
+          </div>
+        </div>
+
+        {canUseCustomPrompt ? (
+          <>
+            {currentPFP ? (
+              <div className="grid grid-cols-1 md:grid-cols-[auto_1fr_auto] gap-4 items-end">
+                {/* Thumbnail of current avatar */}
+                <div className="flex items-start gap-3">
+                  <img
+                    src={currentPFP.imageUrl}
+                    alt="Current avatar"
+                    className="w-16 h-16 rounded-lg object-cover border border-yellow-400/30 shrink-0"
+                  />
+                  <div className="min-w-0 hidden md:block">
+                    <p className="text-yellow-400 text-xs uppercase tracking-wider font-bold">
+                      Editing this avatar
+                    </p>
+                    <p className="text-gray-400 text-xs mt-0.5 leading-tight">
+                      Modifications applied to this exact avatar. Choose your badge after editing.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Edit input */}
+                <div className="flex-1">
+                  <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
+                    Describe what to add or change
+                  </label>
+                  <textarea
+                    value={editDescription}
+                    onChange={(e) => setEditDescription(e.target.value)}
+                    placeholder='e.g. "add earrings", "change t-shirt to leather jacket", "add a scar on the cheek"'
+                    rows={2}
+                    maxLength={500}
+                    className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none resize-none"
+                  />
+                  <p className="text-gray-500 text-[11px] mt-1 italic">
+                    Only face, hair, expression, clothing, and accessory changes are allowed. Choose your badge after editing.
+                  </p>
+                </div>
+
+                {/* Edit button */}
+                <button
+                  onClick={editPFP}
+                  disabled={loading || !editDescription.trim()}
+                  className="bg-[#111] border-2 border-yellow-400 text-yellow-400 font-black py-3 px-6 rounded-xl hover:bg-yellow-400/10 disabled:opacity-40 disabled:cursor-not-allowed transition-all text-sm tracking-wider flex items-center justify-center gap-2 whitespace-nowrap"
+                >
+                  {isEditing ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>{editSteps[stepIndex]}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Pencil className="w-4 h-4" />
+                      <span>EDIT AVATAR</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            ) : (
+              <div className="text-center py-3">
+                <p className="text-gray-500 text-sm">
+                  Generate an avatar first, then you can edit it here
+                </p>
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="flex items-center gap-4 py-2">
+            <div className="flex gap-1">
+              {[0, 1, 2].map((i) => (
+                <div
+                  key={i}
+                  className={`w-8 h-1.5 rounded-full transition-all ${
+                    i < generationCount
+                      ? "bg-yellow-400"
+                      : "bg-gray-700"
+                  }`}
+                />
+              ))}
+            </div>
+            <p className="text-gray-500 text-sm">
+              Generate your first avatar to unlock editing
+            </p>
+          </div>
+        )}
+      </section>
+
       {/* ===== ROW 3: Avatar Result ===== */}
       <div className="flex justify-center">
         {currentPFP ? (
@@ -1078,108 +1181,7 @@ export default function Generator() {
         </div>
       )}
 
-      {/* ===== ROW 4: Edit Avatar (full width, bottom) ===== */}
-      <section className="rounded-xl bg-[#111] border border-gray-800 p-4 relative overflow-hidden">
-        <div className="flex items-center justify-between mb-3">
-          <h2 className="text-yellow-400 font-black text-sm tracking-wider flex items-center gap-2">
-            <span className="text-yellow-400/60">03 //</span> EDIT AVATAR
-          </h2>
-          <div className="flex items-center gap-1.5">
-            <Sparkles className={`w-3.5 h-3.5 ${canUseCustomPrompt ? "text-yellow-400" : "text-gray-600"}`} />
-            <span className={`text-xs font-bold uppercase tracking-wider ${canUseCustomPrompt ? "text-yellow-400" : "text-gray-600"}`}>
-              {canUseCustomPrompt
-                ? "UNLOCKED"
-                : `${1 - generationCount} MORE TO UNLOCK`}
-            </span>
-          </div>
-        </div>
 
-        {canUseCustomPrompt ? (
-          <>
-            {currentPFP ? (
-              <div className="grid grid-cols-1 md:grid-cols-[auto_1fr_auto] gap-4 items-end">
-                {/* Thumbnail of current avatar */}
-                <div className="flex items-start gap-3">
-                  <img
-                    src={currentPFP.imageUrl}
-                    alt="Current avatar"
-                    className="w-16 h-16 rounded-lg object-cover border border-yellow-400/30 shrink-0"
-                  />
-                  <div className="min-w-0 hidden md:block">
-                    <p className="text-yellow-400 text-xs uppercase tracking-wider font-bold">
-                      Editing this avatar
-                    </p>
-                    <p className="text-gray-400 text-xs mt-0.5 leading-tight">
-                      Modifications applied to this exact avatar. Choose your badge after editing.
-                    </p>
-                  </div>
-                </div>
-
-                {/* Edit input */}
-                <div className="flex-1">
-                  <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-                    Describe what to add or change
-                  </label>
-                  <textarea
-                    value={editDescription}
-                    onChange={(e) => setEditDescription(e.target.value)}
-                    placeholder='e.g. "add earrings", "change t-shirt to leather jacket", "add a scar on the cheek"'
-                    rows={2}
-                    maxLength={500}
-                    className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none resize-none"
-                  />
-                  <p className="text-gray-500 text-[11px] mt-1 italic">
-                    Only face, hair, expression, clothing, and accessory changes are allowed. Choose your badge after editing.
-                  </p>
-                </div>
-
-                {/* Edit button */}
-                <button
-                  onClick={editPFP}
-                  disabled={loading || !editDescription.trim()}
-                  className="bg-[#111] border-2 border-yellow-400 text-yellow-400 font-black py-3 px-6 rounded-xl hover:bg-yellow-400/10 disabled:opacity-40 disabled:cursor-not-allowed transition-all text-sm tracking-wider flex items-center justify-center gap-2 whitespace-nowrap"
-                >
-                  {isEditing ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>{editSteps[stepIndex]}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Pencil className="w-4 h-4" />
-                      <span>EDIT AVATAR</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            ) : (
-              <div className="text-center py-3">
-                <p className="text-gray-500 text-sm">
-                  Generate an avatar first, then you can edit it here
-                </p>
-              </div>
-            )}
-          </>
-        ) : (
-          <div className="flex items-center gap-4 py-2">
-            <div className="flex gap-1">
-              {[0, 1, 2].map((i) => (
-                <div
-                  key={i}
-                  className={`w-8 h-1.5 rounded-full transition-all ${
-                    i < generationCount
-                      ? "bg-yellow-400"
-                      : "bg-gray-700"
-                  }`}
-                />
-              ))}
-            </div>
-            <p className="text-gray-500 text-sm">
-              Generate your first avatar to unlock editing
-            </p>
-          </div>
-        )}
-      </section>
     </div>
   );
 }

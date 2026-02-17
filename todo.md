@@ -232,3 +232,4 @@
 - [x] Optimization 3: Add infinite cache to brandmarks query (logos never change)
 - [x] Optimization 4: Add loading indicator overlay during logo application (already implemented)
 - [x] Optimization 5: Implement gallery pagination (20 avatars per page with Load More button)
+- [x] Move "03 // EDIT AVATAR" section to appear directly below "GENERATE NEW IDENTITY" button for better UX flow
