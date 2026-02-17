@@ -258,3 +258,7 @@
 - [x] Update imageFlip.ts to use sharp for horizontal flip
 - [x] Remove canvas dependency from package.json
 - [x] Test new implementation and verify production build
+- [x] Disable GENDER, HAIR STYLE, and SKIN TONE fields when ZEPE or Zebra archetype is selected
+- [x] Update Generator component to detect zebra/zepe selection
+- [x] Apply disabled state to irrelevant human attribute fields
+- [x] Test UI behavior with all archetype selections

@@ -305,21 +305,23 @@ export default function Generator() {
               <div className="grid grid-cols-2 gap-2 mt-1">
                 <button
                   onClick={() => handleGenderChange("male")}
+                  disabled={physiognomy.style === "zebra" || physiognomy.style === "zepe"}
                   className={`p-2 rounded-lg font-bold text-sm transition-all ${
                     physiognomy.gender === "male"
                       ? "bg-yellow-400 text-black"
                       : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
-                  }`}
+                  } ${(physiognomy.style === "zebra" || physiognomy.style === "zepe") ? "opacity-40 cursor-not-allowed" : ""}`}
                 >
                   Male
                 </button>
                 <button
                   onClick={() => handleGenderChange("female")}
+                  disabled={physiognomy.style === "zebra" || physiognomy.style === "zepe"}
                   className={`p-2 rounded-lg font-bold text-sm transition-all ${
                     physiognomy.gender === "female"
                       ? "bg-yellow-400 text-black"
                       : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
-                  }`}
+                  } ${(physiognomy.style === "zebra" || physiognomy.style === "zepe") ? "opacity-40 cursor-not-allowed" : ""}`}
                 >
                   Female
                 </button>
@@ -340,7 +342,8 @@ export default function Generator() {
                       hair: e.target.value,
                     })
                   }
-                  className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
+                  disabled={physiognomy.style === "zebra" || physiognomy.style === "zepe"}
+                  className={`w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none ${(physiognomy.style === "zebra" || physiognomy.style === "zepe") ? "opacity-40 cursor-not-allowed" : ""}`}
                 >
                   {hairOptions.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -411,7 +414,8 @@ export default function Generator() {
                       skinTone: e.target.value as typeof physiognomy.skinTone,
                     })
                   }
-                  className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
+                  disabled={physiognomy.style === "zebra" || physiognomy.style === "zepe"}
+                  className={`w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none ${(physiognomy.style === "zebra" || physiognomy.style === "zepe") ? "opacity-40 cursor-not-allowed" : ""}`}
                 >
                   <option value="light">Light</option>
                   <option value="medium">Medium</option>
