@@ -28,9 +28,6 @@ const LOGO_CATALOG: LogoEntry[] = [
   { id: "zcash-black",     label: "Zcash Black",      group: "Zcash",          url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/gFTndVtSYEKpxXoM.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/gFTndVtSYEKpxXoM.png" },
 
 
-  // ── Zashi ──
-  { id: "zashi",           label: "Zashi",            group: "Zashi",          url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/GfWiPXtUDUJzwOYT.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/GfWiPXtUDUJzwOYT.png" },
-
   // ── Shielded Labs ──
   { id: "shielded-labs",   label: "Shielded Labs",    group: "Shielded Labs",  url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/AHPQHsFcgvDRgBPE.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/AHPQHsFcgvDRgBPE.png" },
 

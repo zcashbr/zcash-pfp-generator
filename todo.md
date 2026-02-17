@@ -295,3 +295,13 @@
 - [x] Add explicit "DO NOT vary the character" instruction for ZEPE archetype
 - [x] Increase reference image weight/influence for ZEPE generations
 - [x] Test ZEPE generation 5+ times to verify 100% consistency
+- [x] Remove Zashi logo from catalog (organization no longer exists)
+- [x] Review and strengthen all archetype generation prompts for production quality
+- [x] Verify CYPHERPUNK archetype generates consistent high-tech low-life aesthetic
+- [x] Verify CORE DEV archetype generates consistent minimalist pragmatic style
+- [x] Verify ACTIVIST archetype generates consistent bold street-art vibe
+- [x] Verify NODE OPERATOR archetype generates consistent industrial hardware-focused style
+- [x] Verify ZCASH MAXI archetype generates consistent clean corporate look
+- [x] Verify ZEBRA archetype generates varied but quality anthropomorphic zebras
+- [x] Verify ZEPE archetype maintains 100% mascot consistency (already tested)
+- [x] Test all archetypes with different shirt colors and logos for quality assurance
