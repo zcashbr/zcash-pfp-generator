@@ -712,19 +712,7 @@ export default function Generator() {
             )}
           </>
         ) : (
-          <div className="flex items-center gap-4 py-2">
-            <div className="flex gap-1">
-              {[0, 1, 2].map((i) => (
-                <div
-                  key={i}
-                  className={`w-8 h-1.5 rounded-full transition-all ${
-                    i < generationCount
-                      ? "bg-yellow-400"
-                      : "bg-gray-700"
-                  }`}
-                />
-              ))}
-            </div>
+          <div className="text-center py-3">
             <p className="text-gray-500 text-sm">
               Generate your first avatar to unlock editing
             </p>
