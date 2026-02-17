@@ -270,3 +270,6 @@
 - [x] Add "🦓 Animal Character" badge next to PHYSIOGNOMY title when Zebra/ZEPE active
 - [x] Update backend schema to accept "green" as valid shirtColor value
 - [x] Update prompt builder to handle green shirt color
+- [x] Change ZEBRA and ZEPE archetype button background to GREEN when selected (instead of yellow)
+- [x] Update button styling to use green (#22C55E) background for zebra/zepe selection
+- [x] Keep yellow background for human archetypes (cyberpunk, dev, activist, node, maxi)

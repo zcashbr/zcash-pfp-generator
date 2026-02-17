@@ -280,7 +280,9 @@ export default function Generator() {
                 }
                 className={`p-2.5 rounded-lg text-left transition-all ${
                   physiognomy.style === style.id
-                    ? "bg-yellow-400 text-black ring-2 ring-yellow-300"
+                    ? (style.id === "zebra" || style.id === "zepe"
+                        ? "bg-green-500 text-black ring-2 ring-green-400"
+                        : "bg-yellow-400 text-black ring-2 ring-yellow-300")
                     : "bg-[#1a1a1a] border border-gray-800 text-gray-200 hover:border-yellow-400/50"
                 }`}
               >
