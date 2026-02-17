@@ -62,6 +62,13 @@ const LOGO_CATALOG: LogoEntry[] = [
 
   // ── ZODL ──
   { id: "zodl-black",       label: "ZODL Black",        group: "ZODL",           url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/qONuLrfXUXjdGpwJ.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/qONuLrfXUXjdGpwJ.png" },
+  { id: "zodl-white",       label: "ZODL White",        group: "ZODL",           url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/RqVxZAKYOmXalLaO.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/RqVxZAKYOmXalLaO.png" },
+  { id: "zodl-black-circle", label: "ZODL Black Circle",  group: "ZODL",           url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/qmWzqnLAEFwqnzwY.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/qmWzqnLAEFwqnzwY.png" },
+  { id: "zodl-white-circle", label: "ZODL White Circle",  group: "ZODL",           url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/rorfiCxeucnSSgTL.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/rorfiCxeucnSSgTL.png" },
+  { id: "zodl-vertical-black", label: "ZODL Vertical Black", group: "ZODL",           url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/AiNdpiqvWmSkiZif.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/AiNdpiqvWmSkiZif.png" },
+  { id: "zodl-vertical-white", label: "ZODL Vertical White", group: "ZODL",           url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/YLUQqsqSfagzWFvH.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/YLUQqsqSfagzWFvH.png" },
+  { id: "zodl-horizontal-black", label: "ZODL Horizontal Black", group: "ZODL",           url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/hwUXwtFQpiQwIZdX.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/hwUXwtFQpiQwIZdX.png" },
+  { id: "zodl-horizontal-white", label: "ZODL Horizontal White", group: "ZODL",           url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/egJWrjNuFDUtZNCi.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/egJWrjNuFDUtZNCi.png" },
 ];
 
 // Build a lookup map for quick access

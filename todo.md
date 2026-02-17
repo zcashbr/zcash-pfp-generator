@@ -279,3 +279,14 @@
 - [x] Remove ECC (Electric Coin Company) logos from available options (organization no longer exists)
 - [x] Update frontend logo selector to include ZODL and exclude ECC
 - [x] Update backend logo mapping to include ZODL and exclude ECC
+- [x] Add all 8 ZODL logo variants to catalog (currently only has 1)
+- [x] Upload remaining 7 ZODL logo images to CDN
+- [x] Add ZODL White logomark (symbol only, white)
+- [x] Add ZODL Black in white circle
+- [x] Add ZODL White in black circle  
+- [x] Add ZODL Vertical lockup black (symbol + text vertical)
+- [x] Add ZODL Vertical lockup white (symbol + text vertical)
+- [x] Add ZODL Horizontal black (symbol + text horizontal)
+- [x] Add ZODL Horizontal white (symbol + text horizontal)
+- [x] Update backend logo catalog with all 8 ZODL variants
+- [x] Test all ZODL logos display correctly in picker

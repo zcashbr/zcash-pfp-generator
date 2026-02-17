@@ -28,10 +28,10 @@ describe("logoComposite — Full Ecosystem Logo Catalog", () => {
     expect(typeof mod.getLogosGrouped).toBe("function");
   });
 
-  it("getAvailableBrandmarks returns at least 16 logos", async () => {
+  it("getAvailableBrandmarks returns at least 23 logos", async () => {
     const mod = await import("./logoComposite");
     const logos = mod.getAvailableBrandmarks();
-    expect(logos.length).toBeGreaterThanOrEqual(16);
+    expect(logos.length).toBeGreaterThanOrEqual(23);
   });
 
   it("each logo has required fields: id, label, group, url, thumbnail", async () => {
