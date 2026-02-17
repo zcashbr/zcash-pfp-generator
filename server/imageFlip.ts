@@ -3,7 +3,7 @@
  * Horizontally flips an image URL and returns a new data URL
  */
 
-import { createCanvas, loadImage } from "canvas";
+import sharp from "sharp";
 import { storagePut } from "./storage";
 import crypto from "crypto";
 
@@ -14,29 +14,26 @@ import crypto from "crypto";
  */
 export async function flipImageHorizontally(imageUrl: string): Promise<string> {
   try {
-    // Load the image
-    const image = await loadImage(imageUrl);
+    // Fetch the image
+    const response = await fetch(imageUrl);
+    if (!response.ok) {
+      throw new Error(`Failed to fetch image: ${response.statusText}`);
+    }
     
-    // Create canvas with same dimensions
-    const canvas = createCanvas(image.width, image.height);
-    const ctx = canvas.getContext("2d");
+    const imageBuffer = Buffer.from(await response.arrayBuffer());
     
-    // Flip horizontally: translate to right edge, scale x by -1
-    ctx.translate(image.width, 0);
-    ctx.scale(-1, 1);
-    
-    // Draw the flipped image
-    ctx.drawImage(image, 0, 0);
-    
-    // Convert canvas to buffer
-    const buffer = canvas.toBuffer("image/png");
+    // Flip horizontally using sharp
+    const flippedBuffer = await sharp(imageBuffer)
+      .flop() // Horizontal flip
+      .png()
+      .toBuffer();
     
     // Generate unique filename for flipped image
     const hash = crypto.createHash("md5").update(imageUrl + "-flipped").digest("hex");
     const filename = `zepe-flipped-${hash.substring(0, 16)}.png`;
     
     // Upload to S3
-    const { url } = await storagePut(filename, buffer, "image/png");
+    const { url } = await storagePut(filename, flippedBuffer, "image/png");
     
     return url;
   } catch (error) {

@@ -249,7 +249,12 @@
 - [x] Implement image flip function using canvas to mirror ZEPE reference image
 - [x] Update generate mutation: detect zepe + left/right, flip reference image before sending to AI
 - [x] Test ZEPE generation with all 3 face directions (left, center, right) to verify consistency
-- [ ] Fix deployment error preventing version publication
-- [ ] Check build process for errors
-- [ ] Verify all dependencies are properly installed
-- [ ] Test production build
+- [x] Fix deployment error preventing version publication
+- [x] Check build process for errors
+- [x] Verify all dependencies are properly installed
+- [x] Test production build
+- [x] Fix canvas package deployment error (missing pixman-1 dependency in production)
+- [x] Replace canvas with sharp package (deployment-compatible alternative)
+- [x] Update imageFlip.ts to use sharp for horizontal flip
+- [x] Remove canvas dependency from package.json
+- [x] Test new implementation and verify production build

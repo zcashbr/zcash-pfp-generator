@@ -1,21 +1,15 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { flipImageHorizontally } from "./imageFlip";
 
-// Mock canvas module
-vi.mock("canvas", () => ({
-  createCanvas: vi.fn().mockReturnValue({
-    getContext: vi.fn().mockReturnValue({
-      translate: vi.fn(),
-      scale: vi.fn(),
-      drawImage: vi.fn(),
-    }),
-    toBuffer: vi.fn().mockReturnValue(Buffer.from("fake-flipped-image-data")),
-  }),
-  loadImage: vi.fn().mockResolvedValue({
-    width: 512,
-    height: 512,
-  }),
-}));
+// Mock sharp module
+vi.mock("sharp", () => {
+  const mockSharp = vi.fn().mockReturnValue({
+    flop: vi.fn().mockReturnThis(),
+    png: vi.fn().mockReturnThis(),
+    toBuffer: vi.fn().mockResolvedValue(Buffer.from("fake-flipped-image-data")),
+  });
+  return { default: mockSharp };
+});
 
 // Mock storage module
 vi.mock("./storage", () => ({
@@ -23,6 +17,12 @@ vi.mock("./storage", () => ({
     url: "https://storage.example.com/zepe-flipped-abc123.png",
   }),
 }));
+
+// Mock global fetch
+global.fetch = vi.fn().mockResolvedValue({
+  ok: true,
+  arrayBuffer: vi.fn().mockResolvedValue(new ArrayBuffer(8)),
+}) as any;
 
 describe("flipImageHorizontally", () => {
   beforeEach(() => {
@@ -34,11 +34,28 @@ describe("flipImageHorizontally", () => {
     const result = await flipImageHorizontally(originalUrl);
 
     expect(result).toBe("https://storage.example.com/zepe-flipped-abc123.png");
+    expect(global.fetch).toHaveBeenCalledWith(originalUrl);
   });
 
-  it("returns original URL on error", async () => {
-    const { loadImage } = await import("canvas");
-    vi.mocked(loadImage).mockRejectedValueOnce(new Error("Failed to load image"));
+  it("returns original URL on fetch error", async () => {
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: false,
+      statusText: "Not Found",
+    }) as any;
+
+    const originalUrl = "https://example.com/zepe-original.jpg";
+    const result = await flipImageHorizontally(originalUrl);
+
+    expect(result).toBe(originalUrl);
+  });
+
+  it("returns original URL on sharp processing error", async () => {
+    const sharp = (await import("sharp")).default;
+    vi.mocked(sharp).mockReturnValue({
+      flop: vi.fn().mockReturnThis(),
+      png: vi.fn().mockReturnThis(),
+      toBuffer: vi.fn().mockRejectedValue(new Error("Sharp processing failed")),
+    } as any);
 
     const originalUrl = "https://example.com/zepe-original.jpg";
     const result = await flipImageHorizontally(originalUrl);
