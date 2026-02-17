@@ -262,3 +262,6 @@
 - [x] Update Generator component to detect zebra/zepe selection
 - [x] Apply disabled state to irrelevant human attribute fields
 - [x] Test UI behavior with all archetype selections
+- [x] Disable Facial Hair field when ZEPE or Zebra archetype is selected
+- [x] Disable Glasses button when ZEPE or Zebra archetype is selected
+- [x] Apply disabled state with visual feedback (opacity-40, cursor-not-allowed)

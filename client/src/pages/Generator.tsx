@@ -389,7 +389,8 @@ export default function Generator() {
                         beard: e.target.value as typeof physiognomy.beard,
                       })
                     }
-                    className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
+                    disabled={physiognomy.style === "zebra" || physiognomy.style === "zepe"}
+                    className={`w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none ${(physiognomy.style === "zebra" || physiognomy.style === "zepe") ? "opacity-40 cursor-not-allowed" : ""}`}
                   >
                     <option value="none">Clean Shaven</option>
                     <option value="stubble">Heavy Stubble</option>
@@ -456,11 +457,12 @@ export default function Generator() {
                         glasses: !physiognomy.glasses,
                       })
                     }
+                    disabled={physiognomy.style === "zebra" || physiognomy.style === "zepe"}
                     className={`w-full p-2.5 rounded-lg font-bold text-sm transition-all ${
                       physiognomy.glasses
                         ? "bg-white text-black"
                         : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
-                    }`}
+                    } ${(physiognomy.style === "zebra" || physiognomy.style === "zepe") ? "opacity-40 cursor-not-allowed" : ""}`}
                   >
                     &#128083; Glasses
                   </button>
@@ -478,11 +480,12 @@ export default function Generator() {
                       glasses: !physiognomy.glasses,
                     })
                   }
+                  disabled={physiognomy.style === "zebra" || physiognomy.style === "zepe"}
                   className={`w-full p-2.5 rounded-lg font-bold text-sm transition-all ${
                     physiognomy.glasses
                       ? "bg-white text-black"
                       : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
-                  }`}
+                  } ${(physiognomy.style === "zebra" || physiognomy.style === "zepe") ? "opacity-40 cursor-not-allowed" : ""}`}
                 >
                   &#128083; Glasses
                 </button>
