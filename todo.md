@@ -273,3 +273,9 @@
 - [x] Change ZEBRA and ZEPE archetype button background to GREEN when selected (instead of yellow)
 - [x] Update button styling to use green (#22C55E) background for zebra/zepe selection
 - [x] Keep yellow background for human archetypes (cyberpunk, dev, activist, node, maxi)
+- [x] Add ZODL logo to available logo options
+- [x] Upload ZODL logo images to CDN for backend access
+- [x] Save ZODL logo images to project assets directory
+- [x] Remove ECC (Electric Coin Company) logos from available options (organization no longer exists)
+- [x] Update frontend logo selector to include ZODL and exclude ECC
+- [x] Update backend logo mapping to include ZODL and exclude ECC

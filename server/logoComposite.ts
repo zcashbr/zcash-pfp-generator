@@ -28,10 +28,6 @@ const LOGO_CATALOG: LogoEntry[] = [
   { id: "zcash-black",     label: "Zcash Black",      group: "Zcash",          url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/gFTndVtSYEKpxXoM.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/gFTndVtSYEKpxXoM.png" },
 
 
-  // ── ECC (Electric Coin Company) ──
-  { id: "ecc-red",         label: "ECC Red",          group: "ECC",            url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/rUtDSFiBXhJvuVNV.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/rUtDSFiBXhJvuVNV.png" },
-  { id: "ecc-white",       label: "ECC White",        group: "ECC",            url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/RaWehiYOtQedqTey.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/RaWehiYOtQedqTey.png" },
-
   // ── Zashi ──
   { id: "zashi",           label: "Zashi",            group: "Zashi",          url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/GfWiPXtUDUJzwOYT.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/GfWiPXtUDUJzwOYT.png" },
 
@@ -65,7 +61,7 @@ const LOGO_CATALOG: LogoEntry[] = [
   { id: "zingo",            label: "Zingo",             group: "Zingo",          url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/DODtSTjGXndUjdCW.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/DODtSTjGXndUjdCW.png" },
 
   // ── ZODL ──
-  { id: "zodl",             label: "ZODL",              group: "ZODL",           url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/OkrECSFqbSQAOXGE.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/OkrECSFqbSQAOXGE.png" },
+  { id: "zodl-black",       label: "ZODL Black",        group: "ZODL",           url: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/qONuLrfXUXjdGpwJ.png", thumbnail: "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/qONuLrfXUXjdGpwJ.png" },
 ];
 
 // Build a lookup map for quick access

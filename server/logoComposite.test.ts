@@ -28,10 +28,10 @@ describe("logoComposite — Full Ecosystem Logo Catalog", () => {
     expect(typeof mod.getLogosGrouped).toBe("function");
   });
 
-  it("getAvailableBrandmarks returns at least 18 logos", async () => {
+  it("getAvailableBrandmarks returns at least 16 logos", async () => {
     const mod = await import("./logoComposite");
     const logos = mod.getAvailableBrandmarks();
-    expect(logos.length).toBeGreaterThanOrEqual(18);
+    expect(logos.length).toBeGreaterThanOrEqual(16);
   });
 
   it("each logo has required fields: id, label, group, url, thumbnail", async () => {
@@ -60,7 +60,7 @@ describe("logoComposite — Full Ecosystem Logo Catalog", () => {
     const logos = mod.getAvailableBrandmarks();
     const groups = new Set(logos.map((l) => l.group));
     expect(groups.has("Zcash")).toBe(true);
-    expect(groups.has("ECC")).toBe(true);
+
     expect(groups.has("Zashi")).toBe(true);
     expect(groups.has("ZecHub")).toBe(true);
     expect(groups.has("Shielded Labs")).toBe(true);
