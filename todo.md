@@ -309,3 +309,8 @@
 - [x] Fix unwanted body parts appearing - arms/hands/fingers showing in avatars when they shouldn't
 - [x] Review and strengthen prompt to enforce shoulders-up framing only (no arms, hands, or torso)
 - [ ] Test face direction with all 3 options (left, center, right) to verify correct orientation
+- [x] Strengthen font colors - make white brighter and yellow more vibrant for better contrast
+- [x] Enlarge badge gallery section - make logo thumbnails bigger and easier to see
+- [x] Add tutorial/hint text in "CHOOSE YOUR BADGE" section explaining how badge selection works
+- [x] Add tutorial/guidance in "03 // LOGO POSITION" section explaining the X/Y/Size controls
+- [x] Improve visual hierarchy and readability across the entire interface
