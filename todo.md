@@ -328,3 +328,7 @@
 - [ ] Verify Imagen 3 works after billing propagation completes (wait 5-10 minutes)
 - [x] Add fallback for Imagen 3 quota errors (429 RESOURCE_EXHAUSTED)
 - [ ] Test quota fallback works correctly
+- [x] Investigate why Imagen 3 quota is immediately exceeded (no successful generations) - Fixed: wrong region
+- [x] Change Imagen 3 region from us-central1 to southamerica-east1 to match user's quota
+- [ ] Test Imagen 3 generation after region fix
+- [ ] Document quota increase process for Google Cloud Vertex AI
