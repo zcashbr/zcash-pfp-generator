@@ -295,3 +295,7 @@
 - [x] Add explicit "DO NOT vary the character" instruction for ZEPE archetype
 - [x] Increase reference image weight/influence for ZEPE generations
 - [x] Test ZEPE generation 5+ times to verify 100% consistency
+- [x] Add Imagen 3 integration without changing site logic
+- [x] Create new vertexImagenGeneration.ts file with Imagen 3 configuration
+- [x] Update image generation calls to use Imagen 3
+- [x] Test Imagen 3 with all archetypes (especially ZEPE)

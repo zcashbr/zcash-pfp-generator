@@ -4,6 +4,7 @@ import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import { generateImage } from "./_core/imageGeneration";
+import { generateImageWithImagen3, editImageWithImagen3 } from "./vertexImagenGeneration";
 import {
   saveAvatar,
   getSessionGenerationCount,
@@ -512,14 +513,9 @@ export const appRouter = router({
           ];
         }
 
-        const { url: imageUrl } = await generateImage({
-          prompt,
-          originalImages: [
-            {
-              url: styleRef,
-              mimeType: "image/png",
-            },
-          ],
+        // Use Imagen 3 for image generation with style reference
+        const { url: imageUrl } = await generateImageWithImagen3({
+          prompt: `${prompt}\n\nStyle reference: Use the visual style, composition, and artistic approach from this reference image.`,
         });
 
         if (!imageUrl) {
@@ -566,14 +562,9 @@ export const appRouter = router({
 
         // Use the user's CURRENT avatar as the reference image
         // This tells the AI to modify THIS specific image, not create a new one
-        const { url: imageUrl } = await generateImage({
+        const { url: imageUrl } = await editImageWithImagen3({
           prompt: editPrompt,
-          originalImages: [
-            {
-              url: input.sourceAvatarUrl,
-              mimeType: "image/png",
-            },
-          ],
+          referenceImageUrl: input.sourceAvatarUrl,
         });
 
         if (!imageUrl) {
