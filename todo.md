@@ -332,3 +332,24 @@
 - [x] Change Imagen 3 region from us-central1 to southamerica-east1 to match user's quota
 - [ ] Test Imagen 3 generation after region fix
 - [ ] Document quota increase process for Google Cloud Vertex AI
+- [ ] CRITICAL: Investigate why Imagen 3 still returns 429 quota error in southamerica-east1
+- [ ] Research which Google Cloud regions actually support imagen-3.0-generate model
+- [ ] Verify if quota shown (gemini-pro 300 RPM) applies to imagen-3.0-generate or different model
+- [ ] CRITICAL: Verify ZEPE standard logic is intact (3-layer enforcement for mascot consistency)
+- [ ] Check if avatar generation prompts (BASE_STYLE_PROMPT, archetypes) were modified during Imagen integration
+- [ ] Verify background (black) and circle (yellow) are still enforced in prompts
+
+## Imagen 3 Step-by-Step Testing
+- [ ] Step 1: Verify current Imagen 3 configuration (region, model, credentials)
+- [ ] Step 2: Check if southamerica-east1 supports Imagen 3
+- [ ] Step 3: Make ONE test generation and analyze the result
+- [ ] Step 4: Document whether Imagen 3 works or continues to fail with quota error
+- [ ] Step 5: Decide final approach (Imagen 3 vs Manus API vs hybrid)
+
+## ZEPE Fixed Image Logic (NOT AI Generated)
+- [x] CRITICAL: Find ZEPE reference image (found at assets/zepe-reference.jpg)
+- [x] CRITICAL: Change ZEPE generation to use FIXED reference image (NO AI generation)
+- [x] Implement direction transformation for ZEPE (flip/mirror for left/right)
+- [x] ZEPE face NEVER changes - only direction and logo/badge composition
+- [x] AI generation only allowed for ZEPE edits (with ultra-restrictive face preservation)
+- [ ] Test ZEPE generation to verify it uses fixed image, not AI

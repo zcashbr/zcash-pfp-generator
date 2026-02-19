@@ -495,27 +495,24 @@ export const appRouter = router({
           uniqueSeed: avatarHash.substring(0, 16),
         });
 
-        // Use ZEPE reference image for zepe archetype, otherwise use male reference for style consistency
-        const ZEPE_REFERENCE_IMAGE = "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/QVCAIQaXNbzTbtLp.jpg";
-        
+        let imageUrl: string;
         let styleRef: string;
+
+        // ZEPE uses FIXED reference image (NO AI generation)
+        // Only direction changes are applied via image flip
         if (input.style === "zepe") {
-          // For ZEPE: flip the reference image horizontally when left/right face direction is selected
-          // This ensures ZEPE maintains the same appearance, just mirrored, instead of AI redrawing
-          if (input.faceDirection === "left" || input.faceDirection === "right") {
-            const { flipImageHorizontally } = await import("./imageFlip");
-            styleRef = await flipImageHorizontally(ZEPE_REFERENCE_IMAGE);
-          } else {
-            styleRef = ZEPE_REFERENCE_IMAGE;
-          }
+          const { getZepeImage } = await import("./imageFlip");
+          imageUrl = await getZepeImage(input.faceDirection || "center");
+          styleRef = imageUrl; // Use the same image as reference
         } else {
+          // All other archetypes: generate with AI
           styleRef = MALE_REFERENCE_IMAGES[
             Math.floor(Math.random() * MALE_REFERENCE_IMAGES.length)
           ];
+          
+          // Generate avatar using Vertex AI Imagen 3 (high quality)
+          imageUrl = await generateAvatarWithImagen(prompt);
         }
-
-        // Generate avatar using Vertex AI Imagen 3 (high quality)
-        const imageUrl = await generateAvatarWithImagen(prompt);
 
         if (!imageUrl) {
           throw new Error("Image generation failed - no URL returned");
