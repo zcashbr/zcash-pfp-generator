@@ -3,7 +3,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
-import { generateAvatarWithImagen, editAvatarWithImagen } from "./imagenGeneration";
+import { generateImage } from "./_core/imageGeneration";
 import {
   saveAvatar,
   getSessionGenerationCount,
@@ -44,8 +44,6 @@ const BASE_STYLE_PROMPT = `Bold line art comic book illustration style portrait.
 
 3. CHARACTER: TIGHT CLOSE-UP bust portrait showing the COMPLETE character from head to mid-chest. The character must be LARGE in the frame — head nearly touching the top of the image, shoulders extending to both sides. The character's face should be the dominant element. The chest/torso extends below the yellow circle into the black background area. The bottom of the image should cut off at mid-chest level. CRITICAL: Show the ENTIRE head, BOTH shoulders, and upper chest - DO NOT crop the character in half. DO NOT cut off the sides. DO NOT zoom out. DO NOT show the character small or far away.
 
-   ⚠️ ARMS/HANDS PROHIBITION: DO NOT show arms, hands, fingers, or any body parts below the shoulders. The image MUST cut off at mid-chest/upper torso. NO hands visible. NO arms raised. NO pointing gestures. NO hand signs. The character's arms are OUT OF FRAME. This is a shoulders-up portrait ONLY.
-
 4. CLOTHING: The character wears a PLAIN SOLID BLACK crew-neck T-SHIRT (not a hoodie). The t-shirt blends into the black background. The t-shirt neckline should be clearly visible.
 
 FRAMING IS CRITICAL: The character must fill at least 70-80% of the image. The head should be large and prominent. This is a TIGHT CLOSE-UP portrait, NOT a medium shot or full body shot. Think of it like a profile picture crop — face and upper chest only, filling the entire frame. NEVER crop the character in half - always show the complete bust portrait.
@@ -56,18 +54,18 @@ IMPORTANT: The t-shirt must be COMPLETELY PLAIN with NO logos, NO badges, NO sym
 
 DO NOT use 3D rendering, photorealism, or complex cyberpunk backgrounds. Keep the style flat, bold, and graphic like a comic book with minimal colors. The composition must ALWAYS be: solid black background filling the entire image, golden yellow circle behind the head, character in plain black t-shirt filling the frame in a tight close-up.
 
-ABSOLUTE PROHIBITIONS (NEVER include ANY of these): white background, gray background, light background, gradient background, any background color other than pure black, cropped character, half character, cut off sides, zoomed out, small character, distant shot, medium shot, full body, 3D render, photorealistic, neon lights, complex background, multiple colors, hoodie, jacket, arms, hands, fingers, pointing gestures, hand signs, raised arms, visible hands. THE BACKGROUND MUST BE 100% SOLID BLACK (#050505) WITH NO EXCEPTIONS. THE CHARACTER MUST BE SHOULDERS-UP ONLY WITH NO ARMS OR HANDS VISIBLE.`;
+ABSOLUTE PROHIBITIONS (NEVER include ANY of these): white background, gray background, light background, gradient background, any background color other than pure black, cropped character, half character, cut off sides, zoomed out, small character, distant shot, medium shot, full body, 3D render, photorealistic, neon lights, complex background, multiple colors, hoodie, jacket. THE BACKGROUND MUST BE 100% SOLID BLACK (#050505) WITH NO EXCEPTIONS.`;
 
 // Archetype descriptions - these ONLY affect the character's personality/vibe
 const ARCHETYPE_DESCRIPTIONS: Record<string, string> = {
   cyberpunk:
-    "The character embodies the cypherpunk ethos: intense, focused expression with a hint of rebellious energy. Privacy-first mindset visible in their confident, slightly defiant gaze. High-tech aesthetic meets underground culture - think hacker in the shadows, cryptographic warrior. Sharp, intelligent eyes that suggest deep technical knowledge and unwavering commitment to digital freedom.",
-  dev: "The character radiates calm developer energy: relaxed, pragmatic, deeply intellectual. Thoughtful expression of someone who solves complex problems daily. Approachable yet focused, with the quiet confidence of a skilled engineer. Natural, unpretentious demeanor - no flashy style, just pure competence. Eyes reflect countless hours of deep work and problem-solving.",
+    "The character has a cypherpunk hacker vibe with a slightly intense or focused expression",
+  dev: "The character has a calm developer vibe, relaxed and pragmatic expression, intellectual look",
   activist:
-    "The character projects bold activist energy: confident, determined, unapologetically outspoken. Strong presence that commands attention and inspires action. Street-smart aesthetic with artistic edge - someone who fights for what they believe in. Expression shows conviction and fearlessness. This is a community leader, a voice for change, visibly passionate about privacy rights and decentralization.",
-  node: "The character has the rugged, no-nonsense vibe of a hardcore node operator: tough, experienced, weathered by countless system maintenance sessions. Industrial aesthetic - someone who works with hardware, not just code. Practical, reliable expression of a technical backbone of the network. Gritty determination visible in their features. This person keeps the infrastructure running 24/7.",
-  maxi: "The character exudes sharp corporate crypto energy: clean-cut, polished, supremely confident. Professional yet passionate believer in Zcash's mission. Sophisticated aesthetic - someone who bridges traditional finance and crypto innovation. Composed, articulate expression of a thought leader. Well-groomed, sharp features that command respect in both boardrooms and crypto conferences.",
-  zebra: "The character is an anthropomorphic zebra with bold black and white stripes creating striking natural patterns. Large, expressive cartoon eyes full of personality and warmth. Friendly, approachable demeanor with a playful yet dignified presence. The zebra features should be distinctive and memorable - unique stripe patterns, expressive facial features, and character. This is NOT a realistic zebra but a stylized cartoon character that feels alive and relatable.",
+    "The character has a bold activist energy, confident and determined expression, strong presence",
+  node: "The character has a rugged hardware operator vibe, tough and experienced look, weathered features",
+  maxi: "The character has a sharp corporate crypto vibe, clean-cut and confident, polished appearance",
+  zebra: "The character is an anthropomorphic zebra with black and white stripes, expressive cartoon eyes, and a friendly personality",
   zepe: "The character is ZEPE, the official Zcash mascot. CRITICAL: You MUST recreate the EXACT character from the reference image with ZERO variation. This is a specific mascot character, NOT a random zebra. Copy the reference image's facial features EXACTLY: the specific stripe pattern on the face, the exact eye shape and size, the precise mouth/snout shape, the ear position and style. DO NOT create a new zebra character. DO NOT vary the stripes. DO NOT change the facial features. DO NOT interpret creatively. This is like drawing Mickey Mouse - there is only ONE correct appearance. Match the reference image with 100% accuracy.",
 };
 
@@ -175,9 +173,9 @@ const GENDER_DESCRIPTIONS: Record<string, string> = {
 
 // Face direction descriptions for the prompt - VERY EXPLICIT to override reference image pose
 const FACE_DIRECTION_DESCRIPTIONS: Record<string, string> = {
-  left: "MANDATORY FACE DIRECTION — LEFT PROFILE: The character's head and body are turned to face the LEFT side of the image. The viewer sees the LEFT side of the character's face (left profile/3-quarter view). The character's nose points toward the LEFT edge. The character is looking LEFT, not forward or right. The RIGHT ear may be partially or fully hidden behind the head.",
+  left: "MANDATORY FACE DIRECTION — LEFT PROFILE: The character MUST face to the LEFT side of the image. The head and body are rotated so the viewer sees the RIGHT side of the character's face (3/4 profile view facing left). The nose points to the LEFT edge of the image. The character's LEFT ear may be partially hidden. DO NOT draw the character facing forward or right — the character MUST look to the LEFT.",
   center: "FACE DIRECTION — FRONTAL: The character faces FORWARD, looking directly at the viewer. Straight-on symmetrical frontal view.",
-  right: "MANDATORY FACE DIRECTION — RIGHT PROFILE: The character's head and body are turned to face the RIGHT side of the image. The viewer sees the RIGHT side of the character's face (right profile/3-quarter view). The character's nose points toward the RIGHT edge. The character is looking RIGHT, not forward or left. The LEFT ear may be partially or fully hidden behind the head.",
+  right: "MANDATORY FACE DIRECTION — RIGHT PROFILE: The character MUST face to the RIGHT side of the image. The head and body are rotated so the viewer sees the LEFT side of the character's face (3/4 profile view facing right). The nose points to the RIGHT edge of the image. The character's RIGHT ear may be partially hidden. DO NOT draw the character facing forward or left — the character MUST look to the RIGHT.",
 };
 
 // T-shirt color descriptions for the prompt
@@ -495,45 +493,34 @@ export const appRouter = router({
           uniqueSeed: avatarHash.substring(0, 16),
         });
 
-        let imageUrl: string;
+        // Use ZEPE reference image for zepe archetype, otherwise use male reference for style consistency
+        const ZEPE_REFERENCE_IMAGE = "https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/QVCAIQaXNbzTbtLp.jpg";
+        
         let styleRef: string;
-
-        // ZEPE uses FIXED reference image with AI-based shirt color change
-        // Face is NEVER regenerated, only shirt color changes
         if (input.style === "zepe") {
-          const { getZepeImage } = await import("./imageFlip");
-          const zepeBaseImage = await getZepeImage(input.faceDirection || "center");
-          
-          // If shirt color is black (default), use the base image directly
-          if (!input.shirtColor || input.shirtColor === "black") {
-            imageUrl = zepeBaseImage;
-            styleRef = zepeBaseImage;
+          // For ZEPE: flip the reference image horizontally when left/right face direction is selected
+          // This ensures ZEPE maintains the same appearance, just mirrored, instead of AI redrawing
+          if (input.faceDirection === "left" || input.faceDirection === "right") {
+            const { flipImageHorizontally } = await import("./imageFlip");
+            styleRef = await flipImageHorizontally(ZEPE_REFERENCE_IMAGE);
           } else {
-            // Use AI to change ONLY the shirt color, preserving the face 100%
-            const shirtColorMap: Record<string, string> = {
-              white: "white",
-              darkgray: "dark gray",
-              navy: "navy blue",
-              zcash: "golden yellow (#F4B728)",
-              green: "forest green",
-            };
-            
-            const shirtColorName = shirtColorMap[input.shirtColor] || input.shirtColor;
-            const shirtChangePrompt = `Change the t-shirt color to ${shirtColorName}. CRITICAL: Keep the character's face, head, expression, and all facial features EXACTLY as shown in the reference image. Only modify the t-shirt color. Do NOT regenerate or redraw the character.`;
-            
-            // Correct parameter order: prompt first, then referenceImageUrl
-            imageUrl = await editAvatarWithImagen(shirtChangePrompt, zepeBaseImage);
-            styleRef = zepeBaseImage;
+            styleRef = ZEPE_REFERENCE_IMAGE;
           }
         } else {
-          // All other archetypes: generate with AI
           styleRef = MALE_REFERENCE_IMAGES[
             Math.floor(Math.random() * MALE_REFERENCE_IMAGES.length)
           ];
-          
-          // Generate avatar using Vertex AI Imagen 3 (high quality)
-          imageUrl = await generateAvatarWithImagen(prompt);
         }
+
+        const { url: imageUrl } = await generateImage({
+          prompt,
+          originalImages: [
+            {
+              url: styleRef,
+              mimeType: "image/png",
+            },
+          ],
+        });
 
         if (!imageUrl) {
           throw new Error("Image generation failed - no URL returned");
@@ -578,8 +565,16 @@ export const appRouter = router({
         const editPrompt = buildEditPrompt(input.editDescription);
 
         // Use the user's CURRENT avatar as the reference image
-        // Edit using Vertex AI Imagen 3 (high quality)
-        const imageUrl = await editAvatarWithImagen(editPrompt, input.sourceAvatarUrl);
+        // This tells the AI to modify THIS specific image, not create a new one
+        const { url: imageUrl } = await generateImage({
+          prompt: editPrompt,
+          originalImages: [
+            {
+              url: input.sourceAvatarUrl,
+              mimeType: "image/png",
+            },
+          ],
+        });
 
         if (!imageUrl) {
           throw new Error("Image editing failed - no URL returned");

@@ -46,9 +46,9 @@
 }
 
 :root {
-  --primary: #FFD700;
+  --primary: #F4B728;
   --primary-foreground: #000000;
-  --sidebar-primary: #FFD700;
+  --sidebar-primary: #F4B728;
   --sidebar-primary-foreground: #000000;
   --chart-1: #F4B728;
   --chart-2: #FFD700;
@@ -66,25 +66,25 @@
   --secondary-foreground: #FFFFFF;
   --muted: #333333;
   --muted-foreground: #999999;
-  --accent: #FFD700;
+  --accent: #F4B728;
   --accent-foreground: #000000;
   --destructive: #FF3333;
   --destructive-foreground: #FFFFFF;
   --border: #333333;
   --input: #1a1a1a;
-  --ring: #FFD700;
+  --ring: #F4B728;
   --sidebar: #050505;
   --sidebar-foreground: #FFFFFF;
-  --sidebar-accent: #FFD700;
+  --sidebar-accent: #F4B728;
   --sidebar-accent-foreground: #000000;
   --sidebar-border: #333333;
-  --sidebar-ring: #FFD700;
+  --sidebar-ring: #F4B728;
 }
 
 .dark {
-  --primary: #FFD700;
+  --primary: #F4B728;
   --primary-foreground: #000000;
-  --sidebar-primary: #FFD700;
+  --sidebar-primary: #F4B728;
   --sidebar-primary-foreground: #000000;
   --background: #050505;
   --foreground: #FFFFFF;
@@ -96,13 +96,13 @@
   --secondary-foreground: #FFFFFF;
   --muted: #333333;
   --muted-foreground: #999999;
-  --accent: #FFD700;
+  --accent: #F4B728;
   --accent-foreground: #000000;
   --destructive: #FF3333;
   --destructive-foreground: #FFFFFF;
   --border: #333333;
   --input: #1a1a1a;
-  --ring: #FFD700;
+  --ring: #F4B728;
   --chart-1: #F4B728;
   --chart-2: #FFD700;
   --chart-3: #FFC700;
@@ -110,10 +110,10 @@
   --chart-5: #E6A500;
   --sidebar: #050505;
   --sidebar-foreground: #FFFFFF;
-  --sidebar-accent: #FFD700;
+  --sidebar-accent: #F4B728;
   --sidebar-accent-foreground: #000000;
   --sidebar-border: #333333;
-  --sidebar-ring: #FFD700;
+  --sidebar-ring: #F4B728;
 }
 
 @layer base {

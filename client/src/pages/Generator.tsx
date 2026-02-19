@@ -827,21 +827,16 @@ export default function Generator() {
 
             {/* ── Logo Picker: All logos side by side, no scroll ── */}
             <div className="mt-5 rounded-xl bg-[#0a0a0a] border border-gray-800/60 p-4">
-              <div className="mb-4">
-                <div className="flex items-center justify-between mb-2">
-                  <h3 className="text-yellow-400 font-black text-sm tracking-wider flex items-center gap-2">
-                    <Stamp className="w-4 h-4" />
-                    CHOOSE YOUR BADGE
-                  </h3>
-                  {selectedLogoVariant && selectedLogoVariant !== "none" && (
-                    <span className="text-yellow-400/60 text-[10px] font-bold uppercase tracking-wider">
-                      {(brandmarksQuery.data || []).find(l => l.id === selectedLogoVariant)?.label || selectedLogoVariant}
-                    </span>
-                  )}
-                </div>
-                <p className="text-gray-400 text-xs mb-3 leading-relaxed">
-                  💡 <span className="font-semibold">Click a badge</span> to apply it to your avatar's chest. Select the <span className="text-yellow-400">∅</span> option for no badge.
-                </p>
+              <div className="flex items-center justify-between mb-3">
+                <h3 className="text-yellow-400 font-black text-xs tracking-wider flex items-center gap-2">
+                  <Stamp className="w-3.5 h-3.5" />
+                  CHOOSE YOUR BADGE
+                </h3>
+                {selectedLogoVariant && selectedLogoVariant !== "none" && (
+                  <span className="text-yellow-400/60 text-[10px] font-bold uppercase tracking-wider">
+                    {(brandmarksQuery.data || []).find(l => l.id === selectedLogoVariant)?.label || selectedLogoVariant}
+                  </span>
+                )}
               </div>
 
               {/* All logos in a single flex-wrap row */}
@@ -862,7 +857,7 @@ export default function Generator() {
                       });
                     }}
                     disabled={applyLogoMutation.isPending}
-                    className={`group/logo relative w-16 h-16 rounded-lg border-2 transition-all duration-200 flex items-center justify-center p-2 ${
+                    className={`group/logo relative w-11 h-11 rounded-lg border-2 transition-all duration-200 flex items-center justify-center p-1.5 ${
                       selectedLogoVariant === logo.id
                         ? "border-yellow-400 bg-yellow-400/10 ring-1 ring-yellow-400/40 scale-110 z-10"
                         : "border-gray-700/50 bg-[#141414] hover:border-gray-500 hover:bg-[#1a1a1a] hover:scale-105"
@@ -891,7 +886,7 @@ export default function Generator() {
                       });
                     }
                   }}
-                  className={`w-16 h-16 rounded-lg border-2 transition-all duration-200 flex items-center justify-center ${
+                  className={`w-11 h-11 rounded-lg border-2 transition-all duration-200 flex items-center justify-center ${
                     selectedLogoVariant === "none"
                       ? "border-yellow-400 bg-yellow-400/10 ring-1 ring-yellow-400/40 scale-110"
                       : "border-gray-700/50 bg-[#141414] hover:border-gray-500 hover:bg-[#1a1a1a] hover:scale-105"
@@ -905,13 +900,10 @@ export default function Generator() {
 
             {/* ── Logo Position Controls ── */}
             {selectedLogoVariant && selectedLogoVariant !== "none" && (
-              <div className="mt-4 rounded-lg bg-[#0a0a0a] border border-gray-800/50 p-4">
-                <h4 className="text-yellow-400/90 font-bold text-sm tracking-wider mb-2 flex items-center gap-2">
+              <div className="mt-4 rounded-lg bg-[#0a0a0a] border border-gray-800/50 p-3">
+                <h4 className="text-yellow-400/90 font-bold text-[11px] tracking-wider mb-3 flex items-center gap-2">
                   <span className="text-yellow-400/50">03 //</span> LOGO POSITION
                 </h4>
-                <p className="text-gray-400 text-xs mb-4 leading-relaxed">
-                  🎯 <span className="font-semibold">Fine-tune</span> your badge placement: drag <span className="text-yellow-400">Horizontal (X)</span> to move left/right, <span className="text-yellow-400">Vertical (Y)</span> to move up/down, and <span className="text-yellow-400">Size</span> to scale (50-200%).
-                </p>
                 <div className="space-y-3">
                   {/* X Position Slider */}
                   <div className="space-y-1.5">
