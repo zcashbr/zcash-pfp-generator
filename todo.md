@@ -306,3 +306,5 @@
 - [x] Add checkboxes for avatar selection in gallery
 - [x] Add delete button that works with selected avatars
 - [x] Implement backend support for deleting multiple avatars at once
+- [x] Fix deployment error: add @google-cloud/vertexai to package.json dependencies
+- [x] Install dependencies and verify build works
