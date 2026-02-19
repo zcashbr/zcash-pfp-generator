@@ -71,6 +71,7 @@ export default function Generator() {
   const [logoScale, setLogoScale] = useState(100);
   const [galleryOffset, setGalleryOffset] = useState(0);
   const GALLERY_PAGE_SIZE = 20;
+  const [selectedAvatars, setSelectedAvatars] = useState<number[]>([]);
   
   // Debounce timers for logo position sliders
   const debounceTimerX = useRef<NodeJS.Timeout | null>(null);
@@ -1120,9 +1121,30 @@ export default function Generator() {
             <h3 className="text-yellow-400 font-black text-sm tracking-wider flex items-center gap-2">
               <span className="text-yellow-400/60">💾</span> YOUR IDENTITIES
             </h3>
-            <span className="text-gray-500 text-xs font-mono">
-              {sessionInfo.data.avatars.length} avatar{sessionInfo.data.avatars.length !== 1 ? 's' : ''}
-            </span>
+            <div className="flex items-center gap-3">
+              {selectedAvatars.length > 0 && (
+                <button
+                  onClick={() => {
+                    if (confirm(`Delete ${selectedAvatars.length} selected avatar${selectedAvatars.length !== 1 ? 's' : ''}? This action cannot be undone.`)) {
+                      selectedAvatars.forEach(avatarId => {
+                        deleteMutation.mutate({
+                          avatarId,
+                          sessionId,
+                        });
+                      });
+                      setSelectedAvatars([]);
+                    }
+                  }}
+                  className="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-md text-xs font-bold flex items-center gap-1.5 transition-colors"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  Delete ({selectedAvatars.length})
+                </button>
+              )}
+              <span className="text-gray-500 text-xs font-mono">
+                {sessionInfo.data.avatars.length} avatar{sessionInfo.data.avatars.length !== 1 ? 's' : ''}
+              </span>
+            </div>
           </div>
           <p className="text-gray-400 text-xs mb-4">
             Click any avatar to load it and apply logos or make edits without generating a new one
@@ -1131,6 +1153,20 @@ export default function Generator() {
             <div className="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2">
               {sessionInfo.data.avatars.map((avatar) => (
                 <div key={avatar.id} className="relative group">
+                  {/* Checkbox for multi-select */}
+                  <input
+                    type="checkbox"
+                    checked={selectedAvatars.includes(avatar.id)}
+                    onChange={(e) => {
+                      if (e.target.checked) {
+                        setSelectedAvatars([...selectedAvatars, avatar.id]);
+                      } else {
+                        setSelectedAvatars(selectedAvatars.filter(id => id !== avatar.id));
+                      }
+                    }}
+                    className="absolute top-2 left-2 w-4 h-4 z-10 cursor-pointer accent-yellow-400"
+                    onClick={(e) => e.stopPropagation()}
+                  />
                   <button
                     onClick={() => {
                       setCurrentPFP({

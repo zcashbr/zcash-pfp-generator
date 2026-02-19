@@ -302,3 +302,7 @@
 - [x] Add automatic fallback from Imagen 3 to Manus API when quota exceeded
 - [x] Implement try-catch with fallback in generation calls
 - [x] Test fallback behavior to ensure generations never fail
+- [x] Add multi-select delete functionality to YOUR IDENTITIES section
+- [x] Add checkboxes for avatar selection in gallery
+- [x] Add delete button that works with selected avatars
+- [x] Implement backend support for deleting multiple avatars at once
