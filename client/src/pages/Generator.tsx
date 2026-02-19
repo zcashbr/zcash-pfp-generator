@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import { Camera, Download, Loader2, Sparkles, Zap, Pencil, Stamp, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
@@ -200,6 +200,38 @@ export default function Generator() {
 
   const loading = generateMutation.isPending || editMutation.isPending || applyLogoMutation.isPending;
   const isEditing = editMutation.isPending;
+
+  // Auto-regenerate ZEPE when face direction changes to preserve shirt color
+  useEffect(() => {
+    // Only trigger if:
+    // 1. Current avatar exists
+    // 2. Style is ZEPE
+    // 3. Face direction in state differs from current PFP
+    // 4. Not currently loading
+    if (
+      currentPFP &&
+      physiognomy.style === "zepe" &&
+      physiognomy.faceDirection !== currentPFP.faceDirection &&
+      !loading
+    ) {
+      // Regenerate with new face direction but preserve shirt color
+      generateMutation.mutate({
+        sessionId,
+        username: username || undefined,
+        gender: physiognomy.gender,
+        style: physiognomy.style,
+        hair: physiognomy.hair as any,
+        beard: physiognomy.beard,
+        skinTone: physiognomy.skinTone,
+        glasses: physiognomy.glasses,
+        logo: "Core",
+        makeup: physiognomy.gender === "female" ? physiognomy.makeup : undefined,
+        accessory: physiognomy.gender === "female" ? physiognomy.accessory : undefined,
+        shirtColor: physiognomy.shirtColor, // ← Preserve current shirt color
+        faceDirection: physiognomy.faceDirection, // ← New face direction
+      });
+    }
+  }, [physiognomy.faceDirection, physiognomy.style, currentPFP, loading]);
 
   const generatePFP = useCallback(() => {
     generateMutation.mutate({

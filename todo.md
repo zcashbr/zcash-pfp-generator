@@ -376,3 +376,6 @@
 - [x] Fix image generation: use imagen-3.0-generate-001 instead of gemini-experimental
 - [x] Add proper Imagen 3 parameters (aspectRatio, numberOfCandidates)
 - [x] Test Imagen 3 generation with correct configuration
+- [x] Fix ZEPE face direction change to preserve user-selected shirt color
+- [x] Investigate why changing face direction resets shirt to default black
+- [x] Update face direction logic to maintain shirt color state
