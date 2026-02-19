@@ -4,7 +4,7 @@ import { generateImage } from "./_core/imageGeneration";
 
 // Initialize Vertex AI with credentials from environment
 const projectId = process.env.GOOGLE_CLOUD_PROJECT_ID!;
-const location = "southamerica-east1"; // Using South America region for quota availability
+const location = "us-central1"; // Using US Central region for Imagen 3
 
 // Parse service account JSON from environment
 const serviceAccountJson = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON!);
