@@ -314,3 +314,12 @@
 - [x] Add tutorial/hint text in "CHOOSE YOUR BADGE" section explaining how badge selection works
 - [x] Add tutorial/guidance in "03 // LOGO POSITION" section explaining the X/Y/Size controls
 - [x] Improve visual hierarchy and readability across the entire interface
+- [x] Install @google/generative-ai package for Gemini 3 Pro Image Preview
+- [x] Add GEMINI_API_KEY secret to environment variables
+- [x] Install @google-cloud/vertexai package for Vertex AI Imagen 3
+- [x] Add GOOGLE_CLOUD_PROJECT_ID and GOOGLE_SERVICE_ACCOUNT_JSON secrets
+- [x] Create new image generation module using Vertex AI Imagen 3 (imagen-3.0-generate-001 model)
+- [x] Update avatar generation router to use Imagen 3 instead of current generation
+- [x] Update edit functionality to work with Imagen 3
+- [x] Write and pass validation tests for Vertex AI credentials
+- [ ] Test Imagen 3 generation with all archetypes to verify quality improvement

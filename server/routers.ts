@@ -3,7 +3,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
-import { generateImage } from "./_core/imageGeneration";
+import { generateAvatarWithImagen, editAvatarWithImagen } from "./imagenGeneration";
 import {
   saveAvatar,
   getSessionGenerationCount,
@@ -514,15 +514,8 @@ export const appRouter = router({
           ];
         }
 
-        const { url: imageUrl } = await generateImage({
-          prompt,
-          originalImages: [
-            {
-              url: styleRef,
-              mimeType: "image/png",
-            },
-          ],
-        });
+        // Generate avatar using Vertex AI Imagen 3 (high quality)
+        const imageUrl = await generateAvatarWithImagen(prompt);
 
         if (!imageUrl) {
           throw new Error("Image generation failed - no URL returned");
@@ -567,16 +560,8 @@ export const appRouter = router({
         const editPrompt = buildEditPrompt(input.editDescription);
 
         // Use the user's CURRENT avatar as the reference image
-        // This tells the AI to modify THIS specific image, not create a new one
-        const { url: imageUrl } = await generateImage({
-          prompt: editPrompt,
-          originalImages: [
-            {
-              url: input.sourceAvatarUrl,
-              mimeType: "image/png",
-            },
-          ],
-        });
+        // Edit using Vertex AI Imagen 3 (high quality)
+        const imageUrl = await editAvatarWithImagen(editPrompt, input.sourceAvatarUrl);
 
         if (!imageUrl) {
           throw new Error("Image editing failed - no URL returned");
