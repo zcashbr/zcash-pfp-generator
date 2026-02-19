@@ -326,3 +326,5 @@
 - [x] Add fallback mechanism to use Manus API when Imagen 3 fails (billing propagation delay)
 - [ ] Test fallback logic works correctly
 - [ ] Verify Imagen 3 works after billing propagation completes (wait 5-10 minutes)
+- [x] Add fallback for Imagen 3 quota errors (429 RESOURCE_EXHAUSTED)
+- [ ] Test quota fallback works correctly

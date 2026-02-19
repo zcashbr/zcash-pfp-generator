@@ -95,14 +95,39 @@ export async function generateAvatarWithImagen(prompt: string): Promise<string> 
   } catch (error) {
     console.error("Imagen 3 generation error:", error);
     
-    // Check if it's a billing error (403 PERMISSION_DENIED)
+    // Check if it's a billing error (403 PERMISSION_DENIED) or quota error (429 RESOURCE_EXHAUSTED)
     const errorMessage = error instanceof Error ? error.message : String(error);
     const isBillingError = errorMessage.includes('BILLING_DISABLED') || 
                           errorMessage.includes('billing to be enabled') ||
                           (errorMessage.includes('403') && errorMessage.includes('PERMISSION_DENIED'));
+    const isQuotaError = errorMessage.includes('RESOURCE_EXHAUSTED') ||
+                        errorMessage.includes('Quota exceeded') ||
+                        errorMessage.includes('429');
     
     if (isBillingError) {
       console.warn('⚠️  Imagen 3 billing not yet active, falling back to Manus API...');
+      
+      // Fallback to Manus API
+      try {
+        const { url: fallbackUrl } = await generateImage({
+          prompt,
+          originalImages: [],
+        });
+        
+        if (!fallbackUrl) {
+          throw new Error('Fallback generation returned no URL');
+        }
+        
+        console.log(`✅ Fallback generation successful: ${fallbackUrl}`);
+        return fallbackUrl;
+      } catch (fallbackError) {
+        console.error('Fallback generation also failed:', fallbackError);
+        throw new Error(`Both Imagen 3 and fallback generation failed. Original error: ${errorMessage}`);
+      }
+    }
+    
+    if (isQuotaError) {
+      console.warn('⚠️  Imagen 3 quota exceeded, falling back to Manus API...');
       
       // Fallback to Manus API
       try {
@@ -218,14 +243,42 @@ export async function editAvatarWithImagen(
   } catch (error) {
     console.error("Imagen 3 edit error:", error);
     
-    // Check if it's a billing error (403 PERMISSION_DENIED)
+    // Check if it's a billing error (403 PERMISSION_DENIED) or quota error (429 RESOURCE_EXHAUSTED)
     const errorMessage = error instanceof Error ? error.message : String(error);
     const isBillingError = errorMessage.includes('BILLING_DISABLED') || 
                           errorMessage.includes('billing to be enabled') ||
                           (errorMessage.includes('403') && errorMessage.includes('PERMISSION_DENIED'));
+    const isQuotaError = errorMessage.includes('RESOURCE_EXHAUSTED') ||
+                        errorMessage.includes('Quota exceeded') ||
+                        errorMessage.includes('429');
     
     if (isBillingError) {
       console.warn('⚠️  Imagen 3 billing not yet active, falling back to Manus API for edit...');
+      
+      // Fallback to Manus API for editing
+      try {
+        const { url: fallbackUrl } = await generateImage({
+          prompt,
+          originalImages: [{
+            url: referenceImageUrl,
+            mimeType: "image/png",
+          }],
+        });
+        
+        if (!fallbackUrl) {
+          throw new Error('Fallback edit returned no URL');
+        }
+        
+        console.log(`✅ Fallback edit successful: ${fallbackUrl}`);
+        return fallbackUrl;
+      } catch (fallbackError) {
+        console.error('Fallback edit also failed:', fallbackError);
+        throw new Error(`Both Imagen 3 and fallback edit failed. Original error: ${errorMessage}`);
+      }
+    }
+    
+    if (isQuotaError) {
+      console.warn('⚠️  Imagen 3 quota exceeded, falling back to Manus API for edit...');
       
       // Fallback to Manus API for editing
       try {
