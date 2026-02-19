@@ -369,3 +369,5 @@
 - [x] Update imagenGeneration.ts to use gemini-experimental model
 - [ ] Test Gemini Experimental generation with various archetypes
 - [ ] Verify fallback system still works correctly
+- [x] Fix 404 error: gemini-experimental model does not exist in Vertex AI
+- [x] Revert to imagen-3.0-generate-001 model (correct model for image generation)
