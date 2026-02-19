@@ -519,7 +519,13 @@ export const appRouter = router({
             };
             
             const shirtColorName = shirtColorMap[input.shirtColor] || input.shirtColor;
-            const shirtChangePrompt = `Change the t-shirt color to ${shirtColorName}. CRITICAL: Keep the character's face, head, expression, and all facial features EXACTLY as shown in the reference image. Only modify the t-shirt color. Do NOT regenerate or redraw the character.`;
+            const shirtChangePrompt = `Change ONLY the t-shirt to a solid ${shirtColorName} color. CRITICAL REQUIREMENTS:
+1. Keep the character's face, head, body, expression, and ALL features EXACTLY as shown in the reference image
+2. Apply a SOLID, FLAT ${shirtColorName} color to the t-shirt - NO patterns, NO textures, NO designs
+3. Preserve the original shirt's shape, wrinkles, and shadows
+4. Do NOT add any patterns, prints, or textures to the shirt
+5. Do NOT regenerate or redraw ANY part of the character
+The result should look identical to the reference except the t-shirt is now solid ${shirtColorName}.`;
             
             // Correct parameter order: prompt first, then referenceImageUrl
             imageUrl = await editAvatarWithImagen(shirtChangePrompt, zepeBaseImage);

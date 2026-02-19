@@ -379,3 +379,7 @@
 - [x] Fix ZEPE face direction change to preserve user-selected shirt color
 - [x] Investigate why changing face direction resets shirt to default black
 - [x] Update face direction logic to maintain shirt color state
+- [x] Fix ZEPE shirt color change adding unwanted textures/patterns
+- [x] Update shirt color change prompt to ensure solid colors only
+- [x] Preserve original shirt design when changing colors
+- [ ] Test all shirt colors (white, gray, navy, zcash yellow, green) for solid output
