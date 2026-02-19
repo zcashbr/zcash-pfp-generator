@@ -353,3 +353,10 @@
 - [x] ZEPE face NEVER changes - only direction and logo/badge composition
 - [x] AI generation only allowed for ZEPE edits (with ultra-restrictive face preservation)
 - [ ] Test ZEPE generation to verify it uses fixed image, not AI
+
+## ZEPE Shirt Color Change (AI-based, Face Preserved)
+- [x] CRITICAL: Allow ZEPE shirt color to be changed with AI
+- [x] Use fixed ZEPE reference image as base
+- [x] Apply AI edit to change ONLY the shirt color (preserve face 100%)
+- [ ] Test ZEPE with different shirt colors (black, white, gray, navy, zcash yellow, green)
+- [ ] Verify face remains identical across all shirt color variations

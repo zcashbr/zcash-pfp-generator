@@ -498,12 +498,32 @@ export const appRouter = router({
         let imageUrl: string;
         let styleRef: string;
 
-        // ZEPE uses FIXED reference image (NO AI generation)
-        // Only direction changes are applied via image flip
+        // ZEPE uses FIXED reference image with AI-based shirt color change
+        // Face is NEVER regenerated, only shirt color changes
         if (input.style === "zepe") {
           const { getZepeImage } = await import("./imageFlip");
-          imageUrl = await getZepeImage(input.faceDirection || "center");
-          styleRef = imageUrl; // Use the same image as reference
+          const zepeBaseImage = await getZepeImage(input.faceDirection || "center");
+          
+          // If shirt color is black (default), use the base image directly
+          if (!input.shirtColor || input.shirtColor === "black") {
+            imageUrl = zepeBaseImage;
+            styleRef = zepeBaseImage;
+          } else {
+            // Use AI to change ONLY the shirt color, preserving the face 100%
+            const shirtColorMap: Record<string, string> = {
+              white: "white",
+              darkgray: "dark gray",
+              navy: "navy blue",
+              zcash: "golden yellow (#F4B728)",
+              green: "forest green",
+            };
+            
+            const shirtColorName = shirtColorMap[input.shirtColor] || input.shirtColor;
+            const shirtChangePrompt = `Change the t-shirt color to ${shirtColorName}. CRITICAL: Keep the character's face, head, expression, and all facial features EXACTLY as shown in the reference image. Only modify the t-shirt color. Do NOT regenerate or redraw the character.`;
+            
+            imageUrl = await editAvatarWithImagen(zepeBaseImage, shirtChangePrompt);
+            styleRef = zepeBaseImage;
+          }
         } else {
           // All other archetypes: generate with AI
           styleRef = MALE_REFERENCE_IMAGES[
