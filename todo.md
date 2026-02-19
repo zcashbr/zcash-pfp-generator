@@ -299,3 +299,6 @@
 - [x] Create new vertexImagenGeneration.ts file with Imagen 3 configuration
 - [x] Update image generation calls to use Imagen 3
 - [x] Test Imagen 3 with all archetypes (especially ZEPE)
+- [x] Add automatic fallback from Imagen 3 to Manus API when quota exceeded
+- [x] Implement try-catch with fallback in generation calls
+- [x] Test fallback behavior to ensure generations never fail
