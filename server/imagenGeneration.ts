@@ -1,5 +1,6 @@
 import { VertexAI } from "@google-cloud/vertexai";
 import { storagePut } from "./storage";
+import { generateImage } from "./_core/imageGeneration";
 
 // Initialize Vertex AI with credentials from environment
 const projectId = process.env.GOOGLE_CLOUD_PROJECT_ID!;
@@ -93,7 +94,36 @@ export async function generateAvatarWithImagen(prompt: string): Promise<string> 
     
   } catch (error) {
     console.error("Imagen 3 generation error:", error);
-    throw new Error(`Failed to generate avatar with Imagen 3: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    
+    // Check if it's a billing error (403 PERMISSION_DENIED)
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    const isBillingError = errorMessage.includes('BILLING_DISABLED') || 
+                          errorMessage.includes('billing to be enabled') ||
+                          (errorMessage.includes('403') && errorMessage.includes('PERMISSION_DENIED'));
+    
+    if (isBillingError) {
+      console.warn('⚠️  Imagen 3 billing not yet active, falling back to Manus API...');
+      
+      // Fallback to Manus API
+      try {
+        const { url: fallbackUrl } = await generateImage({
+          prompt,
+          originalImages: [],
+        });
+        
+        if (!fallbackUrl) {
+          throw new Error('Fallback generation returned no URL');
+        }
+        
+        console.log(`✅ Fallback generation successful: ${fallbackUrl}`);
+        return fallbackUrl;
+      } catch (fallbackError) {
+        console.error('Fallback generation also failed:', fallbackError);
+        throw new Error(`Both Imagen 3 and fallback generation failed. Original error: ${errorMessage}`);
+      }
+    }
+    
+    throw new Error(`Failed to generate avatar with Imagen 3: ${errorMessage}`);
   }
 }
 
@@ -187,6 +217,38 @@ export async function editAvatarWithImagen(
     
   } catch (error) {
     console.error("Imagen 3 edit error:", error);
-    throw new Error(`Failed to edit avatar with Imagen 3: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    
+    // Check if it's a billing error (403 PERMISSION_DENIED)
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    const isBillingError = errorMessage.includes('BILLING_DISABLED') || 
+                          errorMessage.includes('billing to be enabled') ||
+                          (errorMessage.includes('403') && errorMessage.includes('PERMISSION_DENIED'));
+    
+    if (isBillingError) {
+      console.warn('⚠️  Imagen 3 billing not yet active, falling back to Manus API for edit...');
+      
+      // Fallback to Manus API for editing
+      try {
+        const { url: fallbackUrl } = await generateImage({
+          prompt,
+          originalImages: [{
+            url: referenceImageUrl,
+            mimeType: "image/png",
+          }],
+        });
+        
+        if (!fallbackUrl) {
+          throw new Error('Fallback edit returned no URL');
+        }
+        
+        console.log(`✅ Fallback edit successful: ${fallbackUrl}`);
+        return fallbackUrl;
+      } catch (fallbackError) {
+        console.error('Fallback edit also failed:', fallbackError);
+        throw new Error(`Both Imagen 3 and fallback edit failed. Original error: ${errorMessage}`);
+      }
+    }
+    
+    throw new Error(`Failed to edit avatar with Imagen 3: ${errorMessage}`);
   }
 }

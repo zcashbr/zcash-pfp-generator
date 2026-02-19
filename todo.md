@@ -323,3 +323,6 @@
 - [x] Update edit functionality to work with Imagen 3
 - [x] Write and pass validation tests for Vertex AI credentials
 - [ ] Test Imagen 3 generation with all archetypes to verify quality improvement
+- [x] Add fallback mechanism to use Manus API when Imagen 3 fails (billing propagation delay)
+- [ ] Test fallback logic works correctly
+- [ ] Verify Imagen 3 works after billing propagation completes (wait 5-10 minutes)
