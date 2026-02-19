@@ -4,7 +4,6 @@ import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
 import { generateImage } from "./_core/imageGeneration";
-import { generateImageWithImagen3, editImageWithImagen3 } from "./vertexImagenGeneration";
 import {
   saveAvatar,
   getSessionGenerationCount,
@@ -513,29 +512,19 @@ export const appRouter = router({
           ];
         }
 
-        // Try Imagen 3 first, fallback to Manus API if quota exceeded
-        let imageUrl: string | undefined;
-        try {
-          console.log("[Generation] Attempting with Imagen 3...");
-          const result = await generateImageWithImagen3({
-            prompt: `${prompt}\n\nStyle reference: Use the visual style, composition, and artistic approach from this reference image.`,
-          });
-          imageUrl = result.url;
-          console.log("[Generation] ✅ Imagen 3 succeeded");
-        } catch (error: any) {
-          console.log("[Generation] ⚠️  Imagen 3 failed, falling back to Manus API:", error.message);
-          const result = await generateImage({
-            prompt,
-            originalImages: [
-              {
-                url: styleRef,
-                mimeType: "image/png",
-              },
-            ],
-          });
-          imageUrl = result.url;
-          console.log("[Generation] ✅ Manus API fallback succeeded");
-        }
+        // Generate using Manus API
+        console.log("[Generation] Generating with Manus API...");
+        const result = await generateImage({
+          prompt,
+          originalImages: [
+            {
+              url: styleRef,
+              mimeType: "image/png",
+            },
+          ],
+        });
+        const imageUrl = result.url;
+        console.log("[Generation] ✅ Manus API succeeded");
 
         if (!imageUrl) {
           throw new Error("Image generation failed - no URL returned");
@@ -579,30 +568,19 @@ export const appRouter = router({
       .mutation(async ({ input }) => {
         const editPrompt = buildEditPrompt(input.editDescription);
 
-        // Try Imagen 3 first, fallback to Manus API if quota exceeded
-        let imageUrl: string | undefined;
-        try {
-          console.log("[Edit] Attempting with Imagen 3...");
-          const result = await editImageWithImagen3({
-            prompt: editPrompt,
-            referenceImageUrl: input.sourceAvatarUrl,
-          });
-          imageUrl = result.url;
-          console.log("[Edit] ✅ Imagen 3 succeeded");
-        } catch (error: any) {
-          console.log("[Edit] ⚠️  Imagen 3 failed, falling back to Manus API:", error.message);
-          const result = await generateImage({
-            prompt: editPrompt,
-            originalImages: [
-              {
-                url: input.sourceAvatarUrl,
-                mimeType: "image/png",
-              },
-            ],
-          });
-          imageUrl = result.url;
-          console.log("[Edit] ✅ Manus API fallback succeeded");
-        }
+        // Edit using Manus API
+        console.log("[Edit] Editing with Manus API...");
+        const result = await generateImage({
+          prompt: editPrompt,
+          originalImages: [
+            {
+              url: input.sourceAvatarUrl,
+              mimeType: "image/png",
+            },
+          ],
+        });
+        const imageUrl = result.url;
+        console.log("[Edit] ✅ Manus API succeeded");
 
         if (!imageUrl) {
           throw new Error("Image editing failed - no URL returned");
