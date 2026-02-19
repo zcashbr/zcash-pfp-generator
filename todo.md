@@ -308,3 +308,13 @@
 - [x] Implement backend support for deleting multiple avatars at once
 - [x] Fix deployment error: add @google-cloud/vertexai to package.json dependencies
 - [x] Install dependencies and verify build works
+- [ ] Add multi-language support (English, Portuguese, Spanish)
+- [ ] Create translation files for all three languages
+- [ ] Add language selector combobox in header
+- [ ] Translate all UI text (buttons, labels, descriptions)
+- [ ] Test language switching functionality
+- [x] Add multi-language support (English, Portuguese, Spanish)
+- [x] Create translation files with complete translations
+- [x] Add language selector to header
+- [x] Apply translations to header (title and subtitle)
+- [ ] Apply translations to rest of Generator page (incremental, section by section)

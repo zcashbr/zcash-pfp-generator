@@ -6,8 +6,11 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Generator from "./pages/Generator";
 import NotFound from "./pages/NotFound";
+import { LanguageSelector } from "./components/LanguageSelector";
+import { useLanguage } from "./contexts/LanguageContext";
 
 function Header() {
+  const { t } = useLanguage();
   return (
     <header className="border-b border-yellow-500/30 bg-[#0a0a0a] px-6 py-3">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -19,14 +22,15 @@ function Header() {
           />
           <div>
             <h1 className="text-2xl font-black tracking-wider">
-              <span className="text-yellow-400">ZCASH</span>{" "}
-              <span className="text-white italic">PFP GENERATOR</span>
+              <span className="text-yellow-400">{t('header.title').split(' ')[0]}</span>{" "}
+              <span className="text-white italic">{t('header.title').split(' ').slice(1).join(' ')}</span>
             </h1>
             <p className="text-xs tracking-[0.3em] text-gray-400 uppercase">
-              Community Identity
+              {t('header.subtitle')}
             </p>
           </div>
         </div>
+        <LanguageSelector />
       </div>
     </header>
   );
