@@ -24,14 +24,14 @@ export function useTranslatedOptions() {
   ];
 
   const FEMALE_HAIR_OPTIONS = [
-    { value: "long", label: "Long Straight" },
-    { value: "wavy", label: "Wavy" },
-    { value: "curly", label: "Curly" },
+    { value: "long", label: t('physiognomy.hairstyle.longstraight') },
+    { value: "wavy", label: t('physiognomy.hairstyle.wavy') },
+    { value: "curly", label: t('physiognomy.hairstyle.curly') },
     { value: "bob", label: t('physiognomy.hairstyle.bob') },
-    { value: "pixie", label: "Pixie Cut" },
-    { value: "braids", label: "Braids" },
-    { value: "ponytail", label: "Ponytail" },
-    { value: "bangs", label: "With Bangs" },
+    { value: "pixie", label: t('physiognomy.hairstyle.pixie') },
+    { value: "braids", label: t('physiognomy.hairstyle.braids') },
+    { value: "ponytail", label: t('physiognomy.hairstyle.ponytail') },
+    { value: "bangs", label: t('physiognomy.hairstyle.bangs') },
     { value: "dreadlocks", label: t('physiognomy.hairstyle.dreadlocks') },
     { value: "short", label: t('physiognomy.hairstyle.shortcrop') },
   ];

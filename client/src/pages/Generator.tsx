@@ -339,7 +339,7 @@ export default function Generator() {
               {isFemale ? (
                 <div>
                   <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-                    Makeup
+                    {t('physiognomy.makeup')}
                   </label>
                   <select
                     value={physiognomy.makeup}
@@ -351,11 +351,11 @@ export default function Generator() {
                     }
                     className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
                   >
-                    <option value="none">Natural</option>
-                    <option value="subtle">Subtle</option>
-                    <option value="bold">Bold</option>
-                    <option value="cyber">Cyber</option>
-                    <option value="smoky">Smoky Eye</option>
+                    <option value="none">{t('physiognomy.makeup.natural')}</option>
+                    <option value="subtle">{t('physiognomy.makeup.subtle')}</option>
+                    <option value="bold">{t('physiognomy.makeup.bold')}</option>
+                    <option value="cyber">{t('physiognomy.makeup.cyber')}</option>
+                    <option value="smoky">{t('physiognomy.makeup.smoky')}</option>
                   </select>
                 </div>
               ) : (
@@ -374,10 +374,10 @@ export default function Generator() {
                     disabled={physiognomy.style === "zebra" || physiognomy.style === "zepe"}
                     className={`w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none ${(physiognomy.style === "zebra" || physiognomy.style === "zepe") ? "opacity-40 cursor-not-allowed" : ""}`}
                   >
-                    <option value="none">Clean Shaven</option>
-                    <option value="stubble">Heavy Stubble</option>
-                    <option value="beard">Full Beard</option>
-                    <option value="mustache">Mustache</option>
+                    <option value="none">{t('physiognomy.facialhair.clean')}</option>
+                    <option value="stubble">{t('physiognomy.facialhair.stubble')}</option>
+                    <option value="beard">{t('physiognomy.facialhair.beard')}</option>
+                    <option value="mustache">{t('physiognomy.facialhair.mustache')}</option>
                   </select>
                 </div>
               )}
@@ -400,10 +400,10 @@ export default function Generator() {
                   disabled={physiognomy.style === "zebra" || physiognomy.style === "zepe"}
                   className={`w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none ${(physiognomy.style === "zebra" || physiognomy.style === "zepe") ? "opacity-40 cursor-not-allowed" : ""}`}
                 >
-                  <option value="light">Light</option>
-                  <option value="medium">Medium</option>
-                  <option value="dark">Dark</option>
-                  <option value="pale">Pale</option>
+                  <option value="light">{t('physiognomy.skintone.light')}</option>
+                  <option value="medium">{t('physiognomy.skintone.medium')}</option>
+                  <option value="dark">{t('physiognomy.skintone.dark')}</option>
+                  <option value="pale">{t('physiognomy.skintone.pale')}</option>
                 </select>
               </div>
 
@@ -411,7 +411,7 @@ export default function Generator() {
               {isFemale ? (
                 <div>
                   <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-                    Accessory
+                    {t('physiognomy.accessory')}
                   </label>
                   <select
                     value={physiognomy.accessory}
@@ -423,11 +423,11 @@ export default function Generator() {
                     }
                     className="w-full bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm mt-1 focus:border-yellow-400 focus:outline-none"
                   >
-                    <option value="none">None</option>
-                    <option value="earrings">Hoop Earrings</option>
-                    <option value="studs">Stud Earrings</option>
-                    <option value="choker">Choker Necklace</option>
-                    <option value="piercings">Nose Piercing</option>
+                    <option value="none">{t('physiognomy.accessory.none')}</option>
+                    <option value="earrings">{t('physiognomy.accessory.earrings')}</option>
+                    <option value="studs">{t('physiognomy.accessory.studs')}</option>
+                    <option value="choker">{t('physiognomy.accessory.choker')}</option>
+                    <option value="piercings">{t('physiognomy.accessory.piercings')}</option>
                   </select>
                 </div>
               ) : (
@@ -446,7 +446,7 @@ export default function Generator() {
                         : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
                     } ${(physiognomy.style === "zebra" || physiognomy.style === "zepe") ? "opacity-40 cursor-not-allowed" : ""}`}
                   >
-                    &#128083; Glasses
+                    &#128083; {t('physiognomy.glasses')}
                   </button>
                 </div>
               )}
@@ -469,7 +469,7 @@ export default function Generator() {
                       : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
                   } ${(physiognomy.style === "zebra" || physiognomy.style === "zepe") ? "opacity-40 cursor-not-allowed" : ""}`}
                 >
-                  &#128083; Glasses
+                  &#128083; {t('physiognomy.glasses')}
                 </button>
               </div>
             )}
