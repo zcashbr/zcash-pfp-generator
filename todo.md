@@ -371,3 +371,5 @@
 - [ ] Verify fallback system still works correctly
 - [x] Fix 404 error: gemini-experimental model does not exist in Vertex AI
 - [x] Revert to imagen-3.0-generate-001 model (correct model for image generation)
+- [x] Switch back to gemini-experimental model (user confirmed 20 RPM quota available in Vertex AI)
+- [x] Test gemini-experimental generation to verify it works with user's quota
