@@ -373,3 +373,6 @@
 - [x] Revert to imagen-3.0-generate-001 model (correct model for image generation)
 - [x] Switch back to gemini-experimental model (user confirmed 20 RPM quota available in Vertex AI)
 - [x] Test gemini-experimental generation to verify it works with user's quota
+- [x] Fix image generation: use imagen-3.0-generate-001 instead of gemini-experimental
+- [x] Add proper Imagen 3 parameters (aspectRatio, numberOfCandidates)
+- [x] Test Imagen 3 generation with correct configuration
