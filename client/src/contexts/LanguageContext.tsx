@@ -5,7 +5,7 @@ type Language = 'en' | 'pt' | 'es';
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
-  t: (key: string) => string;
+  t: (key: string, params?: Record<string, any>) => string;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -19,6 +19,7 @@ const translations = {
     'tab.ledger': 'LEDGER',
     
     // Archetype Section
+    'archetype.title': 'ARCHETYPE',
     'section.archetype': 'ARCHETYPE',
     'archetype.cypherpunk': 'CYPHERPUNK',
     'archetype.cypherpunk.desc': 'High-tech low-life aesthetic. Privacy first.',
@@ -36,6 +37,7 @@ const translations = {
     'archetype.zepe.desc': 'The official ZEPE mascot character.',
     
     // Physiognomy Section
+    'physiognomy.title': 'PHYSIOGNOMY',
     'section.physiognomy': 'PHYSIOGNOMY',
     'physiognomy.gender': 'GENDER',
     'physiognomy.gender.male': 'Male',
@@ -67,6 +69,7 @@ const translations = {
     'facedirection.right': 'Right',
     
     // T-Shirt Color
+    'tshirtcolor.title': 'T-SHIRT COLOR',
     'tshirt.title': 'T-SHIRT COLOR',
     'tshirt.black': 'BLACK',
     'tshirt.white': 'WHITE',
@@ -76,18 +79,30 @@ const translations = {
     'tshirt.green': 'GREEN',
     
     // Terminal Alias
+    'terminalalias.title': 'TERMINAL ALIAS',
     'terminal.title': 'TERMINAL ALIAS',
     'terminal.placeholder': 'username',
     'terminal.yours': 'YOURS',
     'terminal.global': 'GLOBAL',
     
     // Buttons
+    'buttons.generate': 'GENERATE NEW IDENTITY',
+    'buttons.edit': 'EDIT AVATAR',
+    'buttons.download': 'DOWNLOAD PNG',
     'button.generate': 'GENERATE NEW IDENTITY',
     'button.edit': 'EDIT AVATAR',
     'button.delete': 'Delete',
     'button.deleteselected': 'Delete Selected',
     
     // Edit Section
+    'editavatar.title': 'EDIT AVATAR',
+    'editavatar.unlocked': 'UNLOCKED',
+    'editavatar.locked': '{count} MORE TO UNLOCK',
+    'editavatar.editing': 'Editing this avatar',
+    'editavatar.description': 'Modifications applied to this exact avatar. Choose your badge after editing.',
+    'editavatar.inputlabel': 'Describe what to add or change',
+    'editavatar.generatefirst': 'Generate an avatar first, then you can edit it here',
+    'editavatar.unlockprompt': 'Generate your first avatar to unlock editing',
     'edit.title': 'EDIT AVATAR',
     'edit.unlocked': 'UNLOCKED',
     'edit.editing': 'EDITING THIS AVATAR',
@@ -96,8 +111,18 @@ const translations = {
     'edit.note': 'Only face, hair, expression, clothing, and accessory changes are allowed. Choose your badge after editing.',
     
     // Your Identities
+    'youridentities.title': 'YOUR IDENTITIES',
+    'youridentities.description': 'Click any avatar to load it and apply logos or make edits without generating a new one',
     'identities.title': 'YOUR IDENTITIES',
     'identities.empty': 'No avatars generated yet',
+    
+    // Choose Badge
+    'choosebadge.title': 'CHOOSE YOUR BADGE',
+    
+    // Generating messages
+    'generating.wait': 'AI generation may take 10-20 seconds',
+    'generating.configure': 'Configure your identity and hit Generate',
+    'generating.unique': 'Each avatar is unique and AI-generated',
   },
   pt: {
     // Header
@@ -107,6 +132,7 @@ const translations = {
     'tab.ledger': 'REGISTRO',
     
     // Archetype Section
+    'archetype.title': 'ARQUÉTIPO',
     'section.archetype': 'ARQUÉTIPO',
     'archetype.cypherpunk': 'CYPHERPUNK',
     'archetype.cypherpunk.desc': 'Estética high-tech low-life. Privacidade em primeiro lugar.',
@@ -124,6 +150,7 @@ const translations = {
     'archetype.zepe.desc': 'O mascote oficial ZEPE.',
     
     // Physiognomy Section
+    'physiognomy.title': 'FISIONOMIA',
     'section.physiognomy': 'FISIONOMIA',
     'physiognomy.gender': 'GÊNERO',
     'physiognomy.gender.male': 'Masculino',
@@ -155,6 +182,7 @@ const translations = {
     'facedirection.right': 'Direita',
     
     // T-Shirt Color
+    'tshirtcolor.title': 'COR DA CAMISETA',
     'tshirt.title': 'COR DA CAMISETA',
     'tshirt.black': 'PRETO',
     'tshirt.white': 'BRANCO',
@@ -164,18 +192,30 @@ const translations = {
     'tshirt.green': 'VERDE',
     
     // Terminal Alias
+    'terminalalias.title': 'APELIDO DO TERMINAL',
     'terminal.title': 'APELIDO DO TERMINAL',
     'terminal.placeholder': 'usuário',
     'terminal.yours': 'SEUS',
     'terminal.global': 'GLOBAL',
     
     // Buttons
+    'buttons.generate': 'GERAR NOVA IDENTIDADE',
+    'buttons.edit': 'EDITAR AVATAR',
+    'buttons.download': 'BAIXAR PNG',
     'button.generate': 'GERAR NOVA IDENTIDADE',
     'button.edit': 'EDITAR AVATAR',
     'button.delete': 'Deletar',
     'button.deleteselected': 'Deletar Selecionados',
     
     // Edit Section
+    'editavatar.title': 'EDITAR AVATAR',
+    'editavatar.unlocked': 'DESBLOQUEADO',
+    'editavatar.locked': '{count} MAIS PARA DESBLOQUEAR',
+    'editavatar.editing': 'Editando este avatar',
+    'editavatar.description': 'Modificações aplicadas a este avatar específico. Escolha seu badge após editar.',
+    'editavatar.inputlabel': 'Descreva o que adicionar ou mudar',
+    'editavatar.generatefirst': 'Gere um avatar primeiro, depois você pode editá-lo aqui',
+    'editavatar.unlockprompt': 'Gere seu primeiro avatar para desbloquear a edição',
     'edit.title': 'EDITAR AVATAR',
     'edit.unlocked': 'DESBLOQUEADO',
     'edit.editing': 'EDITANDO ESTE AVATAR',
@@ -184,8 +224,18 @@ const translations = {
     'edit.note': 'Apenas mudanças de rosto, cabelo, expressão, roupa e acessórios são permitidas. Escolha seu badge após editar.',
     
     // Your Identities
+    'youridentities.title': 'SUAS IDENTIDADES',
+    'youridentities.description': 'Clique em qualquer avatar para carregá-lo e aplicar logos ou fazer edições sem gerar um novo',
     'identities.title': 'SUAS IDENTIDADES',
     'identities.empty': 'Nenhum avatar gerado ainda',
+    
+    // Choose Badge
+    'choosebadge.title': 'ESCOLHA SEU BADGE',
+    
+    // Generating messages
+    'generating.wait': 'A geração por IA pode levar 10-20 segundos',
+    'generating.configure': 'Configure sua identidade e clique em Gerar',
+    'generating.unique': 'Cada avatar é único e gerado por IA',
   },
   es: {
     // Header
@@ -195,6 +245,7 @@ const translations = {
     'tab.ledger': 'REGISTRO',
     
     // Archetype Section
+    'archetype.title': 'ARQUETIPO',
     'section.archetype': 'ARQUETIPO',
     'archetype.cypherpunk': 'CYPHERPUNK',
     'archetype.cypherpunk.desc': 'Estética high-tech low-life. Privacidad primero.',
@@ -212,6 +263,7 @@ const translations = {
     'archetype.zepe.desc': 'La mascota oficial ZEPE.',
     
     // Physiognomy Section
+    'physiognomy.title': 'FISIONOMÍA',
     'section.physiognomy': 'FISIONOMÍA',
     'physiognomy.gender': 'GÉNERO',
     'physiognomy.gender.male': 'Masculino',
@@ -243,6 +295,7 @@ const translations = {
     'facedirection.right': 'Derecha',
     
     // T-Shirt Color
+    'tshirtcolor.title': 'COLOR DE CAMISETA',
     'tshirt.title': 'COLOR DE CAMISETA',
     'tshirt.black': 'NEGRO',
     'tshirt.white': 'BLANCO',
@@ -252,18 +305,30 @@ const translations = {
     'tshirt.green': 'VERDE',
     
     // Terminal Alias
+    'terminalalias.title': 'ALIAS DE TERMINAL',
     'terminal.title': 'ALIAS DE TERMINAL',
     'terminal.placeholder': 'usuario',
     'terminal.yours': 'TUYOS',
     'terminal.global': 'GLOBAL',
     
     // Buttons
+    'buttons.generate': 'GENERAR NUEVA IDENTIDAD',
+    'buttons.edit': 'EDITAR AVATAR',
+    'buttons.download': 'DESCARGAR PNG',
     'button.generate': 'GENERAR NUEVA IDENTIDAD',
     'button.edit': 'EDITAR AVATAR',
     'button.delete': 'Eliminar',
     'button.deleteselected': 'Eliminar Seleccionados',
     
     // Edit Section
+    'editavatar.title': 'EDITAR AVATAR',
+    'editavatar.unlocked': 'DESBLOQUEADO',
+    'editavatar.locked': '{count} MÁS PARA DESBLOQUEAR',
+    'editavatar.editing': 'Editando este avatar',
+    'editavatar.description': 'Modificaciones aplicadas a este avatar específico. Elige tu insignia después de editar.',
+    'editavatar.inputlabel': 'Describe qué agregar o cambiar',
+    'editavatar.generatefirst': 'Genera un avatar primero, luego podrás editarlo aquí',
+    'editavatar.unlockprompt': 'Genera tu primer avatar para desbloquear la edición',
     'edit.title': 'EDITAR AVATAR',
     'edit.unlocked': 'DESBLOQUEADO',
     'edit.editing': 'EDITANDO ESTE AVATAR',
@@ -272,8 +337,18 @@ const translations = {
     'edit.note': 'Solo se permiten cambios de rostro, cabello, expresión, ropa y accesorios. Elige tu insignia después de editar.',
     
     // Your Identities
+    'youridentities.title': 'TUS IDENTIDADES',
+    'youridentities.description': 'Haz clic en cualquier avatar para cargarlo y aplicar logos o hacer ediciones sin generar uno nuevo',
     'identities.title': 'TUS IDENTIDADES',
     'identities.empty': 'No se han generado avatares aún',
+    
+    // Choose Badge
+    'choosebadge.title': 'ELIGE TU INSIGNIA',
+    
+    // Generating messages
+    'generating.wait': 'La generación por IA puede tomar 10-20 segundos',
+    'generating.configure': 'Configura tu identidad y presiona Generar',
+    'generating.unique': 'Cada avatar es único y generado por IA',
   },
 };
 
@@ -291,8 +366,17 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     setLanguageState(lang);
   };
 
-  const t = (key: string): string => {
-    return translations[language][key as keyof typeof translations['en']] || key;
+  const t = (key: string, params?: Record<string, any>): string => {
+    let translation = translations[language][key as keyof typeof translations['en']] || key;
+    
+    // Replace parameters in the translation string
+    if (params) {
+      Object.keys(params).forEach(param => {
+        translation = translation.replace(`{${param}}`, String(params[param]));
+      });
+    }
+    
+    return translation;
   };
 
   return (

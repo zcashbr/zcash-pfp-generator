@@ -318,3 +318,10 @@
 - [x] Add language selector to header
 - [x] Apply translations to header (title and subtitle)
 - [ ] Apply translations to rest of Generator page (incremental, section by section)
+- [ ] Apply translations to ARCHETYPE section (titles and descriptions)
+- [ ] Apply translations to PHYSIOGNOMY section (gender, hair, facial hair, skin tone, glasses)
+- [ ] Apply translations to FACE DIRECTION section
+- [ ] Apply translations to T-SHIRT COLOR section
+- [ ] Apply translations to TERMINAL ALIAS section
+- [ ] Apply translations to all buttons (GENERATE, EDIT, DELETE, etc.)
+- [ ] Test all translations in PT and ES

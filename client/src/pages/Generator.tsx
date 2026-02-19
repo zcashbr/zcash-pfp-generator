@@ -1,41 +1,13 @@
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { trpc } from "@/lib/trpc";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { useTranslatedOptions } from "@/hooks/useTranslatedOptions";
 import { Camera, Download, Loader2, Sparkles, Zap, Pencil, Stamp, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 
 // --- CONFIGURATION & CONSTANTS ---
-const AVATAR_STYLES = [
-  { id: "cyberpunk" as const, label: "Cypherpunk", desc: "High-tech low-life aesthetic. Privacy first." },
-  { id: "dev" as const, label: "Core Dev", desc: "Minimalist and pragmatic." },
-  { id: "activist" as const, label: "Activist", desc: "Bold, outspoken, street-art vibe." },
-  { id: "node" as const, label: "Node Operator", desc: "Industrial, hardware-focused, gritty." },
-  { id: "maxi" as const, label: "Zcash Maxi", desc: "Clean, corporate, sharp look." },
-  { id: "zebra" as const, label: "Zebra", desc: "Random zebra face avatars with varied styles." },
-  { id: "zepe" as const, label: "ZEPE", desc: "The official ZEPE mascot character." },
-];
 
-const MALE_HAIR_OPTIONS = [
-  { value: "short", label: "Short Crop" },
-  { value: "undercut", label: "Undercut" },
-  { value: "long", label: "Long Hair" },
-  { value: "bald", label: "Bald / Shaved" },
-  { value: "dreadlocks", label: "Dreadlocks" },
-  { value: "mohawk", label: "Cyber Mohawk" },
-  { value: "bob", label: "Bob Cut" },
-];
 
-const FEMALE_HAIR_OPTIONS = [
-  { value: "long", label: "Long Straight" },
-  { value: "wavy", label: "Wavy" },
-  { value: "curly", label: "Curly" },
-  { value: "bob", label: "Bob Cut" },
-  { value: "pixie", label: "Pixie Cut" },
-  { value: "braids", label: "Braids" },
-  { value: "ponytail", label: "Ponytail" },
-  { value: "bangs", label: "With Bangs" },
-  { value: "dreadlocks", label: "Dreadlocks" },
-  { value: "short", label: "Short Crop" },
-];
 
 // Generate a persistent session ID
 function getSessionId(): string {
@@ -48,6 +20,8 @@ function getSessionId(): string {
 }
 
 export default function Generator() {
+  const { t } = useLanguage();
+  const { AVATAR_STYLES, MALE_HAIR_OPTIONS, FEMALE_HAIR_OPTIONS, FACIAL_HAIR_OPTIONS, SKIN_TONE_OPTIONS } = useTranslatedOptions();
   const [sessionId] = useState(getSessionId);
 
   const [physiognomy, setPhysiognomy] = useState({
@@ -270,7 +244,7 @@ export default function Generator() {
         {/* Column 1: Archetype */}
         <section className="rounded-xl bg-[#111] border border-gray-800 p-4">
           <h2 className="text-yellow-400 font-black text-sm tracking-wider mb-3 flex items-center gap-2">
-            <span className="text-yellow-400/60">01 //</span> ARCHETYPE
+            <span className="text-yellow-400/60">01 //</span> {t('archetype.title')}
           </h2>
           <div className="grid grid-cols-1 gap-1.5">
             {AVATAR_STYLES.map((style) => (
@@ -297,7 +271,7 @@ export default function Generator() {
         {/* Column 2: Physiognomy + Terminal Alias */}
         <section className="rounded-xl bg-[#111] border border-gray-800 p-4">
           <h2 className="text-yellow-400 font-black text-sm tracking-wider mb-3 flex items-center gap-2">
-            <span className="text-yellow-400/60">02 //</span> PHYSIOGNOMY
+            <span className="text-yellow-400/60">02 //</span> {t('physiognomy.title')}
             {(physiognomy.style === "zebra" || physiognomy.style === "zepe") && (
               <span className="ml-auto bg-yellow-400 text-black text-[10px] font-bold px-2 py-1 rounded-md flex items-center gap-1">
                 🦓 Animal Character
@@ -308,7 +282,7 @@ export default function Generator() {
             {/* Gender Toggle */}
             <div>
               <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-                Gender
+                {t('physiognomy.gender')}
               </label>
               <div className="grid grid-cols-2 gap-2 mt-1">
                 <button
@@ -320,7 +294,7 @@ export default function Generator() {
                       : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
                   } ${(physiognomy.style === "zebra" || physiognomy.style === "zepe") ? "opacity-40 cursor-not-allowed" : ""}`}
                 >
-                  Male
+                  {t('physiognomy.gender.male')}
                 </button>
                 <button
                   onClick={() => handleGenderChange("female")}
@@ -331,7 +305,7 @@ export default function Generator() {
                       : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
                   } ${(physiognomy.style === "zebra" || physiognomy.style === "zepe") ? "opacity-40 cursor-not-allowed" : ""}`}
                 >
-                  Female
+                  {t('physiognomy.gender.female')}
                 </button>
               </div>
             </div>
@@ -340,7 +314,7 @@ export default function Generator() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-                  Hair Style
+                  {t('physiognomy.hairstyle')}
                 </label>
                 <select
                   value={physiognomy.hair}
@@ -387,7 +361,7 @@ export default function Generator() {
               ) : (
                 <div>
                   <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-                    Facial Hair
+                    {t('physiognomy.facialhair')}
                   </label>
                   <select
                     value={physiognomy.beard}
@@ -413,7 +387,7 @@ export default function Generator() {
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-                  Skin Tone
+                  {t('physiognomy.skintone')}
                 </label>
                 <select
                   value={physiognomy.skinTone}
@@ -503,7 +477,7 @@ export default function Generator() {
             {/* Face Direction */}
             <div>
               <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-                Face Direction
+                {t('facedirection.title')}
               </label>
               <div className="grid grid-cols-3 gap-2 mt-1">
                 <button
@@ -519,7 +493,7 @@ export default function Generator() {
                       : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
                   }`}
                 >
-                  ← Left
+                  ← {t('facedirection.left')}
                 </button>
                 <button
                   onClick={() =>
@@ -534,7 +508,7 @@ export default function Generator() {
                       : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
                   }`}
                 >
-                  ↑ Center
+                  ↑ {t('facedirection.center')}
                 </button>
                 <button
                   onClick={() =>
@@ -549,7 +523,7 @@ export default function Generator() {
                       : "bg-[#1a1a1a] border border-gray-700 text-gray-200 hover:border-yellow-400/50"
                   }`}
                 >
-                  Right →
+                  {t('facedirection.right')} →
                 </button>
               </div>
             </div>
@@ -557,7 +531,7 @@ export default function Generator() {
             {/* T-Shirt Color */}
             <div>
               <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-                T-Shirt Color
+                {t('tshirtcolor.title')}
               </label>
               <div className="flex gap-2 mt-1.5">
                 {[
@@ -600,7 +574,7 @@ export default function Generator() {
             {/* Terminal Alias */}
             <div className="pt-3 border-t border-gray-800">
               <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-                Terminal Alias
+                {t('terminalalias.title')}
               </label>
               <div className="flex gap-3 mt-1 items-center">
                 <input
@@ -644,7 +618,7 @@ export default function Generator() {
         ) : (
           <>
             <Zap className="w-5 h-5" />
-            <span>GENERATE NEW IDENTITY</span>
+            <span>{t('buttons.generate')}</span>
           </>
         )}
       </button>
@@ -653,14 +627,14 @@ export default function Generator() {
       <section className="rounded-xl bg-[#111] border border-gray-800 p-4 relative overflow-hidden">
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-yellow-400 font-black text-sm tracking-wider flex items-center gap-2">
-            <span className="text-yellow-400/60">03 //</span> EDIT AVATAR
+            <span className="text-yellow-400/60">03 //</span> {t('editavatar.title')}
           </h2>
           <div className="flex items-center gap-1.5">
             <Sparkles className={`w-3.5 h-3.5 ${canUseCustomPrompt ? "text-yellow-400" : "text-gray-600"}`} />
             <span className={`text-xs font-bold uppercase tracking-wider ${canUseCustomPrompt ? "text-yellow-400" : "text-gray-600"}`}>
               {canUseCustomPrompt
-                ? "UNLOCKED"
-                : `${1 - generationCount} MORE TO UNLOCK`}
+                ? t('editavatar.unlocked')
+                : t('editavatar.locked', { count: 1 - generationCount })}
             </span>
           </div>
         </div>
@@ -678,10 +652,10 @@ export default function Generator() {
                   />
                   <div className="min-w-0 hidden md:block">
                     <p className="text-yellow-400 text-xs uppercase tracking-wider font-bold">
-                      Editing this avatar
+                      {t('editavatar.editing')}
                     </p>
                     <p className="text-gray-400 text-xs mt-0.5 leading-tight">
-                      Modifications applied to this exact avatar. Choose your badge after editing.
+                      {t('editavatar.description')}
                     </p>
                   </div>
                 </div>
@@ -689,7 +663,7 @@ export default function Generator() {
                 {/* Edit input */}
                 <div className="flex-1">
                   <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
-                    Describe what to add or change
+                    {t('editavatar.inputlabel')}
                   </label>
                   <textarea
                     value={editDescription}
@@ -718,7 +692,7 @@ export default function Generator() {
                   ) : (
                     <>
                       <Pencil className="w-4 h-4" />
-                      <span>EDIT AVATAR</span>
+                      <span>{t('buttons.edit')}</span>
                     </>
                   )}
                 </button>
@@ -726,7 +700,7 @@ export default function Generator() {
             ) : (
               <div className="text-center py-3">
                 <p className="text-gray-500 text-sm">
-                  Generate an avatar first, then you can edit it here
+                  {t('editavatar.generatefirst')}
                 </p>
               </div>
             )}
@@ -734,7 +708,7 @@ export default function Generator() {
         ) : (
           <div className="text-center py-3">
             <p className="text-gray-500 text-sm">
-              Generate your first avatar to unlock editing
+              {t('editavatar.unlockprompt')}
             </p>
           </div>
         )}
@@ -774,7 +748,7 @@ export default function Generator() {
               {sessionInfo.data?.avatars && sessionInfo.data.avatars.length > 0 && (
                 <div className="flex-1 min-w-0">
                   <h3 className="text-gray-400 text-xs uppercase tracking-wider font-bold mb-3">
-                    Your Identities
+                    {t('youridentities.title')}
                   </h3>
                   <div className="max-h-[400px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-gray-900">
                     <div className="grid grid-cols-3 gap-2">
@@ -831,7 +805,7 @@ export default function Generator() {
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-yellow-400 font-black text-xs tracking-wider flex items-center gap-2">
                   <Stamp className="w-3.5 h-3.5" />
-                  CHOOSE YOUR BADGE
+                  {t('choosebadge.title')}
                 </h3>
                 {selectedLogoVariant && selectedLogoVariant !== "none" && (
                   <span className="text-yellow-400/60 text-[10px] font-bold uppercase tracking-wider">
@@ -1084,7 +1058,7 @@ export default function Generator() {
                 className="w-full bg-[#111] border-2 border-yellow-400/40 text-yellow-400 font-black py-3 rounded-xl hover:bg-yellow-400/10 hover:border-yellow-400 transition-all text-sm tracking-wider flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Download className="w-4 h-4" />
-                DOWNLOAD PNG
+                {t('buttons.download')}
               </button>
             </div>
           </div>
@@ -1100,15 +1074,15 @@ export default function Generator() {
               {activeSteps[stepIndex]}
             </p>
             <p className="text-sm text-gray-500 mt-2">
-              AI generation may take 10-20 seconds
+              {t('generating.wait')}
             </p>
           </div>
         ) : (
           <div className="text-center text-gray-500 py-12">
             <Camera className="w-14 h-14 mx-auto mb-3 opacity-40" />
-            <p className="text-base text-gray-300">Configure your identity and hit Generate</p>
+            <p className="text-base text-gray-300">{t('generating.configure')}</p>
             <p className="text-sm text-gray-500 mt-1">
-              Each avatar is unique and AI-generated
+              {t('generating.unique')}
             </p>
           </div>
         )}
@@ -1119,7 +1093,7 @@ export default function Generator() {
         <div className="rounded-xl bg-[#111] border border-gray-800 p-5">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-yellow-400 font-black text-sm tracking-wider flex items-center gap-2">
-              <span className="text-yellow-400/60">💾</span> YOUR IDENTITIES
+              <span className="text-yellow-400/60">💾</span> {t('youridentities.title')}
             </h3>
             <div className="flex items-center gap-3">
               {selectedAvatars.length > 0 && (
@@ -1147,7 +1121,7 @@ export default function Generator() {
             </div>
           </div>
           <p className="text-gray-400 text-xs mb-4">
-            Click any avatar to load it and apply logos or make edits without generating a new one
+            {t('youridentities.description')}
           </p>
           <div className="max-h-[400px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-gray-900">
             <div className="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2">
