@@ -365,3 +365,7 @@
 - [x] CRITICAL: Fix "Failed to parse URL" error in editAvatarWithImagen call
 - [x] Verify correct parameter order for editAvatarWithImagen function
 - [ ] Test ZEPE shirt color change after fix
+- [x] Replace Imagen 3 with Gemini Experimental model to avoid quota limitations
+- [x] Update imagenGeneration.ts to use gemini-experimental model
+- [ ] Test Gemini Experimental generation with various archetypes
+- [ ] Verify fallback system still works correctly
