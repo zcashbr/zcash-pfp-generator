@@ -521,7 +521,8 @@ export const appRouter = router({
             const shirtColorName = shirtColorMap[input.shirtColor] || input.shirtColor;
             const shirtChangePrompt = `Change the t-shirt color to ${shirtColorName}. CRITICAL: Keep the character's face, head, expression, and all facial features EXACTLY as shown in the reference image. Only modify the t-shirt color. Do NOT regenerate or redraw the character.`;
             
-            imageUrl = await editAvatarWithImagen(zepeBaseImage, shirtChangePrompt);
+            // Correct parameter order: prompt first, then referenceImageUrl
+            imageUrl = await editAvatarWithImagen(shirtChangePrompt, zepeBaseImage);
             styleRef = zepeBaseImage;
           }
         } else {

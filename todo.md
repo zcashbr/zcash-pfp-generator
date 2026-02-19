@@ -360,3 +360,8 @@
 - [x] Apply AI edit to change ONLY the shirt color (preserve face 100%)
 - [ ] Test ZEPE with different shirt colors (black, white, gray, navy, zcash yellow, green)
 - [ ] Verify face remains identical across all shirt color variations
+
+## ZEPE Shirt Color Bug Fix
+- [x] CRITICAL: Fix "Failed to parse URL" error in editAvatarWithImagen call
+- [x] Verify correct parameter order for editAvatarWithImagen function
+- [ ] Test ZEPE shirt color change after fix
