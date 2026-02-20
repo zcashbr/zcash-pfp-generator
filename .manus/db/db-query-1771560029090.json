@@ -1,0 +1,76 @@
+{
+  "query": "\n-- Contar total de avatares gerados\nSELECT COUNT(*) as total_avatars FROM avatars;\n\n-- Ver detalhes dos últimos 20 avatares\nSELECT \n  id,\n  username,\n  style,\n  createdAt,\n  CASE \n    WHEN versionHistory IS NOT NULL AND versionHistory != '[]' \n    THEN JSON_LENGTH(versionHistory)\n    ELSE 0 \n  END as num_edits\nFROM avatars \nORDER BY createdAt DESC \nLIMIT 20;\n",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway04.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2vzTDsfUBuj8BGH.root --database hVfx5jJpHpsbbdxYXBTkjQ --execute \n-- Contar total de avatares gerados\nSELECT COUNT(*) as total_avatars FROM avatars;\n\n-- Ver detalhes dos últimos 20 avatares\nSELECT \n  id,\n  username,\n  style,\n  createdAt,\n  CASE \n    WHEN versionHistory IS NOT NULL AND versionHistory != '[]' \n    THEN JSON_LENGTH(versionHistory)\n    ELSE 0 \n  END as num_edits\nFROM avatars \nORDER BY createdAt DESC \nLIMIT 20;\n",
+  "rows": [
+    {
+      "total_avatars": "589"
+    },
+    {
+      "total_avatars": "id\tusername\tstyle\tcreatedAt\tnum_edits"
+    },
+    {
+      "total_avatars": "1530127\tadd a hair\tcyberpunk\t2026-02-20 03:56:27\t3"
+    },
+    {
+      "total_avatars": "1530125\tNULL\tmaxi\t2026-02-20 03:56:05\t5"
+    },
+    {
+      "total_avatars": "1530124\tNULL\tmaxi\t2026-02-20 03:55:15\t0"
+    },
+    {
+      "total_avatars": "1530123\tNULL\tmaxi\t2026-02-20 03:54:18\t0"
+    },
+    {
+      "total_avatars": "1530122\tNULL\tmaxi\t2026-02-20 03:53:43\t0"
+    },
+    {
+      "total_avatars": "1530121\tNULL\tmaxi\t2026-02-20 03:53:16\t0"
+    },
+    {
+      "total_avatars": "1530120\tNULL\tmaxi\t2026-02-20 03:52:57\t0"
+    },
+    {
+      "total_avatars": "1530119\tNULL\tmaxi\t2026-02-20 03:52:33\t0"
+    },
+    {
+      "total_avatars": "1530115\tNULL\tmaxi\t2026-02-20 03:51:03\t0"
+    },
+    {
+      "total_avatars": "1530114\tNULL\tmaxi\t2026-02-20 03:50:32\t0"
+    },
+    {
+      "total_avatars": "1530113\tNULL\tmaxi\t2026-02-20 03:50:10\t0"
+    },
+    {
+      "total_avatars": "1530112\tNULL\tcyberpunk\t2026-02-20 03:49:39\t1"
+    },
+    {
+      "total_avatars": "1530111\tNULL\tzepe\t2026-02-20 03:49:12\t0"
+    },
+    {
+      "total_avatars": "1530110\tNULL\tmaxi\t2026-02-20 03:48:39\t0"
+    },
+    {
+      "total_avatars": "1530109\tNULL\tcyberpunk\t2026-02-20 03:44:25\t1"
+    },
+    {
+      "total_avatars": "1530108\tNULL\tcyberpunk\t2026-02-20 03:41:43\t0"
+    },
+    {
+      "total_avatars": "1530107\tNULL\tcyberpunk\t2026-02-20 03:41:31\t0"
+    },
+    {
+      "total_avatars": "1530106\tNULL\tcyberpunk\t2026-02-20 03:40:59\t0"
+    },
+    {
+      "total_avatars": "1530105\tNULL\tcyberpunk\t2026-02-20 03:40:26\t0"
+    },
+    {
+      "total_avatars": "1530104\tNULL\tcyberpunk\t2026-02-20 03:35:52\t0"
+    }
+  ],
+  "messages": [],
+  "stdout": "total_avatars\n589\nid\tusername\tstyle\tcreatedAt\tnum_edits\n1530127\tadd a hair\tcyberpunk\t2026-02-20 03:56:27\t3\n1530125\tNULL\tmaxi\t2026-02-20 03:56:05\t5\n1530124\tNULL\tmaxi\t2026-02-20 03:55:15\t0\n1530123\tNULL\tmaxi\t2026-02-20 03:54:18\t0\n1530122\tNULL\tmaxi\t2026-02-20 03:53:43\t0\n1530121\tNULL\tmaxi\t2026-02-20 03:53:16\t0\n1530120\tNULL\tmaxi\t2026-02-20 03:52:57\t0\n1530119\tNULL\tmaxi\t2026-02-20 03:52:33\t0\n1530115\tNULL\tmaxi\t2026-02-20 03:51:03\t0\n1530114\tNULL\tmaxi\t2026-02-20 03:50:32\t0\n1530113\tNULL\tmaxi\t2026-02-20 03:50:10\t0\n1530112\tNULL\tcyberpunk\t2026-02-20 03:49:39\t1\n1530111\tNULL\tzepe\t2026-02-20 03:49:12\t0\n1530110\tNULL\tmaxi\t2026-02-20 03:48:39\t0\n1530109\tNULL\tcyberpunk\t2026-02-20 03:44:25\t1\n1530108\tNULL\tcyberpunk\t2026-02-20 03:41:43\t0\n1530107\tNULL\tcyberpunk\t2026-02-20 03:41:31\t0\n1530106\tNULL\tcyberpunk\t2026-02-20 03:40:59\t0\n1530105\tNULL\tcyberpunk\t2026-02-20 03:40:26\t0\n1530104\tNULL\tcyberpunk\t2026-02-20 03:35:52\t0\n",
+  "stderr": "",
+  "execution_time_ms": 69
+}
