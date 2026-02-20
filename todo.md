@@ -353,3 +353,22 @@
 - [x] Add Zcash logo reference image to edit prompts
 - [x] Enhance prompt with detailed Zcash logo description (yellow Z in circle)
 - [ ] Test edits requesting Zcash logo on hats/clothing
+- [ ] Test avatar generation with Grok image model
+- [ ] Test avatar generation with Gemini image model  
+- [ ] Compare quality, cost, and speed between Grok and Gemini
+- [ ] Document findings and recommend best model for production
+
+## Gemini 3 Pro Image Preview Migration
+
+- [x] Install google-genai package
+- [x] Add GOOGLE_SERVICE_ACCOUNT_JSON environment variable  
+- [x] Create server/lib/imagen-generation.ts module
+- [x] Implement generateImageImagen() function
+- [x] Implement editImageImagen() function
+- [ ] Update server/routers/avatar.ts to use Imagen
+- [ ] Test avatar generation with all options
+- [ ] Test avatar editing
+- [ ] Test UNDO functionality
+- [ ] Verify ZEPE mascot logic works
+- [ ] Test multi-language support
+- [ ] Create checkpoint with migration complete
