@@ -325,3 +325,8 @@
 - [ ] Apply translations to TERMINAL ALIAS section
 - [ ] Apply translations to all buttons (GENERATE, EDIT, DELETE, etc.)
 - [ ] Test all translations in PT and ES
+- [x] Implement undo feature for avatar edits to save credits
+- [x] Add version history tracking to database schema
+- [x] Backend: save edit history and create undo endpoint
+- [x] Frontend: add undo button to restore previous avatar version
+- [ ] Test undo functionality with multiple edits

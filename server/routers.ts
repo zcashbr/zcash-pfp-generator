@@ -12,6 +12,7 @@ import {
   getSessionAvatars,
   getTotalAvatarCount,
   deleteAvatarById,
+  getParentAvatar,
 } from "./db";
 import crypto from "crypto";
 import { compositeZcashBadge, getAvailableBrandmarks } from "./logoComposite";
@@ -434,6 +435,7 @@ const generateAvatarInput = z.object({
 const editAvatarInput = z.object({
   sessionId: z.string().min(1),
   sourceAvatarUrl: z.string().url(),
+  sourceAvatarId: z.number().int().optional(),
   editDescription: z.string().min(1).max(500),
   username: z.string().optional().default(""),
   style: z.string().optional().default("cyberpunk"),
@@ -612,6 +614,8 @@ export const appRouter = router({
           referenceUrl: input.sourceAvatarUrl,
           imageUrl: imageUrl,
           avatarHash,
+          parentAvatarId: input.sourceAvatarId || null,
+          editDescription: input.editDescription,
         });
 
         const generationCount = await getSessionGenerationCount(
@@ -657,6 +661,21 @@ export const appRouter = router({
     brandmarks: publicProcedure.query(() => {
       return getAvailableBrandmarks();
     }),
+
+    /**
+     * Undo edit - restore previous avatar version without generating new image
+     */
+    undo: publicProcedure
+      .input(z.object({
+        avatarId: z.number().int(),
+      }))
+      .mutation(async ({ input }) => {
+        const parent = await getParentAvatar(input.avatarId);
+        if (!parent) {
+          throw new Error("No parent avatar found - cannot undo");
+        }
+        return parent;
+      }),
 
     /**
      * Get the generation count for a session

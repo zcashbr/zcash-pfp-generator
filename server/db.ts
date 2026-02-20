@@ -121,6 +121,30 @@ export async function getSessionGenerationCount(sessionId: string): Promise<numb
 }
 
 /**
+ * Get parent avatar for undo functionality
+ */
+export async function getParentAvatar(avatarId: number): Promise<Avatar | null> {
+  const db = await getDb();
+  if (!db) return null;
+
+  const [avatar] = await db
+    .select()
+    .from(avatars)
+    .where(eq(avatars.id, avatarId))
+    .limit(1);
+
+  if (!avatar || !avatar.parentAvatarId) return null;
+
+  const [parent] = await db
+    .select()
+    .from(avatars)
+    .where(eq(avatars.id, avatar.parentAvatarId))
+    .limit(1);
+
+  return parent || null;
+}
+
+/**
  * Check if an avatar with the given hash already exists
  */
 export async function avatarHashExists(hash: string): Promise<boolean> {

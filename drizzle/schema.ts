@@ -58,6 +58,10 @@ export const avatars = mysqlTable("avatars", {
   logoOffsetY: int("logoOffsetY").default(0),
   /** Logo scale multiplier (percentage, 50 to 200, default 100) */
   logoScale: int("logoScale").default(100),
+  /** Parent avatar ID - if this avatar is an edit, points to the previous version */
+  parentAvatarId: int("parentAvatarId"),
+  /** Edit description - what was changed from parent version */
+  editDescription: text("editDescription"),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 }, (table) => ({
   // Index on sessionId for fast gallery queries by session

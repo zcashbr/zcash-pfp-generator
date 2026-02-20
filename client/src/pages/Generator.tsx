@@ -57,6 +57,7 @@ export default function Generator() {
     username: string;
     style: string;
     faceDirection?: "left" | "center" | "right";
+    avatarId?: number;
   } | null>(null);
 
   // Get session info (generation count)
@@ -128,6 +129,7 @@ export default function Generator() {
         username: data.avatar.username || "anon",
         style: data.avatar.style,
         faceDirection: data.avatar.faceDirection as "left" | "center" | "right" | undefined,
+        avatarId: data.avatar.id,
       });
       setEditDescription("");
       setSelectedLogoVariant(null);
@@ -149,6 +151,7 @@ export default function Generator() {
         username: data.avatar.username || "anon",
         style: data.avatar.style,
         faceDirection: data.avatar.faceDirection as "left" | "center" | "right" | undefined,
+        avatarId: data.avatar.id,
       });
       setEditDescription("");
       setSelectedLogoVariant(null);
@@ -158,6 +161,25 @@ export default function Generator() {
     onError: (error) => {
       console.error("Edit error:", error);
       toast.error("Error editing avatar. Please try again.");
+    },
+  });
+
+  // Undo mutation (restore previous avatar version)
+  const undoMutation = trpc.avatar.undo.useMutation({
+    onSuccess: (parent) => {
+      setCurrentPFP({
+        imageUrl: parent.imageUrl,
+        baseImageUrl: parent.imageUrl,
+        username: parent.username || "anon",
+        style: parent.style,
+        faceDirection: parent.faceDirection as "left" | "center" | "right" | undefined,
+      });
+      sessionInfo.refetch();
+      toast.success("Undo successful! Restored previous version.");
+    },
+    onError: (error) => {
+      console.error("Undo error:", error);
+      toast.error("Cannot undo - no previous version found.");
     },
   });
 
@@ -202,6 +224,7 @@ export default function Generator() {
     editMutation.mutate({
       sessionId,
       sourceAvatarUrl: currentPFP.imageUrl,
+      sourceAvatarId: currentPFP.avatarId,
       editDescription: editDescription.trim(),
       username: username || undefined,
       style: physiognomy.style,
@@ -678,24 +701,39 @@ export default function Generator() {
                   </p>
                 </div>
 
-                {/* Edit button */}
-                <button
-                  onClick={editPFP}
-                  disabled={loading || !editDescription.trim()}
-                  className="bg-[#111] border-2 border-yellow-400 text-yellow-400 font-black py-3 px-6 rounded-xl hover:bg-yellow-400/10 disabled:opacity-40 disabled:cursor-not-allowed transition-all text-sm tracking-wider flex items-center justify-center gap-2 whitespace-nowrap"
-                >
-                  {isEditing ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>{editSteps[stepIndex]}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Pencil className="w-4 h-4" />
-                      <span>{t('buttons.edit')}</span>
-                    </>
+                {/* Edit and Undo buttons */}
+                <div className="flex gap-2">
+                  <button
+                    onClick={editPFP}
+                    disabled={loading || !editDescription.trim()}
+                    className="bg-[#111] border-2 border-yellow-400 text-yellow-400 font-black py-3 px-6 rounded-xl hover:bg-yellow-400/10 disabled:opacity-40 disabled:cursor-not-allowed transition-all text-sm tracking-wider flex items-center justify-center gap-2 whitespace-nowrap"
+                  >
+                    {isEditing ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>{editSteps[stepIndex]}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Pencil className="w-4 h-4" />
+                        <span>{t('buttons.edit')}</span>
+                      </>
+                    )}
+                  </button>
+                  {currentPFP.avatarId && (
+                    <button
+                      onClick={() => undoMutation.mutate({ avatarId: currentPFP.avatarId! })}
+                      disabled={loading}
+                      className="bg-[#111] border-2 border-gray-600 text-gray-400 font-black py-3 px-4 rounded-xl hover:bg-gray-600/10 disabled:opacity-40 disabled:cursor-not-allowed transition-all text-sm tracking-wider flex items-center justify-center gap-2"
+                      title="Undo last edit"
+                    >
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
+                      </svg>
+                      <span>Undo</span>
+                    </button>
                   )}
-                </button>
+                </div>
               </div>
             ) : (
               <div className="text-center py-3">

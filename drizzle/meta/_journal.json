@@ -43,6 +43,13 @@
       "when": 1771286037418,
       "tag": "0005_first_cammi",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1771553710521,
+      "tag": "0006_sleepy_lucky_pierre",
+      "breakpoints": true
     }
   ]
 }
