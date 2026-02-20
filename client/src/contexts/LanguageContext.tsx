@@ -107,9 +107,11 @@ const translations = {
     // Buttons
     'buttons.generate': 'GENERATE NEW IDENTITY',
     'buttons.edit': 'EDIT AVATAR',
+    'buttons.undo': 'UNDO',
     'buttons.download': 'DOWNLOAD PNG',
     'button.generate': 'GENERATE NEW IDENTITY',
     'button.edit': 'EDIT AVATAR',
+    'button.undo': 'UNDO',
     'button.delete': 'Delete',
     'button.deleteselected': 'Delete Selected',
     
@@ -239,9 +241,11 @@ const translations = {
     // Buttons
     'buttons.generate': 'GERAR NOVA IDENTIDADE',
     'buttons.edit': 'EDITAR AVATAR',
+    'buttons.undo': 'DESFAZER',
     'buttons.download': 'BAIXAR PNG',
     'button.generate': 'GERAR NOVA IDENTIDADE',
     'button.edit': 'EDITAR AVATAR',
+    'button.undo': 'DESFAZER',
     'button.delete': 'Deletar',
     'button.deleteselected': 'Deletar Selecionados',
     
@@ -371,9 +375,11 @@ const translations = {
     // Buttons
     'buttons.generate': 'GENERAR NUEVA IDENTIDAD',
     'buttons.edit': 'EDITAR AVATAR',
+    'buttons.undo': 'DESHACER',
     'buttons.download': 'DESCARGAR PNG',
     'button.generate': 'GENERAR NUEVA IDENTIDAD',
     'button.edit': 'EDITAR AVATAR',
+    'button.undo': 'DESHACER',
     'button.delete': 'Eliminar',
     'button.deleteselected': 'Eliminar Seleccionados',
     

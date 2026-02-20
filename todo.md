@@ -338,3 +338,5 @@
 - [x] Update undo endpoint to pop from history and restore previous imageUrl
 - [x] Remove parentAvatarId and editDescription fields (no longer needed)
 - [ ] Test that edit + undo only creates 1 avatar record per generation
+- [x] Add visual highlight to UNDO button with distinctive border
+- [x] Translate UNDO button text to PT/ES/EN

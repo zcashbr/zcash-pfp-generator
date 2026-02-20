@@ -729,13 +729,13 @@ export default function Generator() {
                     <button
                       onClick={() => undoMutation.mutate({ avatarId: currentPFP.avatarId! })}
                       disabled={loading}
-                      className="bg-[#111] border-2 border-gray-600 text-gray-400 font-black py-3 px-4 rounded-xl hover:bg-gray-600/10 disabled:opacity-40 disabled:cursor-not-allowed transition-all text-sm tracking-wider flex items-center justify-center gap-2"
-                      title="Undo last edit"
+                      className="bg-[#111] border-2 border-yellow-400 text-yellow-400 font-black py-3 px-4 rounded-xl hover:bg-yellow-400/10 hover:border-yellow-300 disabled:opacity-40 disabled:cursor-not-allowed transition-all text-sm tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-yellow-400/20"
+                      title="Undo last edit - Save credits!"
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
                       </svg>
-                      <span>Undo</span>
+                      <span>{t('buttons.undo')}</span>
                     </button>
                   )}
                 </div>
