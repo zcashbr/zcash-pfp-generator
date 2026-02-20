@@ -361,6 +361,16 @@ EXECUTION GUIDELINES (SURGICAL PRECISION):
   • Interpret in the most straightforward way that preserves character identity
   • When in doubt, make minimal changes and preserve maximum detail
 
+→ ZCASH LOGO/SYMBOL REQUESTS:
+  • If the modification mentions "Zcash logo", "Zcash symbol", "Z symbol", or "Zcash icon"
+  • The Zcash logo is SPECIFICALLY: A bold yellow/gold letter "Z" inside a yellow/gold circle
+  • The "Z" is stylized, angular, and geometric - NOT a generic letter Z
+  • The official Zcash logo colors are: Golden yellow (#F4B728) for both the Z and circle
+  • Common placements: on hats/caps, as patches on clothing, on accessories
+  • NEVER use generic "Z" letters, Bitcoin symbols, Ethereum symbols, or made-up crypto logos
+  • NEVER use blue, green, or other colors - Zcash is ALWAYS golden yellow
+  • If unsure, refer to the Zcash branding: bold yellow Z in yellow circle, clean and simple
+
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ABSOLUTE PROHIBITIONS:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -373,6 +383,8 @@ ABSOLUTE PROHIBITIONS:
 ✗ DO NOT modify elements not mentioned in the modification request
 ✗ DO NOT change the framing, zoom level, or composition
 ✗ DO NOT alter the character's core identity or face structure
+✗ DO NOT use incorrect crypto logos - if Zcash is mentioned, use ONLY the yellow Z in yellow circle
+✗ DO NOT use Bitcoin, Ethereum, or other cryptocurrency symbols when Zcash is requested
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 

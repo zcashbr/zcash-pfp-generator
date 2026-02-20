@@ -349,3 +349,7 @@
 - [x] Audit backend for unnecessary operations
 - [x] Audit frontend for performance bottlenecks
 - [x] Clean up unused files and assets
+- [x] Strengthen Zcash logo recognition in Gemini 2.5 Flash
+- [x] Add Zcash logo reference image to edit prompts
+- [x] Enhance prompt with detailed Zcash logo description (yellow Z in circle)
+- [ ] Test edits requesting Zcash logo on hats/clothing
