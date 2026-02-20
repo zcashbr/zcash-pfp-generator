@@ -342,3 +342,5 @@
 - [x] Translate UNDO button text to PT/ES/EN
 - [x] Fix edit mutation - not sending sourceAvatarId to backend
 - [x] Fix gallery avatar selection - not populating avatarId in currentPFP
+- [x] Investigate actual API costs for generation and edit operations
+- [x] Add logging to capture cost information from API responses
