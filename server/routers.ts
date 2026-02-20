@@ -12,7 +12,8 @@ import {
   getSessionAvatars,
   getTotalAvatarCount,
   deleteAvatarById,
-  getParentAvatar,
+  updateAvatarWithHistory,
+  undoAvatarEdit,
 } from "./db";
 import crypto from "crypto";
 import { compositeZcashBadge, getAvailableBrandmarks } from "./logoComposite";
@@ -561,13 +562,16 @@ export const appRouter = router({
       }),
 
     /**
-     * EDIT an existing avatar - applies modifications to the SAME avatar
-     * without changing its identity. Uses the current avatar image as the
-     * reference so the AI only makes the requested changes.
+     * EDIT an existing avatar - updates the SAME avatar record with new image
+     * and stores previous version in history for undo functionality.
      */
     edit: publicProcedure
       .input(editAvatarInput)
       .mutation(async ({ input }) => {
+        if (!input.sourceAvatarId) {
+          throw new Error("Avatar ID is required for editing");
+        }
+
         const editPrompt = buildEditPrompt(input.editDescription);
 
         // Edit using Manus API
@@ -581,49 +585,25 @@ export const appRouter = router({
             },
           ],
         });
-        const imageUrl = result.url;
+        const newImageUrl = result.url;
         console.log("[Edit] ✅ Manus API succeeded");
 
-        if (!imageUrl) {
+        if (!newImageUrl) {
           throw new Error("Image editing failed - no URL returned");
         }
 
-        // No logo composite during edit - the user will choose their logo later
-        const avatarHash = crypto
-          .createHash("sha256")
-          .update(
-            JSON.stringify({
-              sourceUrl: input.sourceAvatarUrl,
-              edit: input.editDescription,
-              timestamp: Date.now(),
-              random: crypto.randomBytes(16).toString("hex"),
-            })
-          )
-          .digest("hex");
-
-        const saved = await saveAvatar({
-          sessionId: input.sessionId,
-          username: input.username || null,
-          style: input.style || "cyberpunk",
-          hair: "short",
-          beard: "none",
-          skinTone: "medium",
-          glasses: 0,
-          logo: input.logo || "Core",
-          customPrompt: `[EDIT] ${input.editDescription}`,
-          referenceUrl: input.sourceAvatarUrl,
-          imageUrl: imageUrl,
-          avatarHash,
-          parentAvatarId: input.sourceAvatarId || null,
-          editDescription: input.editDescription,
-        });
+        // Update avatar with new image and save old one to history
+        const updated = await updateAvatarWithHistory(
+          input.sourceAvatarId,
+          newImageUrl
+        );
 
         const generationCount = await getSessionGenerationCount(
           input.sessionId
         );
 
         return {
-          avatar: saved,
+          avatar: updated,
           generationCount,
           canUseCustomPrompt: generationCount >= 1,
         };
@@ -663,18 +643,15 @@ export const appRouter = router({
     }),
 
     /**
-     * Undo edit - restore previous avatar version without generating new image
+     * Undo edit - restore previous imageUrl from version history
      */
     undo: publicProcedure
       .input(z.object({
         avatarId: z.number().int(),
       }))
       .mutation(async ({ input }) => {
-        const parent = await getParentAvatar(input.avatarId);
-        if (!parent) {
-          throw new Error("No parent avatar found - cannot undo");
-        }
-        return parent;
+        const updated = await undoAvatarEdit(input.avatarId);
+        return updated;
       }),
 
     /**

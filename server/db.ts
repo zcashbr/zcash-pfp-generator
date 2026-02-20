@@ -121,27 +121,92 @@ export async function getSessionGenerationCount(sessionId: string): Promise<numb
 }
 
 /**
- * Get parent avatar for undo functionality
+ * Update avatar's imageUrl and push old URL to version history
  */
-export async function getParentAvatar(avatarId: number): Promise<Avatar | null> {
+export async function updateAvatarWithHistory(
+  avatarId: number,
+  newImageUrl: string
+): Promise<Avatar> {
   const db = await getDb();
-  if (!db) return null;
+  if (!db) throw new Error("Database not available");
 
-  const [avatar] = await db
+  // Get current avatar
+  const [current] = await db
     .select()
     .from(avatars)
     .where(eq(avatars.id, avatarId))
     .limit(1);
 
-  if (!avatar || !avatar.parentAvatarId) return null;
+  if (!current) throw new Error("Avatar not found");
 
-  const [parent] = await db
+  // Parse existing history or create new array
+  const history: string[] = current.versionHistory
+    ? JSON.parse(current.versionHistory)
+    : [];
+
+  // Push current imageUrl to history
+  history.push(current.imageUrl);
+
+  // Update avatar with new imageUrl and updated history
+  await db
+    .update(avatars)
+    .set({
+      imageUrl: newImageUrl,
+      versionHistory: JSON.stringify(history),
+    })
+    .where(eq(avatars.id, avatarId));
+
+  // Return updated avatar
+  const [updated] = await db
     .select()
     .from(avatars)
-    .where(eq(avatars.id, avatar.parentAvatarId))
+    .where(eq(avatars.id, avatarId))
     .limit(1);
 
-  return parent || null;
+  return updated;
+}
+
+/**
+ * Undo last edit - restore previous imageUrl from version history
+ */
+export async function undoAvatarEdit(avatarId: number): Promise<Avatar> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  // Get current avatar
+  const [current] = await db
+    .select()
+    .from(avatars)
+    .where(eq(avatars.id, avatarId))
+    .limit(1);
+
+  if (!current) throw new Error("Avatar not found");
+  if (!current.versionHistory) throw new Error("No version history available");
+
+  // Parse history
+  const history: string[] = JSON.parse(current.versionHistory);
+  if (history.length === 0) throw new Error("No previous version to restore");
+
+  // Pop last URL from history
+  const previousUrl = history.pop()!;
+
+  // Update avatar with previous URL and updated history
+  await db
+    .update(avatars)
+    .set({
+      imageUrl: previousUrl,
+      versionHistory: JSON.stringify(history),
+    })
+    .where(eq(avatars.id, avatarId));
+
+  // Return updated avatar
+  const [updated] = await db
+    .select()
+    .from(avatars)
+    .where(eq(avatars.id, avatarId))
+    .limit(1);
+
+  return updated;
 }
 
 /**

@@ -58,7 +58,7 @@ export default function Generator() {
     style: string;
     faceDirection?: "left" | "center" | "right";
     avatarId?: number;
-    parentAvatarId?: number | null;
+    hasHistory?: boolean; // Whether this avatar has version history for undo
   } | null>(null);
 
   // Get session info (generation count)
@@ -131,7 +131,7 @@ export default function Generator() {
         style: data.avatar.style,
         faceDirection: data.avatar.faceDirection as "left" | "center" | "right" | undefined,
         avatarId: data.avatar.id,
-        parentAvatarId: data.avatar.parentAvatarId,
+        hasHistory: false, // New avatar has no history yet
       });
       setEditDescription("");
       setSelectedLogoVariant(null);
@@ -147,15 +147,15 @@ export default function Generator() {
   // Edit mutation (modifies the EXISTING avatar)
   const editMutation = trpc.avatar.edit.useMutation({
     onSuccess: (data) => {
-      setCurrentPFP((prev) => ({
+      setCurrentPFP({
         imageUrl: data.avatar.imageUrl,
         baseImageUrl: data.avatar.imageUrl,
         username: data.avatar.username || "anon",
         style: data.avatar.style,
         faceDirection: data.avatar.faceDirection as "left" | "center" | "right" | undefined,
         avatarId: data.avatar.id,
-        parentAvatarId: data.avatar.parentAvatarId,
-      }));
+        hasHistory: !!data.avatar.versionHistory && JSON.parse(data.avatar.versionHistory).length > 0,
+      });
       setEditDescription("");
       setSelectedLogoVariant(null);
       sessionInfo.refetch();
@@ -167,17 +167,17 @@ export default function Generator() {
     },
   });
 
-  // Undo mutation (restore previous avatar version)
+  // Undo mutation (restore previous avatar version from history)
   const undoMutation = trpc.avatar.undo.useMutation({
-    onSuccess: (parent) => {
+    onSuccess: (updated) => {
       setCurrentPFP({
-        imageUrl: parent.imageUrl,
-        baseImageUrl: parent.imageUrl,
-        username: parent.username || "anon",
-        style: parent.style,
-        faceDirection: parent.faceDirection as "left" | "center" | "right" | undefined,
-        avatarId: parent.id,
-        parentAvatarId: parent.parentAvatarId,
+        imageUrl: updated.imageUrl,
+        baseImageUrl: updated.imageUrl,
+        username: updated.username || "anon",
+        style: updated.style,
+        faceDirection: updated.faceDirection as "left" | "center" | "right" | undefined,
+        avatarId: updated.id,
+        hasHistory: !!updated.versionHistory && JSON.parse(updated.versionHistory).length > 0,
       });
       sessionInfo.refetch();
       toast.success("Undo successful! Restored previous version.");
@@ -725,7 +725,7 @@ export default function Generator() {
                       </>
                     )}
                   </button>
-                  {currentPFP.parentAvatarId && (
+                  {currentPFP.hasHistory && (
                     <button
                       onClick={() => undoMutation.mutate({ avatarId: currentPFP.avatarId! })}
                       disabled={loading}

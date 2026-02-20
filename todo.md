@@ -332,3 +332,9 @@
 - [ ] Test undo functionality with multiple edits
 - [ ] Fix undo feature - should only restore UI state, not create new avatar records
 - [x] Fix undo button - should only show when current avatar is an edited version (has parentAvatarId)
+- [x] Refactor edit system - update same avatar record instead of creating new ones
+- [x] Add versionHistory JSON field to store previous image URLs
+- [x] Update edit endpoint to push current imageUrl to history before updating
+- [x] Update undo endpoint to pop from history and restore previous imageUrl
+- [x] Remove parentAvatarId and editDescription fields (no longer needed)
+- [ ] Test that edit + undo only creates 1 avatar record per generation
