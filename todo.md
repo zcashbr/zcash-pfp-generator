@@ -330,3 +330,5 @@
 - [x] Backend: save edit history and create undo endpoint
 - [x] Frontend: add undo button to restore previous avatar version
 - [ ] Test undo functionality with multiple edits
+- [ ] Fix undo feature - should only restore UI state, not create new avatar records
+- [x] Fix undo button - should only show when current avatar is an edited version (has parentAvatarId)

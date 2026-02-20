@@ -58,6 +58,7 @@ export default function Generator() {
     style: string;
     faceDirection?: "left" | "center" | "right";
     avatarId?: number;
+    parentAvatarId?: number | null;
   } | null>(null);
 
   // Get session info (generation count)
@@ -130,6 +131,7 @@ export default function Generator() {
         style: data.avatar.style,
         faceDirection: data.avatar.faceDirection as "left" | "center" | "right" | undefined,
         avatarId: data.avatar.id,
+        parentAvatarId: data.avatar.parentAvatarId,
       });
       setEditDescription("");
       setSelectedLogoVariant(null);
@@ -145,14 +147,15 @@ export default function Generator() {
   // Edit mutation (modifies the EXISTING avatar)
   const editMutation = trpc.avatar.edit.useMutation({
     onSuccess: (data) => {
-      setCurrentPFP({
+      setCurrentPFP((prev) => ({
         imageUrl: data.avatar.imageUrl,
         baseImageUrl: data.avatar.imageUrl,
         username: data.avatar.username || "anon",
         style: data.avatar.style,
         faceDirection: data.avatar.faceDirection as "left" | "center" | "right" | undefined,
         avatarId: data.avatar.id,
-      });
+        parentAvatarId: data.avatar.parentAvatarId,
+      }));
       setEditDescription("");
       setSelectedLogoVariant(null);
       sessionInfo.refetch();
@@ -173,6 +176,8 @@ export default function Generator() {
         username: parent.username || "anon",
         style: parent.style,
         faceDirection: parent.faceDirection as "left" | "center" | "right" | undefined,
+        avatarId: parent.id,
+        parentAvatarId: parent.parentAvatarId,
       });
       sessionInfo.refetch();
       toast.success("Undo successful! Restored previous version.");
@@ -720,7 +725,7 @@ export default function Generator() {
                       </>
                     )}
                   </button>
-                  {currentPFP.avatarId && (
+                  {currentPFP.parentAvatarId && (
                     <button
                       onClick={() => undoMutation.mutate({ avatarId: currentPFP.avatarId! })}
                       disabled={loading}
