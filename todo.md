@@ -340,3 +340,5 @@
 - [ ] Test that edit + undo only creates 1 avatar record per generation
 - [x] Add visual highlight to UNDO button with distinctive border
 - [x] Translate UNDO button text to PT/ES/EN
+- [x] Fix edit mutation - not sending sourceAvatarId to backend
+- [x] Fix gallery avatar selection - not populating avatarId in currentPFP

@@ -226,6 +226,10 @@ export default function Generator() {
       toast.error("Please enter a modification description.");
       return;
     }
+    if (!currentPFP.avatarId) {
+      toast.error("No avatar selected. Please generate an avatar first.");
+      return;
+    }
     editMutation.mutate({
       sessionId,
       sourceAvatarUrl: currentPFP.imageUrl,
@@ -805,6 +809,8 @@ export default function Generator() {
                                 username: avatar.username || "anon",
                                 style: avatar.style,
                                 faceDirection: avatar.faceDirection as "left" | "center" | "right" | undefined,
+                                avatarId: avatar.id,
+                                hasHistory: !!avatar.versionHistory && JSON.parse(avatar.versionHistory).length > 0,
                               });
                               setSelectedLogoVariant(null);
                             }}
@@ -1192,6 +1198,8 @@ export default function Generator() {
                         username: avatar.username || "anon",
                         style: avatar.style,
                         faceDirection: avatar.faceDirection as "left" | "center" | "right" | undefined,
+                        avatarId: avatar.id,
+                        hasHistory: !!avatar.versionHistory && JSON.parse(avatar.versionHistory).length > 0,
                       });
                       setSelectedLogoVariant(null);
                       toast.success(`Loaded ${avatar.username || 'anon'}'s avatar!`);
