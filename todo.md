@@ -372,3 +372,9 @@
 - [ ] Verify ZEPE mascot logic works
 - [ ] Test multi-language support
 - [ ] Create checkpoint with migration complete
+
+## Archetype-Specific Backgrounds
+- [x] Update prompt generation to use archetype-specific backgrounds instead of fixed yellow circle
+- [x] Define background style for each archetype (Cypherpunk, Core Dev, Activist, Node Operator, Zcash Maxi, Zebra, Zepe)
+- [x] Test generation with new backgrounds for all archetypes
+- [x] Verify ZEPE and other logic remains intact

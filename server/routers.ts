@@ -37,12 +37,23 @@ const MALE_REFERENCE_IMAGES = [
 
 // The CORE style description that MUST remain constant across all generations.
 // The t-shirt is PLAIN BLACK with NO logos, badges, or symbols - the user will add their preferred logo later.
-// FIXED LAYOUT: Full black background + golden yellow circle behind head + black t-shirt. Same for male and female.
+// ARCHETYPE-SPECIFIC BACKGROUNDS: Each archetype has its own characteristic background style (cyberpunk, dev, activist, node, maxi, zebra, zepe).
+// Archetype-specific background descriptions
+const ARCHETYPE_BACKGROUNDS: Record<string, string> = {
+  cyberpunk: "The background is a DARK CYBERPUNK SCENE with neon purple and blue glowing circuit patterns, digital rain effects, and holographic elements. A glowing circular halo or tech ring behind the head in electric blue/purple tones.",
+  dev: "The background is a MINIMALIST DARK WORKSPACE with subtle code editor glow (dark gray/blue tones), floating code snippets or terminal windows in soft green monospace font. A subtle circular glow behind the head in muted teal/gray.",
+  activist: "The background is a BOLD STREET ART SCENE with graffiti-style patterns, protest posters, and urban textures in vibrant colors (red, orange, yellow). A spray-painted circular halo behind the head in bright yellow/orange.",
+  node: "The background is an INDUSTRIAL TECH ENVIRONMENT with server racks, cables, circuit boards, and hardware components in metallic gray and dark blue tones. A mechanical circular frame or tech ring behind the head in steel blue/gray.",
+  maxi: "The background is a CLEAN CORPORATE CRYPTO SCENE with geometric patterns, blockchain network nodes, and professional gradients in gold and dark blue. A polished golden circular halo behind the head.",
+  zebra: "The background is SOLID BLACK (#050505) with a large GOLDEN YELLOW (#F4B728) circle (halo/sun) centered behind the character's head, taking up about 50-60% of the image width. Simple and clean.",
+  zepe: "The background is SOLID BLACK (#050505) with a large GOLDEN YELLOW (#F4B728) circle (halo/sun) centered behind the character's head, taking up about 50-60% of the image width. This is the official ZEPE mascot standard background.",
+};
+
 const BASE_STYLE_PROMPT = `Bold line art comic book illustration style portrait. FIXED COMPOSITION LAYOUT that MUST be followed exactly:
 
-1. BACKGROUND: The ENTIRE image background is SOLID BLACK (#050505). Every single pixel outside the character and yellow circle must be pure black. NO white backgrounds, NO gray backgrounds, NO gradients. Fill the entire canvas with solid black before drawing anything else.
+1. BACKGROUND: {{ARCHETYPE_BACKGROUND}}
 
-2. YELLOW CIRCLE: A large GOLDEN YELLOW (#F4B728) circle (halo/sun) is centered behind the character's head, roughly in the upper-center of the image. The circle should be LARGE, taking up about 50-60% of the image width.
+2. BACKGROUND COLOR FILL: Ensure the ENTIRE canvas is filled - no white corners, no empty spaces, no default white background showing through.
 
 3. CHARACTER: TIGHT CLOSE-UP bust portrait showing the COMPLETE character from head to mid-chest. The character must be LARGE in the frame — head nearly touching the top of the image, shoulders extending to both sides. The character's face should be the dominant element. The chest/torso extends below the yellow circle into the black background area. The bottom of the image should cut off at mid-chest level. CRITICAL: Show the ENTIRE head, BOTH shoulders, and upper chest - DO NOT crop the character in half. DO NOT cut off the sides. DO NOT zoom out. DO NOT show the character small or far away.
 
@@ -258,20 +269,24 @@ The reference image shows the ONE AND ONLY correct appearance of ZEPE. This is N
     characterDescription = `CHARACTER DETAILS: The character is ${gender}. ${archetype}. ${physicalDetails}`;
   }
 
-  let prompt = `${BASE_STYLE_PROMPT}${faceDirectionPriority}
+  // Get archetype-specific background
+  const archetypeBackground = ARCHETYPE_BACKGROUNDS[filters.style] || ARCHETYPE_BACKGROUNDS.cyberpunk;
+  const promptWithBackground = BASE_STYLE_PROMPT.replace('{{ARCHETYPE_BACKGROUND}}', archetypeBackground);
+
+  let prompt = `${promptWithBackground}${faceDirectionPriority}
 ${characterDescription}
 
 T-SHIRT COLOR: The character wears a ${shirtColorPrompt} crew-neck t-shirt. ${shirtBlendNote}
 
 CRITICAL RULES - DO NOT VIOLATE:
 1. The t-shirt MUST be COMPLETELY PLAIN - NO logos, NO badges, NO symbols, NO patches, NO circles, NO text on the clothing. Just a clean solid ${shirtInfo.name.toLowerCase()} crew-neck t-shirt.
-2. The ENTIRE background MUST be solid black (#050505) with a golden yellow circle behind the head - NEVER add other elements. Every corner of the image must be black.
-3. The art style MUST be bold line art / comic book style with limited colors (black, golden yellow, skin tones, and the t-shirt color) - NEVER use 3D, photorealism, neon, or complex backgrounds.
+2. The background MUST match the archetype-specific style described above. Fill the ENTIRE canvas - no white corners or empty spaces.
+3. The art style MUST be bold line art / comic book style - NEVER use 3D rendering or photorealism.
 4. The character MUST wear a plain solid ${shirtInfo.name.toLowerCase()} crew-neck t-shirt - NOT a hoodie, NOT a jacket.
-5. Match the EXACT same art style and FIXED COMPOSITION as the reference image: solid black background, golden yellow circle behind head, character in t-shirt from chest up.
-6. This FIXED LAYOUT must be IDENTICAL for both male and female characters - same background, same circle position, same framing.
+5. Match the EXACT same art style and FIXED COMPOSITION as the reference image: archetype-specific background, character in t-shirt from chest up.
+6. The character framing and composition must be consistent for both male and female characters.
 7. FRAMING: The character MUST be shown in a TIGHT CLOSE-UP. The character must be LARGE, filling 70-80% of the image. Head near the top, shoulders wide. Do NOT zoom out or make the character small. Match the exact same zoom level and framing as the reference image.
-8. BACKGROUND ENFORCEMENT: ABSOLUTELY NO white, gray, or light-colored backgrounds. The ENTIRE canvas outside the yellow circle and character MUST be pure black (#050505). If you are uncertain, fill every pixel of the background with solid black. White backgrounds are STRICTLY FORBIDDEN.
+8. BACKGROUND ENFORCEMENT: The background MUST follow the archetype-specific description. Fill the ENTIRE canvas with the appropriate background elements. NO white corners, NO empty spaces, NO default white background showing through.
 9. FACE DIRECTION: The character's face MUST point in the direction specified above. The reference image is ONLY for art style — IGNORE the reference image's face pose/direction entirely.${filters.style === "zepe" ? "\n10. ZEPE CHARACTER CONSISTENCY: This is the ZEPE mascot character. The reference image defines the ONLY correct appearance. Copy it EXACTLY with ZERO variation in facial features, stripe patterns, or character design. This is NOT open to interpretation." : ""}
 
 Unique variation identifier: ${filters.uniqueSeed}`;
@@ -308,7 +323,7 @@ CRITICAL PRESERVATION RULES (ABSOLUTE REQUIREMENTS):
    • Preserve eye shape, nose shape, face shape, and all features NOT mentioned in the modification
 
 2. COMPOSITION PRESERVATION:
-   • FIXED LAYOUT: Solid black background (#050505), golden yellow circle (#F4B728) behind head
+   • BACKGROUND: Keep the EXACT same background style and elements as the reference image (whether it's cyberpunk neon, street art, industrial tech, corporate crypto, or simple black with yellow circle)
    • Character framing: From chest up, filling 70-80% of the image
    • Same head position, body angle, and camera distance as reference
 
@@ -376,7 +391,7 @@ ABSOLUTE PROHIBITIONS:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ✗ DO NOT regenerate the character from scratch
-✗ DO NOT change the background color or yellow circle
+✗ DO NOT change the background style or elements (preserve the archetype-specific background from the reference)
 ✗ DO NOT alter the art style or rendering technique
 ✗ DO NOT add logos to the t-shirt
 ✗ DO NOT remove or change companion animals unless explicitly requested
