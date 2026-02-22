@@ -935,40 +935,44 @@ export default function Generator() {
                       <label className="text-gray-400 text-[10px] uppercase tracking-wider font-semibold">Horizontal (X)</label>
                       <span className="text-yellow-400 text-[10px] font-mono">{logoOffsetX > 0 ? '+' : ''}{logoOffsetX}%</span>
                     </div>
-                    <input
-                      type="range"
-                      min="-50"
-                      max="50"
-                      value={logoOffsetX}
-                      onChange={(e) => {
-                        const newOffsetX = parseInt(e.target.value);
-                        setLogoOffsetX(newOffsetX);
-                        
-                        // Clear existing timer
-                        if (debounceTimerX.current) {
-                          clearTimeout(debounceTimerX.current);
-                        }
-                        
-                        // Set new timer - only apply after 400ms of no changes
-                        debounceTimerX.current = setTimeout(() => {
-                          if (currentPFP && selectedLogoVariant) {
-                            applyLogoMutation.mutate({
-                              avatarUrl: currentPFP.baseImageUrl,
-                              logoId: selectedLogoVariant,
-                              sessionId,
-                              faceDirection: currentPFP.faceDirection,
-                              offsetX: newOffsetX,
-                              offsetY: logoOffsetY,
-                              scale: logoScale,
-                            });
+                    <div className="relative">
+                      {/* Center guide line at 50% */}
+                      <div className="absolute left-1/2 top-0 bottom-0 w-[2px] bg-yellow-400/30 pointer-events-none" style={{ transform: 'translateX(-50%)' }} />
+                      <input
+                        type="range"
+                        min="-50"
+                        max="50"
+                        value={logoOffsetX}
+                        onChange={(e) => {
+                          const newOffsetX = parseInt(e.target.value);
+                          setLogoOffsetX(newOffsetX);
+                          
+                          // Clear existing timer
+                          if (debounceTimerX.current) {
+                            clearTimeout(debounceTimerX.current);
                           }
-                        }, 400);
-                      }}
-                      className="w-full h-1.5 bg-gray-800 rounded-lg appearance-none cursor-pointer"
-                      style={{
-                        background: `linear-gradient(to right, #F4B728 0%, #F4B728 ${((logoOffsetX + 50) / 100) * 100}%, #1a1a1a ${((logoOffsetX + 50) / 100) * 100}%, #1a1a1a 100%)`
-                      }}
-                    />
+                          
+                          // Set new timer - only apply after 400ms of no changes
+                          debounceTimerX.current = setTimeout(() => {
+                            if (currentPFP && selectedLogoVariant) {
+                              applyLogoMutation.mutate({
+                                avatarUrl: currentPFP.baseImageUrl,
+                                logoId: selectedLogoVariant,
+                                sessionId,
+                                faceDirection: currentPFP.faceDirection,
+                                offsetX: newOffsetX,
+                                offsetY: logoOffsetY,
+                                scale: logoScale,
+                              });
+                            }
+                          }, 400);
+                        }}
+                        className="w-full h-1.5 bg-gray-800 rounded-lg appearance-none cursor-pointer relative z-10"
+                        style={{
+                          background: `linear-gradient(to right, #F4B728 0%, #F4B728 ${((logoOffsetX + 50) / 100) * 100}%, #1a1a1a ${((logoOffsetX + 50) / 100) * 100}%, #1a1a1a 100%)`
+                        }}
+                      />
+                    </div>
                   </div>
 
                   {/* Y Position Slider */}
@@ -977,40 +981,44 @@ export default function Generator() {
                       <label className="text-gray-400 text-[10px] uppercase tracking-wider font-semibold">Vertical (Y)</label>
                       <span className="text-yellow-400 text-[10px] font-mono">{logoOffsetY > 0 ? '+' : ''}{logoOffsetY}%</span>
                     </div>
-                    <input
-                      type="range"
-                      min="-50"
-                      max="50"
-                      value={logoOffsetY}
-                      onChange={(e) => {
-                        const newOffsetY = parseInt(e.target.value);
-                        setLogoOffsetY(newOffsetY);
-                        
-                        // Clear existing timer
-                        if (debounceTimerY.current) {
-                          clearTimeout(debounceTimerY.current);
-                        }
-                        
-                        // Set new timer - only apply after 400ms of no changes
-                        debounceTimerY.current = setTimeout(() => {
-                          if (currentPFP && selectedLogoVariant) {
-                            applyLogoMutation.mutate({
-                              avatarUrl: currentPFP.baseImageUrl,
-                              logoId: selectedLogoVariant,
-                              sessionId,
-                              faceDirection: currentPFP.faceDirection,
-                              offsetX: logoOffsetX,
-                              offsetY: newOffsetY,
-                              scale: logoScale,
-                            });
+                    <div className="relative">
+                      {/* Center guide line at 50% */}
+                      <div className="absolute left-1/2 top-0 bottom-0 w-[2px] bg-yellow-400/30 pointer-events-none" style={{ transform: 'translateX(-50%)' }} />
+                      <input
+                        type="range"
+                        min="-50"
+                        max="50"
+                        value={logoOffsetY}
+                        onChange={(e) => {
+                          const newOffsetY = parseInt(e.target.value);
+                          setLogoOffsetY(newOffsetY);
+                          
+                          // Clear existing timer
+                          if (debounceTimerY.current) {
+                            clearTimeout(debounceTimerY.current);
                           }
-                        }, 400);
-                      }}
-                      className="w-full h-1.5 bg-gray-800 rounded-lg appearance-none cursor-pointer"
-                      style={{
-                        background: `linear-gradient(to right, #F4B728 0%, #F4B728 ${((logoOffsetY + 50) / 100) * 100}%, #1a1a1a ${((logoOffsetY + 50) / 100) * 100}%, #1a1a1a 100%)`
-                      }}
-                    />
+                          
+                          // Set new timer - only apply after 400ms of no changes
+                          debounceTimerY.current = setTimeout(() => {
+                            if (currentPFP && selectedLogoVariant) {
+                              applyLogoMutation.mutate({
+                                avatarUrl: currentPFP.baseImageUrl,
+                                logoId: selectedLogoVariant,
+                                sessionId,
+                                faceDirection: currentPFP.faceDirection,
+                                offsetX: logoOffsetX,
+                                offsetY: newOffsetY,
+                                scale: logoScale,
+                              });
+                            }
+                          }, 400);
+                        }}
+                        className="w-full h-1.5 bg-gray-800 rounded-lg appearance-none cursor-pointer relative z-10"
+                        style={{
+                          background: `linear-gradient(to right, #F4B728 0%, #F4B728 ${((logoOffsetY + 50) / 100) * 100}%, #1a1a1a ${((logoOffsetY + 50) / 100) * 100}%, #1a1a1a 100%)`
+                        }}
+                      />
+                    </div>
                   </div>
 
                   {/* Scale Slider */}

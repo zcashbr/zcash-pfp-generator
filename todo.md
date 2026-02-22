@@ -404,3 +404,9 @@
 - [x] Remove backgroundArchetype logic from backend routers.ts
 - [x] Remove editBackgroundArchetype state from frontend
 - [x] Test that text-only editing still works perfectly
+
+## Logo Position Center Guide Lines
+- [x] Add visual center marker (50%) to horizontal position slider
+- [x] Add visual center marker (50%) to vertical position slider
+- [x] Style guide lines to be subtle but visible
+- [x] Test that markers align correctly with center position
