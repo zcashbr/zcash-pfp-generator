@@ -385,3 +385,9 @@
 - [x] Update edit prompt to change background while preserving character
 - [x] Disable background change for Zebra and ZEPE archetypes
 - [x] Test background switching between different archetypes
+
+## Background Selector Layout Fix
+- [x] Fix text overlap in background selector buttons
+- [x] Improve spacing and grid layout for better readability
+- [x] Make labels and descriptions more concise
+- [x] Test responsive behavior on different screen sizes
