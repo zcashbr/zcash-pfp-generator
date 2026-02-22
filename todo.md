@@ -391,3 +391,9 @@
 - [x] Improve spacing and grid layout for better readability
 - [x] Make labels and descriptions more concise
 - [x] Test responsive behavior on different screen sizes
+
+## Simplify Background Selector Layout
+- [x] Remove large bordered container
+- [x] Make horizontal inline layout above textarea
+- [x] Use simple pill buttons side-by-side
+- [x] Keep minimal and clean design
