@@ -378,3 +378,10 @@
 - [x] Define background style for each archetype (Cypherpunk, Core Dev, Activist, Node Operator, Zcash Maxi, Zebra, Zepe)
 - [x] Test generation with new backgrounds for all archetypes
 - [x] Verify ZEPE and other logic remains intact
+
+## Background Change in Edit Mode
+- [x] Add background archetype selector to edit UI (Cypherpunk, Dev, Activist, Node, Maxi only)
+- [x] Update avatar.edit backend to accept new backgroundArchetype parameter
+- [x] Update edit prompt to change background while preserving character
+- [x] Disable background change for Zebra and ZEPE archetypes
+- [x] Test background switching between different archetypes

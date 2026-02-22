@@ -39,6 +39,7 @@ export default function Generator() {
 
   const [username, setUsername] = useState("");
   const [editDescription, setEditDescription] = useState("");
+  const [editBackgroundArchetype, setEditBackgroundArchetype] = useState<"cyberpunk" | "dev" | "activist" | "node" | "maxi" | null>(null);
   const [selectedLogoVariant, setSelectedLogoVariant] = useState<string | null>(null);
   const [logoOffsetX, setLogoOffsetX] = useState(0);
   const [logoOffsetY, setLogoOffsetY] = useState(0);
@@ -157,6 +158,7 @@ export default function Generator() {
         hasHistory: !!data.avatar.versionHistory && JSON.parse(data.avatar.versionHistory).length > 0,
       });
       setEditDescription("");
+      setEditBackgroundArchetype(null);
       setSelectedLogoVariant(null);
       sessionInfo.refetch();
       toast.success("Avatar edited! Choose a logo to apply.");
@@ -238,8 +240,9 @@ export default function Generator() {
       username: username || undefined,
       style: physiognomy.style,
       logo: "Core",
+      backgroundArchetype: editBackgroundArchetype || undefined,
     });
-  }, [sessionId, currentPFP, editDescription, username, physiognomy.style, editMutation]);
+  }, [sessionId, currentPFP, editDescription, editBackgroundArchetype, username, physiognomy.style, editMutation]);
 
   const generationSteps = [
     "Analyzing Biometric Parameters...",
@@ -691,6 +694,40 @@ export default function Generator() {
                     </p>
                   </div>
                 </div>
+
+                {/* Background Archetype Selector (only for non-zebra/zepe) */}
+                {currentPFP && physiognomy.style !== 'zebra' && physiognomy.style !== 'zepe' && (
+                  <div className="mb-4">
+                    <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold block mb-2">
+                      CHANGE BACKGROUND STYLE (OPTIONAL)
+                    </label>
+                    <div className="grid grid-cols-5 gap-2">
+                      {[
+                        { id: 'cyberpunk', label: 'Cypherpunk', desc: 'Neon cyberpunk' },
+                        { id: 'dev', label: 'Core Dev', desc: 'Code workspace' },
+                        { id: 'activist', label: 'Activist', desc: 'Street art' },
+                        { id: 'node', label: 'Node Op', desc: 'Industrial tech' },
+                        { id: 'maxi', label: 'Maxi', desc: 'Corporate crypto' },
+                      ].map((bg) => (
+                        <button
+                          key={bg.id}
+                          onClick={() => setEditBackgroundArchetype(editBackgroundArchetype === bg.id ? null : bg.id as "cyberpunk" | "dev" | "activist" | "node" | "maxi")}
+                          className={`p-2 rounded-lg text-left text-xs transition-all ${
+                            editBackgroundArchetype === bg.id
+                              ? 'bg-yellow-400 text-black ring-2 ring-yellow-300'
+                              : 'bg-[#1a1a1a] border border-gray-800 text-gray-300 hover:border-yellow-400/50'
+                          }`}
+                        >
+                          <div className="font-bold uppercase">{bg.label}</div>
+                          <div className="text-[10px] mt-0.5 opacity-70">{bg.desc}</div>
+                        </button>
+                      ))}
+                    </div>
+                    <p className="text-gray-500 text-[11px] mt-2 italic">
+                      {editBackgroundArchetype ? `Will change background to ${editBackgroundArchetype} style` : 'Keep current background'}
+                    </p>
+                  </div>
+                )}
 
                 {/* Edit input */}
                 <div className="flex-1">
