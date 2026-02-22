@@ -397,3 +397,10 @@
 - [x] Make horizontal inline layout above textarea
 - [x] Use simple pill buttons side-by-side
 - [x] Keep minimal and clean design
+
+## Remove Background Selector from Edit Mode
+- [x] Remove background selector UI from Generator.tsx
+- [x] Remove backgroundArchetype parameter from edit mutation
+- [x] Remove backgroundArchetype logic from backend routers.ts
+- [x] Remove editBackgroundArchetype state from frontend
+- [x] Test that text-only editing still works perfectly

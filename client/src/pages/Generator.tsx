@@ -39,7 +39,6 @@ export default function Generator() {
 
   const [username, setUsername] = useState("");
   const [editDescription, setEditDescription] = useState("");
-  const [editBackgroundArchetype, setEditBackgroundArchetype] = useState<"cyberpunk" | "dev" | "activist" | "node" | "maxi" | null>(null);
   const [selectedLogoVariant, setSelectedLogoVariant] = useState<string | null>(null);
   const [logoOffsetX, setLogoOffsetX] = useState(0);
   const [logoOffsetY, setLogoOffsetY] = useState(0);
@@ -158,7 +157,6 @@ export default function Generator() {
         hasHistory: !!data.avatar.versionHistory && JSON.parse(data.avatar.versionHistory).length > 0,
       });
       setEditDescription("");
-      setEditBackgroundArchetype(null);
       setSelectedLogoVariant(null);
       sessionInfo.refetch();
       toast.success("Avatar edited! Choose a logo to apply.");
@@ -240,9 +238,8 @@ export default function Generator() {
       username: username || undefined,
       style: physiognomy.style,
       logo: "Core",
-      backgroundArchetype: editBackgroundArchetype || undefined,
     });
-  }, [sessionId, currentPFP, editDescription, editBackgroundArchetype, username, physiognomy.style, editMutation]);
+  }, [sessionId, currentPFP, editDescription, username, physiognomy.style, editMutation]);
 
   const generationSteps = [
     "Analyzing Biometric Parameters...",
@@ -697,34 +694,6 @@ export default function Generator() {
 
                 {/* Edit input */}
                 <div className="flex-1">
-                  {/* Background selector - simple horizontal pills above textarea */}
-                  {currentPFP && physiognomy.style !== 'zebra' && physiognomy.style !== 'zepe' && (
-                    <div className="mb-2">
-                      <div className="flex flex-wrap gap-1.5 items-center">
-                        <span className="text-gray-500 text-[10px] uppercase tracking-wider font-semibold">BG:</span>
-                        {[
-                          { id: null, label: 'Current' },
-                          { id: 'cyberpunk', label: 'Cyber' },
-                          { id: 'dev', label: 'Dev' },
-                          { id: 'activist', label: 'Activist' },
-                          { id: 'node', label: 'Node' },
-                          { id: 'maxi', label: 'Maxi' },
-                        ].map((bg) => (
-                          <button
-                            key={bg.id || 'current'}
-                            onClick={() => setEditBackgroundArchetype(bg.id as "cyberpunk" | "dev" | "activist" | "node" | "maxi" | null)}
-                            className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase transition-all ${
-                              editBackgroundArchetype === bg.id
-                                ? 'bg-yellow-400 text-black'
-                                : 'bg-[#1a1a1a] border border-gray-700 text-gray-400 hover:border-yellow-400/50 hover:text-yellow-400'
-                            }`}
-                          >
-                            {bg.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
                   <label className="text-gray-300 text-xs uppercase tracking-wider font-semibold">
                     {t('editavatar.inputlabel')}
                   </label>

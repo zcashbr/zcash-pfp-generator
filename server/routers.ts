@@ -468,7 +468,6 @@ const editAvatarInput = z.object({
   username: z.string().optional().default(""),
   style: z.string().optional().default("cyberpunk"),
   logo: z.string().optional().default("Core"),
-  backgroundArchetype: z.enum(["cyberpunk", "dev", "activist", "node", "maxi"]).optional(),
 });
 
 // ========== ROUTER ==========
@@ -600,31 +599,8 @@ export const appRouter = router({
           throw new Error("Avatar ID is required for editing");
         }
 
-        // Build edit prompt with optional background change
-        let editPrompt: string;
-        if (input.backgroundArchetype) {
-          // User wants to change the background archetype
-          const backgroundDesc = ARCHETYPE_BACKGROUNDS[input.backgroundArchetype];
-          const backgroundChangeInstruction = `CRITICAL BACKGROUND CHANGE REQUEST:
-
-You MUST change the background to match this new style:
-${backgroundDesc}
-
-Preserve the character EXACTLY as shown in the reference image - same face, same features, same clothing, same pose. ONLY change the background elements and colors to match the new archetype style described above.
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-Additional modifications (if any):
-${input.editDescription}
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-REMEMBER: The character must remain IDENTICAL. Only the background changes to the new ${input.backgroundArchetype} style.`;
-          editPrompt = buildEditPrompt(backgroundChangeInstruction);
-        } else {
-          // Normal edit without background change
-          editPrompt = buildEditPrompt(input.editDescription);
-        }
+        // Build edit prompt
+        const editPrompt = buildEditPrompt(input.editDescription);
 
         // Edit using Manus API
         console.log("[Edit] Editing with Manus API...");
