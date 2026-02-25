@@ -358,20 +358,17 @@
 - [ ] Compare quality, cost, and speed between Grok and Gemini
 - [ ] Document findings and recommend best model for production
 
-## Gemini 3 Pro Image Preview Migration
+## Gemini 3 Pro Image Preview Migration (CANCELLED)
 
 - [x] Install google-genai package
 - [x] Add GOOGLE_SERVICE_ACCOUNT_JSON environment variable  
 - [x] Create server/lib/imagen-generation.ts module
 - [x] Implement generateImageImagen() function
 - [x] Implement editImageImagen() function
-- [ ] Update server/routers/avatar.ts to use Imagen
-- [ ] Test avatar generation with all options
-- [ ] Test avatar editing
-- [ ] Test UNDO functionality
-- [ ] Verify ZEPE mascot logic works
-- [ ] Test multi-language support
-- [ ] Create checkpoint with migration complete
+- [x] DECISION: Migration cancelled - Gemini 3 Pro not available in any region
+- [x] Rolled back to Gemini 2.5 Flash via Manus API (stable, proven, supports editing)
+- [x] Removed all migration code and test files
+- [x] See lessons.md for detailed analysis and decision rationale
 
 ## Archetype-Specific Backgrounds
 - [x] Update prompt generation to use archetype-specific backgrounds instead of fixed yellow circle
