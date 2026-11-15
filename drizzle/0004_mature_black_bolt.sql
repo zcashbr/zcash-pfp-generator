@@ -1,1 +1,0 @@
-ALTER TABLE `avatars` ADD `logoScale` int DEFAULT 100;

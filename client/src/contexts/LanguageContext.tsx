@@ -144,6 +144,14 @@ const translations = {
     'generating.wait': 'AI generation may take 10-20 seconds',
     'generating.configure': 'Configure your identity and hit Generate',
     'generating.unique': 'Each avatar is unique and AI-generated',
+    
+    // Errors (keys sent by the server for limits and image-provider failures)
+    'error.limit.burst': "Too many generations in a short time. Wait a minute and try again.",
+    'error.limit.daily_ip': "You reached today's generation limit. Come back tomorrow.",
+    'error.limit.daily_global': "The service reached today's generation limit. Come back tomorrow.",
+    'error.limit.composite': "Too many logo changes in a short time. Wait a moment and try again.",
+    'error.provider.quota': "The service reached today's generation limit. Come back tomorrow.",
+    'error.provider.unavailable': "The image generator is unstable right now. Try again in a few moments.",
   },
   pt: {
     // Header
@@ -278,6 +286,14 @@ const translations = {
     'generating.wait': 'A geração por IA pode levar 10-20 segundos',
     'generating.configure': 'Configure sua identidade e clique em Gerar',
     'generating.unique': 'Cada avatar é único e gerado por IA',
+    
+    // Errors (keys sent by the server for limits and image-provider failures)
+    'error.limit.burst': "Muitas gerações em pouco tempo. Aguarde um minuto e tente novamente.",
+    'error.limit.daily_ip': "Você atingiu o limite de gerações de hoje. Volte amanhã.",
+    'error.limit.daily_global': "O serviço atingiu o limite de gerações de hoje. Volte amanhã.",
+    'error.limit.composite': "Muitas trocas de logo em pouco tempo. Aguarde um momento e tente novamente.",
+    'error.provider.quota': "O serviço atingiu o limite de gerações de hoje. Volte amanhã.",
+    'error.provider.unavailable': "O gerador de imagens está instável agora. Tente novamente em instantes.",
   },
   es: {
     // Header
@@ -412,6 +428,14 @@ const translations = {
     'generating.wait': 'La generación por IA puede tomar 10-20 segundos',
     'generating.configure': 'Configura tu identidad y presiona Generar',
     'generating.unique': 'Cada avatar es único y generado por IA',
+    
+    // Errors (keys sent by the server for limits and image-provider failures)
+    'error.limit.burst': "Demasiadas generaciones en poco tiempo. Espera un minuto e inténtalo de nuevo.",
+    'error.limit.daily_ip': "Alcanzaste el límite de generaciones de hoy. Vuelve mañana.",
+    'error.limit.daily_global': "El servicio alcanzó el límite de generaciones de hoy. Vuelve mañana.",
+    'error.limit.composite': "Demasiados cambios de logo en poco tiempo. Espera un momento e inténtalo de nuevo.",
+    'error.provider.quota': "El servicio alcanzó el límite de generaciones de hoy. Vuelve mañana.",
+    'error.provider.unavailable': "El generador de imágenes está inestable ahora. Inténtalo de nuevo en unos instantes.",
   },
 };
 

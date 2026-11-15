@@ -1,0 +1,55 @@
+# Configuração do site, comum aos dois modos de deploy:
+#   - deploy/Caddyfile               → Caddy na frente, com TLS próprio (VPS só deste serviço)
+#   - deploy/Caddyfile.behind-nginx  → Caddy atrás de um nginx que já usa 80/443
+# Importada pelos dois arquivos; mudanças de rota e de cabeçalho ficam só aqui.
+
+encode zstd gzip
+
+header {
+	Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	X-Content-Type-Options "nosniff"
+	X-Frame-Options "DENY"
+	Referrer-Policy "strict-origin-when-cross-origin"
+	Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+	-Server
+}
+
+# ── API (tRPC) e healthcheck → backend ──
+# O Caddy grava o IP de quem o chamou no X-Forwarded-For. Sem proxy na
+# frente, ele descarta o X-Forwarded-For enviado pelo cliente; atrás do nginx,
+# acrescenta ao que o nginx mandou (ver Caddyfile.behind-nginx). O app conta
+# os saltos confiáveis com TRUST_PROXY_HOPS.
+@api path /api/* /health
+handle @api {
+	request_body {
+		max_size 100KB
+	}
+	reverse_proxy app:3000
+}
+
+# ── Imagens geradas e logos → direto do disco, somente leitura ──
+# Só GET/HEAD, só as três pastas, só nomes simples com extensão de imagem.
+@media {
+	method GET HEAD
+	path_regexp ^/media/(generated|branded|logos)/[A-Za-z0-9._-]+\.(png|jpe?g|webp)$
+}
+handle @media {
+	root * /srv
+	header Cache-Control "public, max-age=604800"
+	# Se um dia algo que não é imagem for parar aqui, o navegador não executa.
+	header Content-Security-Policy "default-src 'none'; sandbox"
+	file_server
+}
+handle /media/* {
+	respond 404
+}
+
+# ── Frontend (SPA) ──
+handle {
+	root * /srv/www
+	header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+	try_files {path} /index.html
+	file_server
+}

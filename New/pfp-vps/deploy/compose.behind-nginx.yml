@@ -1,0 +1,24 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Sobreposição do docker-compose.yml para VPS que JÁ tem um nginx usando 80/443.
+#
+# Ative no .env (o Compose lê esta variável sozinho):
+#     COMPOSE_FILE=docker-compose.yml:deploy/compose.behind-nginx.yml
+#
+# Cadeia: Internet → nginx (TLS) → Caddy (127.0.0.1:8080) → app
+# O bloco do nginx está em deploy/nginx/pfp.conf. Passo a passo: deploy/DEPLOY.md.
+# ─────────────────────────────────────────────────────────────────────────────
+services:
+  web:
+    # Substitui as portas públicas 80/443 por uma porta SÓ no localhost.
+    # Nunca troque por "8080:80": o Docker ignora o UFW, e a porta ficaria
+    # aberta para a internet, sem passar pelo nginx.
+    ports: !override
+      - "127.0.0.1:8080:80"
+    volumes:
+      # Mesmo destino do docker-compose.yml → substitui o Caddyfile.
+      - ./deploy/Caddyfile.behind-nginx:/etc/caddy/Caddyfile:ro
+
+  app:
+    environment:
+      # Dois proxies confiáveis à frente do app: nginx e Caddy.
+      TRUST_PROXY_HOPS: "2"

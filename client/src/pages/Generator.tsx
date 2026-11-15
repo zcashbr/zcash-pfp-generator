@@ -21,6 +21,24 @@ function getSessionId(): string {
 
 export default function Generator() {
   const { t } = useLanguage();
+
+  /**
+   * Limites de uso e falhas do provedor de imagem chegam do servidor com uma
+   * chave (ex.: "limit.burst") em vez de texto; aqui viram a mensagem traduzida.
+   * Qualquer outro erro mostra a mensagem genérica de cada ação.
+   */
+  const errorMessage = (
+    error: { message: string; data?: { code?: string } | null },
+    fallback: string
+  ) => {
+    const code = error.data?.code;
+    if (code === "TOO_MANY_REQUESTS" || code === "SERVICE_UNAVAILABLE") {
+      const key = `error.${error.message}`;
+      const text = t(key);
+      if (text !== key) return text;
+    }
+    return fallback;
+  };
   const { AVATAR_STYLES, MALE_HAIR_OPTIONS, FEMALE_HAIR_OPTIONS, FACIAL_HAIR_OPTIONS, SKIN_TONE_OPTIONS } = useTranslatedOptions();
   const [sessionId] = useState(getSessionId);
 
@@ -117,7 +135,7 @@ export default function Generator() {
     },
     onError: (error) => {
       console.error("Apply logo error:", error);
-      toast.error("Error applying logo. Please try again.");
+      toast.error(errorMessage(error, "Error applying logo. Please try again."));
     },
   });
 
@@ -140,7 +158,7 @@ export default function Generator() {
     },
     onError: (error) => {
       console.error("Generation error:", error);
-      toast.error("Error generating identity. Please try again.");
+      toast.error(errorMessage(error, "Error generating identity. Please try again."));
     },
   });
 
@@ -163,7 +181,7 @@ export default function Generator() {
     },
     onError: (error) => {
       console.error("Edit error:", error);
-      toast.error("Error editing avatar. Please try again.");
+      toast.error(errorMessage(error, "Error editing avatar. Please try again."));
     },
   });
 

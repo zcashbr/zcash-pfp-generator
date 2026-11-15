@@ -1,0 +1,11 @@
+# Modo padrão: o Caddy fica na frente, com TLS automático (Let's Encrypt).
+# É o ÚNICO serviço com porta publicada. DOMAIN e ACME_EMAIL vêm do .env.
+# Se a VPS já tiver um nginx usando 80/443, use o Caddyfile.behind-nginx
+# (ver deploy/DEPLOY.md, seção "VPS que já tem nginx").
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+	import site.caddy
+}

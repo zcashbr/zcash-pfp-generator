@@ -1,0 +1,19 @@
+# Modo "atrás do nginx": o nginx da VPS fica com 80/443 e o TLS do domínio,
+# e repassa para este Caddy em 127.0.0.1:8080 (porta publicada só no localhost,
+# ver deploy/compose.behind-nginx.yml). Aqui é só HTTP.
+{
+	# O TLS é do nginx; o Caddy não pede certificado nem redireciona para HTTPS.
+	auto_https off
+
+	servers {
+		# Aceita o X-Forwarded-For que vem do nginx e ACRESCENTA o IP do nginx,
+		# em vez de descartá-lo. Só endereços privados contam como proxy
+		# confiável: como a porta só está publicada no 127.0.0.1, quem chega
+		# aqui é o nginx da própria VPS.
+		trusted_proxies static private_ranges
+	}
+}
+
+:80 {
+	import site.caddy
+}

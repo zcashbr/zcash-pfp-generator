@@ -1,0 +1,11 @@
+# Contexto do build do frontend (deploy/web.Dockerfile). Lista de permissão:
+# tudo fica de fora, exceto o que o build do Vite realmente usa. Assim nenhum
+# .env, backup ou código do backend vai parar no contexto da imagem.
+*
+!package.json
+!package-lock.json
+!vite.config.ts
+!tsconfig.json
+!tsconfig.node.json
+!components.json
+!client

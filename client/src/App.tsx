@@ -16,7 +16,7 @@ function Header() {
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <div className="flex items-center gap-3">
           <img
-            src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663029140207/qjMeQmnPqcHddvlV.png"
+            src="/logo.png"
             alt="Zcash Logo"
             className="w-11 h-11 rounded-full shadow-lg shadow-yellow-400/20"
           />
