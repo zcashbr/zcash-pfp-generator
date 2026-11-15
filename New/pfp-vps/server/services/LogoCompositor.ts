@@ -56,6 +56,23 @@ const LOGO_CATALOG: LogoEntry[] = [
   { id: "secondary-logo-white", label: "Secondary Logo White", group: "Secondary Logo", file: "secondary-logo-white.png" },
   { id: "secondary-logo-gray", label: "Secondary Logo Gray", group: "Secondary Logo", file: "secondary-logo-gray.png" },
   { id: "secondary-logo-light-gray", label: "Secondary Logo Light Gray", group: "Secondary Logo", file: "secondary-logo-light-gray.png" },
+  // Comunidades e projetos do ecossistema (arquivos oficiais, ver assets/logos/SOURCES.md).
+  { id: "zodl-black", label: "ZODL Black", group: "ZODL", file: "zodl-black.png" },
+  { id: "zodl-white", label: "ZODL White", group: "ZODL", file: "zodl-white.png" },
+  { id: "zodl-black-circle", label: "ZODL Black Circle", group: "ZODL", file: "zodl-black-circle.png" },
+  { id: "zodl-white-circle", label: "ZODL White Circle", group: "ZODL", file: "zodl-white-circle.png" },
+  { id: "zodl-vertical-black", label: "ZODL Vertical Black", group: "ZODL", file: "zodl-vertical-black.png" },
+  { id: "zodl-vertical-white", label: "ZODL Vertical White", group: "ZODL", file: "zodl-vertical-white.png" },
+  { id: "zechub-blue", label: "ZecHub Blue", group: "ZecHub", file: "zechub-blue.png" },
+  { id: "zechub-white", label: "ZecHub White", group: "ZecHub", file: "zechub-white.png" },
+  { id: "zingo", label: "Zingo", group: "Zingo", file: "zingo.png" },
+  { id: "brave", label: "Brave", group: "Brave", file: "brave.png" },
+  { id: "zcash-foundation", label: "Zcash Foundation", group: "Zcash Foundation", file: "zcash-foundation.png" },
+  { id: "zkavclub-red", label: "ZK AV Club Red", group: "ZK AV Club", file: "zkavclub-red.png" },
+  { id: "zkavclub-white", label: "ZK AV Club White", group: "ZK AV Club", file: "zkavclub-white.png" },
+  { id: "zcash-brazil", label: "Zcash Brasil", group: "Zcash Brasil", file: "zcash-brazil.png" },
+  { id: "vizor", label: "Vizor", group: "Vizor", file: "vizor.png" },
+  { id: "vizor-horizontal", label: "Vizor Horizontal", group: "Vizor", file: "vizor-horizontal.png" },
 ];
 
 /** Posição do badge relativa às dimensões da imagem (0-1). Preservado do original. */
