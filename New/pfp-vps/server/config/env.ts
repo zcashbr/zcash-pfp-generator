@@ -34,9 +34,12 @@ const envSchema = z.object({
   // ── Provider de imagem ──
   // "gemini"     = API do Gemini.
   // "cloudflare" = Cloudflare Workers AI (FLUX.2 klein por padrão).
+  // "cloudflare-catalog" = modelo de terceiros do catálogo da Cloudflare
+  //                (FLUX 3 Image Klein por padrão), pago com os créditos do
+  //                AI Gateway (ver CloudflareCatalogImageProvider).
   // "mock"       = imagens desenhadas localmente, sem custo, só para testar o
   //                serviço (ver MockImageProvider).
-  IMAGE_PROVIDER: z.enum(["gemini", "cloudflare", "mock"]).default("gemini"),
+  IMAGE_PROVIDER: z.enum(["gemini", "cloudflare", "cloudflare-catalog", "mock"]).default("gemini"),
   // Chave da API do Gemini e modelo de imagem. Obrigatórias com IMAGE_PROVIDER=gemini
   // (validadas mais abaixo). O modelo não tem padrão de propósito: os modelos de
   // imagem são aposentados com frequência e um padrão antigo quebraria em silêncio.
@@ -52,6 +55,23 @@ const envSchema = z.object({
     .string()
     .optional()
     .transform((v) => (v ? v : undefined)),
+  // Modelo do catálogo (formato autor/modelo) usado com IMAGE_PROVIDER=cloudflare-catalog.
+  CLOUDFLARE_CATALOG_MODEL: z.string().default("black-forest-labs/flux-3-image-klein"),
+  // Domínios dos quais o app aceita baixar a imagem gerada (o modelo devolve um
+  // link temporário). Separados por vírgula; subdomínios incluídos.
+  CLOUDFLARE_RESULT_HOSTS: z
+    .string()
+    .default("bfl.ai")
+    .transform((v) =>
+      v
+        .split(",")
+        .map((h) => h.trim().toLowerCase())
+        .filter(Boolean)
+    ),
+  // Endereço público do site (ex.: https://pfp.exemplo.com). Os modelos do
+  // catálogo baixam as imagens de entrada daqui. Se omitido, usa a origem de
+  // MEDIA_PUBLIC_URL.
+  PUBLIC_BASE_URL: z.url().optional(),
 
   // ── Storage ──
   // "local" = diretório servido pelo reverse proxy (padrão na VPS).
@@ -101,8 +121,27 @@ const envSchema = z.object({
   if (env.IMAGE_PROVIDER === "gemini") {
     require(["GEMINI_API_KEY", "GEMINI_IMAGE_MODEL"], "IMAGE_PROVIDER=gemini");
   }
-  if (env.IMAGE_PROVIDER === "cloudflare") {
-    require(["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"], "IMAGE_PROVIDER=cloudflare");
+  if (env.IMAGE_PROVIDER === "cloudflare" || env.IMAGE_PROVIDER === "cloudflare-catalog") {
+    require(["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"], `IMAGE_PROVIDER=${env.IMAGE_PROVIDER}`);
+  }
+  // O fornecedor do modelo baixa as imagens de entrada pela internet: o site
+  // precisa estar publicado em HTTPS (não funciona com localhost).
+  if (env.IMAGE_PROVIDER === "cloudflare-catalog") {
+    const base = env.PUBLIC_BASE_URL ?? env.MEDIA_PUBLIC_URL;
+    let ok = false;
+    try {
+      const url = new URL(base);
+      ok = url.protocol === "https:" && !/^(localhost|127\.|\[::1\])/.test(url.hostname);
+    } catch {
+      ok = false;
+    }
+    if (!ok) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["PUBLIC_BASE_URL"],
+        message: "com IMAGE_PROVIDER=cloudflare-catalog o site precisa de um endereço HTTPS público",
+      });
+    }
   }
   // No driver s3 as credenciais deixam de ser opcionais.
   if (env.STORAGE_DRIVER === "s3") {

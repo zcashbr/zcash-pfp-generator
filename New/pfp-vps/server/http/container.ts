@@ -14,6 +14,7 @@ import { ENV } from "../config/env.js";
 import { GeminiImageProvider } from "../providers/gemini/GeminiImageProvider.js";
 import { MockImageProvider } from "../providers/mock/MockImageProvider.js";
 import { CloudflareImageProvider } from "../providers/cloudflare/CloudflareImageProvider.js";
+import { CloudflareCatalogImageProvider } from "../providers/cloudflare/CloudflareCatalogImageProvider.js";
 import type { ImageProvider } from "../providers/ImageProvider.js";
 import { MinioStorageProvider } from "../providers/minio/MinioStorageProvider.js";
 import { LocalDiskStorageProvider } from "../providers/local/LocalDiskStorageProvider.js";
@@ -26,6 +27,7 @@ import { ReferenceAssets } from "../domain/ReferenceAssets.js";
 import { AvatarService } from "../services/AvatarService.js";
 import { LogoCompositor } from "../services/LogoCompositor.js";
 import { RateLimiter } from "./rateLimiter.js";
+import { InputImageHost } from "./InputImageHost.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -46,12 +48,14 @@ export interface Container {
   avatarService: AvatarService;
   logoCompositor: LogoCompositor;
   limits: Limits;
+  /** Só existe com IMAGE_PROVIDER=cloudflare-catalog (a rota /api/input/* depende dele). */
+  inputImageHost?: InputImageHost;
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** Escolhe a implementação de imagem conforme IMAGE_PROVIDER. */
-function buildImageProvider(): ImageProvider {
+function buildImageProvider(inputImageHost?: InputImageHost): ImageProvider {
   if (ENV.IMAGE_PROVIDER === "mock") {
     console.warn(
       "[boot] ATENÇÃO: IMAGE_PROVIDER=mock — as imagens são falsas e geradas localmente. " +
@@ -66,6 +70,16 @@ function buildImageProvider(): ImageProvider {
       apiToken: ENV.CLOUDFLARE_API_TOKEN!,
       model: ENV.CLOUDFLARE_IMAGE_MODEL,
       gatewayId: ENV.CLOUDFLARE_AI_GATEWAY_ID,
+    });
+  }
+  if (ENV.IMAGE_PROVIDER === "cloudflare-catalog") {
+    return new CloudflareCatalogImageProvider({
+      accountId: ENV.CLOUDFLARE_ACCOUNT_ID!,
+      apiToken: ENV.CLOUDFLARE_API_TOKEN!,
+      model: ENV.CLOUDFLARE_CATALOG_MODEL,
+      gatewayId: ENV.CLOUDFLARE_AI_GATEWAY_ID,
+      resultHosts: ENV.CLOUDFLARE_RESULT_HOSTS,
+      inputImages: inputImageHost!,
     });
   }
   return new GeminiImageProvider({
@@ -101,7 +115,12 @@ function buildStorage(): StorageProvider {
  */
 export async function buildContainer(): Promise<Container> {
   // Providers concretos (escolha das implementações).
-  const imageProvider = buildImageProvider();
+  // Os modelos do catálogo baixam as imagens de entrada por URL (ver InputImageHost).
+  const inputImageHost =
+    ENV.IMAGE_PROVIDER === "cloudflare-catalog"
+      ? new InputImageHost(ENV.PUBLIC_BASE_URL ?? ENV.MEDIA_PUBLIC_URL)
+      : undefined;
+  const imageProvider = buildImageProvider(inputImageHost);
 
   const storage = buildStorage();
 
@@ -143,5 +162,5 @@ export async function buildContainer(): Promise<Container> {
     for (const limiter of Object.values(limits)) limiter.sweep();
   }, ENV.RATE_LIMIT_WINDOW_MS).unref();
 
-  return { avatarService, logoCompositor, limits };
+  return { avatarService, logoCompositor, limits, inputImageHost };
 }

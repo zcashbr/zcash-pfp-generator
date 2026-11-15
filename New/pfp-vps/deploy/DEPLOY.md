@@ -138,6 +138,25 @@ acrescenta o do nginx e o app confia em 2 saltos (`TRUST_PROXY_HOPS=2`). Não tr
 o `$remote_addr` do bloco por `$proxy_add_x_forwarded_for`: o cliente passaria a
 escolher o próprio IP e o limite de uso deixaria de valer.
 
+## 6c. Gerar com os créditos do AI Gateway (catálogo da Cloudflare)
+
+Com `IMAGE_PROVIDER=cloudflare-catalog`, o app usa um modelo de terceiros do catálogo da Cloudflare (padrão: FLUX 3 Image Klein, ~US$ 0,01 por imagem), pago com os créditos pré-pagos do AI Gateway, sem a mensalidade do Workers Paid.
+
+1. Em **AI → AI Gateway**, crie ou escolha um gateway, deixe **Workers AI billing = Unified billing**, carregue créditos e configure o **spend limit**.
+2. No `.env`:
+   ```bash
+   IMAGE_PROVIDER=cloudflare-catalog
+   CLOUDFLARE_AI_GATEWAY_ID=pfp-generator
+   ```
+   O token (`CLOUDFLARE_API_TOKEN`) precisa de **Account → Workers AI → Read**. A permissão de AI Gateway não é usada.
+3. `docker compose up -d app`.
+
+Como funciona e o que protege:
+- O modelo só aceita imagens de entrada (referência de estilo, avatar a editar) **por URL**. O app as publica em `https://SEU_DOMINIO/api/input/<id aleatório>.png` só enquanto a chamada dura e as tira do ar em seguida (ver `server/http/InputImageHost.ts`). Por isso o site precisa estar no ar em HTTPS; com `localhost` o app nem sobe.
+- As referências de estilo e os prompts passam a ir também para a Black Forest Labs, não só para a Cloudflare.
+- A imagem pronta volta como link temporário. O app só baixa de `CLOUDFLARE_RESULT_HOSTS` (padrão `bfl.ai`), por HTTPS, sem seguir redirecionamentos e com tamanho máximo (proteção contra SSRF).
+- Teste na VPS com `curl -4`: se o token tiver filtro de IP só com o IPv4, o `curl` sem `-4` sai por IPv6 e leva 401 (código 10000).
+
 ## 7. Conferir
 
 ```bash

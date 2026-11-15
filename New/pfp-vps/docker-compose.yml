@@ -79,6 +79,8 @@ services:
       CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:-}
       CLOUDFLARE_IMAGE_MODEL: ${CLOUDFLARE_IMAGE_MODEL:-@cf/black-forest-labs/flux-2-klein-9b}
       CLOUDFLARE_AI_GATEWAY_ID: ${CLOUDFLARE_AI_GATEWAY_ID:-}
+      CLOUDFLARE_CATALOG_MODEL: ${CLOUDFLARE_CATALOG_MODEL:-black-forest-labs/flux-3-image-klein}
+      CLOUDFLARE_RESULT_HOSTS: ${CLOUDFLARE_RESULT_HOSTS:-bfl.ai}
       STORAGE_DRIVER: local
       STORAGE_LOCAL_DIR: /data/media
       MEDIA_PUBLIC_URL: https://${DOMAIN}/media

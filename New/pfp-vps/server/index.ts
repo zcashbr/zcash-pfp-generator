@@ -21,6 +21,7 @@ import { buildContainer } from "./http/container.js";
 import { createContext } from "./http/context.js";
 import { createAppRouter } from "./http/router.js";
 import { ImageProviderError } from "./providers/ImageProvider.js";
+import { INPUT_IMAGE_ROUTE } from "./http/InputImageHost.js";
 
 async function main() {
   // Monta todas as dependências (pode falhar cedo se env/DB estiverem errados).
@@ -41,6 +42,12 @@ async function main() {
 
   // Healthcheck simples — usado pelo Docker/monitor para saber se está de pé.
   app.get("/health", (_req, res) => res.json({ status: "ok" }));
+
+  // Imagens de entrada temporárias, baixadas pelo modelo do catálogo da
+  // Cloudflare. A rota só existe com IMAGE_PROVIDER=cloudflare-catalog.
+  if (container.inputImageHost) {
+    app.get(INPUT_IMAGE_ROUTE, container.inputImageHost.handler);
+  }
 
   // API tRPC.
   app.use(

@@ -1,15 +1,24 @@
 /**
- * CloudflareImageProvider — ImageProvider usando o Cloudflare Workers AI.
+ * CloudflareCatalogImageProvider — ImageProvider usando um modelo de TERCEIROS
+ * do catálogo da Cloudflare (padrão: black-forest-labs/flux-3-image-klein),
+ * pago com os créditos pré-pagos do AI Gateway ("Unified billing").
  *
- * Modelo padrão: FLUX.2 [klein] 9B (Black Forest Labs), que gera e edita com
- * até 4 imagens de referência. Vantagens para este projeto:
- *   - cota gratuita diária (10.000 "neurons"), suficiente para testar;
- *   - sem pré-pagamento mínimo;
- *   - API síncrona: a imagem volta na própria resposta. Não há URL de
- *     resultado para consultar depois — logo, nenhuma URL vinda de terceiros
- *     para o servidor buscar (sem risco de SSRF).
+ * Diferenças em relação ao CloudflareImageProvider (modelos @cf/, multipart):
+ *   - endpoint universal POST /ai/run, com corpo JSON {model, input};
+ *   - as imagens de ENTRADA precisam ser URLs HTTP(S): publicamos cada uma por
+ *     poucos segundos no próprio site (InputImageHost) e tiramos do ar logo
+ *     que a chamada termina;
+ *   - a imagem de SAÍDA volta como um link temporário do fornecedor (ex.:
+ *     https://delivery.us2.bfl.ai/...). Baixar uma URL que veio de fora é um
+ *     risco de SSRF, então só aceitamos HTTPS, só nos domínios de
+ *     CLOUDFLARE_RESULT_HOSTS, sem seguir redirecionamentos, com tempo e
+ *     tamanho máximos, e o conteúdo precisa decodificar como imagem.
  *
- * Ativado com IMAGE_PROVIDER=cloudflare.
+ * Os nomes dos parâmetros (images, resolution) são os do FLUX 3 Image Klein.
+ * Outro modelo do catálogo pode usar nomes diferentes: confira o exemplo cURL
+ * na página do modelo antes de trocar CLOUDFLARE_CATALOG_MODEL.
+ *
+ * Ativado com IMAGE_PROVIDER=cloudflare-catalog.
  */
 import sharp from "sharp";
 import {
@@ -21,169 +30,226 @@ import {
   type ReferenceImage,
 } from "../ImageProvider.js";
 
-export interface CloudflareConfig {
+/** O que o provider precisa para publicar as imagens de entrada (ver InputImageHost). */
+export interface InputImagePublisher {
+  publish(png: Buffer): { url: string; release(): void };
+}
+
+export interface CloudflareCatalogConfig {
   /** ID da conta Cloudflare (32 caracteres hexadecimais). */
   accountId: string;
-  /** API token com permissão APENAS de Workers AI. */
+  /** API token com a permissão Account → Workers AI → Read. */
   apiToken: string;
-  /** Modelo, ex: "@cf/black-forest-labs/flux-2-klein-9b". */
+  /** Modelo do catálogo no formato autor/modelo, ex.: black-forest-labs/flux-3-image-klein. */
   model: string;
   /**
-   * Id do AI Gateway (opcional). Com ele, as chamadas passam pelo gateway, que
-   * aplica limite de requisições e de gasto e, com "Unified billing", desconta
-   * dos créditos pré-pagos — um teto de gasto que vale mesmo se o token vazar.
+   * Gateway cujos limites de gasto e créditos valem para estas chamadas.
+   * Sem ele, a Cloudflare usa o gateway "default".
    */
   gatewayId?: string;
+  /** Domínios dos quais aceitamos baixar o resultado (e seus subdomínios). */
+  resultHosts: readonly string[];
+  inputImages: InputImagePublisher;
 }
 
 const OUTPUT_SIZE = 1024;
-/** A documentação exige imagens de entrada menores que 512×512. */
-const MAX_INPUT_SIDE = 496;
-/** O modelo aceita no máximo 4 imagens de entrada (input_image_0..3). */
+/** Referências maiores não melhoram o resultado e deixam o download mais lento. */
+const MAX_INPUT_SIDE = 1024;
 const MAX_INPUT_IMAGES = 4;
-/**
- * Esperas entre as novas tentativas quando a Cloudflare responde 5xx (ex.: o
- * erro 3043 "AiError: Internal server error", que é intermitente). Duas novas
- * tentativas no máximo; timeouts não são repetidos, para não segurar o
- * usuário por minutos.
- */
+const MAX_RESULT_BYTES = 20 * 1024 * 1024;
+/** Mesma política do CloudflareImageProvider: duas novas tentativas em 5xx. */
 const RETRY_DELAYS_MS = [1_000, 3_000];
-/** Cota gratuita diária esgotada (código 4006 da Cloudflare) ou limite de taxa. */
-const QUOTA_BODY = /"code"\s*:\s*4006|daily free allocation/i;
+
+/** 7000/7003: pedido recusado antes de o modelo rodar — repetir não adianta. */
+const INVALID_REQUEST = /"code"\s*:\s*700[03]/;
+/** Cota, limite de taxa ou créditos insuficientes. */
+const QUOTA_BODY = /"code"\s*:\s*4006|daily free allocation|insufficient (credits?|funds|balance)/i;
+
+const ACCOUNT_ID = /^[a-f0-9]{32}$/;
+const MODEL = /^[a-z0-9-]+\/[a-z0-9.-]+$/;
+const GATEWAY_ID = /^[a-z0-9_]+(?:-[a-z0-9_]+)*$/;
+const HOST = /^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/;
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/**
- * Os dois valores entram no caminho da URL. Validamos o formato para que
- * nenhuma configuração consiga apontar a requisição para outro endpoint.
- */
-const ACCOUNT_ID = /^[a-f0-9]{32}$/;
-const MODEL = /^@cf\/[a-z0-9-]+\/[a-z0-9.-]+$/;
-/** Formato de id de gateway aceito pela Cloudflare (vai num cabeçalho HTTP). */
-const GATEWAY_ID = /^[a-z0-9_]+(?:-[a-z0-9_]+)*$/;
+export class CloudflareCatalogImageProvider implements ImageProvider {
+  public readonly name = "cloudflare-catalog";
 
-export class CloudflareImageProvider implements ImageProvider {
-  public readonly name = "cloudflare";
-
-  constructor(private readonly config: CloudflareConfig) {
+  constructor(private readonly config: CloudflareCatalogConfig) {
     if (!ACCOUNT_ID.test(config.accountId)) {
       throw new Error("CLOUDFLARE_ACCOUNT_ID inválido (esperado: 32 caracteres hexadecimais)");
     }
     if (!MODEL.test(config.model)) {
-      throw new Error("CLOUDFLARE_IMAGE_MODEL inválido (esperado: @cf/<autor>/<modelo>)");
+      throw new Error("CLOUDFLARE_CATALOG_MODEL inválido (esperado: autor/modelo)");
     }
     if (config.gatewayId !== undefined && (!GATEWAY_ID.test(config.gatewayId) || config.gatewayId.length > 64)) {
       throw new Error("CLOUDFLARE_AI_GATEWAY_ID inválido (minúsculas, números, _ e -; até 64)");
+    }
+    if (config.resultHosts.length === 0 || !config.resultHosts.every((h) => HOST.test(h))) {
+      throw new Error("CLOUDFLARE_RESULT_HOSTS inválido (ex.: bfl.ai)");
     }
   }
 
   async generate(input: GenerateInput): Promise<ImageResult> {
     const refs = input.references ?? [];
-    // O FLUX não sabe sozinho o papel de cada imagem: dizemos pelo índice.
+    // Neste endpoint as imagens são numeradas a partir de 1 ("Image 1").
     const prompt = refs.length
-      ? `Use image 0 as the art style reference (line work, colors, shading). ${input.prompt}`
+      ? `Use image 1 as the art style reference (line work, colors, shading). ${input.prompt}`
       : input.prompt;
     return this.run(prompt, refs);
   }
 
   async edit(input: EditInput): Promise<ImageResult> {
     const prompt =
-      `Edit image 0. Keep the same character, framing and art style; change only what is asked. ` +
+      `Edit image 1. Keep the same character, framing and art style; change only what is asked. ` +
       input.prompt;
     return this.run(prompt, [input.source]);
   }
 
   private async run(prompt: string, images: ReferenceImage[]): Promise<ImageResult> {
     if (images.length > MAX_INPUT_IMAGES) {
-      throw new Error(`O modelo aceita no máximo ${MAX_INPUT_IMAGES} imagens de entrada`);
+      throw new Error(`No máximo ${MAX_INPUT_IMAGES} imagens de entrada`);
     }
+    const published: { url: string; release(): void }[] = [];
+    try {
+      for (const image of images) {
+        published.push(this.config.inputImages.publish(await shrinkForInput(image.data)));
+      }
+      const input: Record<string, unknown> = { prompt, resolution: "1k" };
+      if (published.length) input.images = published.map((p) => p.url);
 
-    const form = new FormData();
-    form.append("prompt", prompt);
-    form.append("width", String(OUTPUT_SIZE));
-    form.append("height", String(OUTPUT_SIZE));
-    for (const [i, image] of images.entries()) {
-      const small = await shrinkForInput(image.data);
-      form.append(`input_image_${i}`, new Blob([new Uint8Array(small)], { type: "image/png" }), `image_${i}.png`);
+      const body = await this.send({ model: this.config.model, input });
+      const raw = await this.resultImage(body);
+      // Quadrado de 1024 em PNG: o formato que o resto do app espera. Decodificar
+      // com o sharp também garante que o que baixamos é mesmo uma imagem.
+      const png = await sharp(raw)
+        .resize(OUTPUT_SIZE, OUTPUT_SIZE, { fit: "cover" })
+        .png()
+        .toBuffer();
+      return { data: png, mimeType: "image/png" };
+    } finally {
+      // A chamada é síncrona: quando ela volta, o modelo já baixou as entradas.
+      for (const p of published) p.release();
     }
-
-    const url =
-      `https://api.cloudflare.com/client/v4/accounts/${this.config.accountId}` +
-      `/ai/run/${this.config.model}`;
-
-    const res = await this.send(url, form);
-    const raw = await this.extractImage(res);
-    // Normalizamos para PNG: o storage grava .png, e decodificar com o sharp
-    // garante que o que veio é mesmo uma imagem antes de publicarmos.
-    const png = await sharp(raw).png().toBuffer();
-    return { data: png, mimeType: "image/png" };
   }
 
-  /**
-   * Envia o pedido, repetindo em caso de 5xx, e classifica as falhas.
-   * O FormData pode ser reenviado: o fetch o serializa de novo a cada chamada.
-   */
-  private async send(url: string, form: FormData): Promise<Response> {
+  private async send(payload: unknown): Promise<any> {
+    const url = `https://api.cloudflare.com/client/v4/accounts/${this.config.accountId}/ai/run`;
+    const headers: Record<string, string> = {
+      // Token no header, nunca na URL (URLs vazam em logs).
+      Authorization: `Bearer ${this.config.apiToken}`,
+      "Content-Type": "application/json",
+    };
+    if (this.config.gatewayId) headers["cf-aig-gateway-id"] = this.config.gatewayId;
+    const json = JSON.stringify(payload);
+
     for (let attempt = 0; ; attempt++) {
       let res: Response;
       try {
-        res = await fetch(url, {
-          method: "POST",
-          headers: this.headers(),
-          body: form,
-          signal: AbortSignal.timeout(90_000),
-        });
+        res = await fetch(url, { method: "POST", headers, body: json, signal: AbortSignal.timeout(120_000) });
       } catch (err) {
-        // Falha de rede ou timeout.
-        throw new ImageProviderError("unavailable", `Cloudflare Workers AI inacessível: ${String(err)}`);
+        throw new ImageProviderError("unavailable", `Cloudflare /ai/run inacessível: ${String(err)}`);
       }
-      if (res.ok) return res;
+      const text = await res.text().catch(() => "");
+      if (res.ok) {
+        try {
+          return JSON.parse(text);
+        } catch {
+          throw new Error(`Cloudflare /ai/run devolveu algo que não é JSON: ${text.slice(0, 200)}`);
+        }
+      }
 
       // O corpo vai só para o log do servidor; o cliente recebe uma mensagem própria.
-      const body = await res.text().catch(() => "");
-      const detail = `Cloudflare Workers AI respondeu ${res.status}: ${body.slice(0, 500)}`;
-
-      // 429: limite do Workers AI ou do AI Gateway (requisições/gasto).
-      // 402: créditos pré-pagos do gateway esgotados.
-      if (res.status === 429 || res.status === 402 || QUOTA_BODY.test(body)) {
+      const detail = `Cloudflare /ai/run respondeu ${res.status}: ${text.slice(0, 500)}`;
+      if (res.status === 429 || res.status === 402 || QUOTA_BODY.test(text)) {
         throw new ImageProviderError("quota", detail);
       }
+      if (res.status === 401 || res.status === 403) {
+        throw new Error(
+          `${detail} — confira se o token tem Account → Workers AI → Read e, se ele tiver ` +
+            `filtro de IP, se o IP de saída da VPS (IPv4 e IPv6) está liberado`
+        );
+      }
+      if (INVALID_REQUEST.test(text)) throw new Error(detail);
       if (res.status >= 500) {
         const delay = RETRY_DELAYS_MS[attempt];
         if (delay === undefined) throw new ImageProviderError("unavailable", detail);
-        console.warn(`[cloudflare] ${detail} — nova tentativa em ${delay} ms`);
+        console.warn(`[cloudflare-catalog] ${detail} — nova tentativa em ${delay} ms`);
         await sleep(delay);
         continue;
       }
-      // 4xx restantes: pedido inválido do nosso lado → erro interno.
       throw new Error(detail);
     }
   }
 
-  private headers(): Record<string, string> {
-    // Token no header, nunca na URL (URLs vazam em logs).
-    const headers: Record<string, string> = { Authorization: `Bearer ${this.config.apiToken}` };
-    if (this.config.gatewayId) headers["cf-aig-gateway-id"] = this.config.gatewayId;
-    return headers;
+  /** Extrai a imagem da resposta: link do fornecedor (o normal) ou base64. */
+  private async resultImage(body: any): Promise<Buffer> {
+    if (body?.success === false) {
+      throw new Error(`Cloudflare /ai/run falhou: ${JSON.stringify(body.errors ?? body).slice(0, 300)}`);
+    }
+    const state: unknown = body?.result?.state;
+    if (typeof state === "string" && state !== "Completed") {
+      throw new ImageProviderError("unavailable", `Execução terminou com estado "${state}"`);
+    }
+    const image: unknown = body?.result?.result?.image ?? body?.result?.image;
+    if (typeof image !== "string" || image.length === 0) {
+      throw new Error(`Resposta sem imagem: ${JSON.stringify(body).slice(0, 300)}`);
+    }
+    if (/^https?:/i.test(image)) return this.download(image);
+    const b64 = image.replace(/^data:image\/[a-z+.-]+;base64,/i, "");
+    return Buffer.from(b64, "base64");
   }
 
-  /** A API devolve JSON com a imagem em base64 (`result.image`); aceitamos também binário. */
-  private async extractImage(res: Response): Promise<Buffer> {
+  /** Baixa o resultado com as travas contra SSRF descritas no topo do arquivo. */
+  private async download(raw: string): Promise<Buffer> {
+    let url: URL;
+    try {
+      url = new URL(raw);
+    } catch {
+      throw new Error("URL de resultado inválida");
+    }
+    const host = url.hostname.toLowerCase();
+    const allowed = this.config.resultHosts.some((h) => host === h || host.endsWith(`.${h}`));
+    if (url.protocol !== "https:" || url.username || url.password || (url.port && url.port !== "443") || !allowed) {
+      // Não logamos a URL inteira: ela pode trazer assinatura de acesso.
+      throw new Error(`URL de resultado recusada (host ${host}); ajuste CLOUDFLARE_RESULT_HOSTS se o modelo mudou`);
+    }
+
+    let res: Response;
+    try {
+      res = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(30_000) });
+    } catch (err) {
+      throw new ImageProviderError("unavailable", `Falha ao baixar o resultado de ${host}: ${String(err)}`);
+    }
+    if (!res.ok) {
+      throw new ImageProviderError("unavailable", `Download do resultado em ${host} respondeu ${res.status}`);
+    }
     const type = res.headers.get("content-type") ?? "";
-    if (type.startsWith("image/")) {
-      return Buffer.from(await res.arrayBuffer());
+    if (!type.startsWith("image/")) {
+      throw new Error(`Resultado em ${host} não é imagem (content-type "${type}")`);
     }
-    const body = (await res.json()) as any;
-    const b64: unknown = body?.result?.image ?? body?.image;
-    if (typeof b64 !== "string" || b64.length === 0) {
-      const errors = JSON.stringify(body?.errors ?? body).slice(0, 300);
-      throw new Error(`Resposta do Cloudflare sem imagem: ${errors}`);
+    const declared = Number(res.headers.get("content-length") ?? 0);
+    if (declared > MAX_RESULT_BYTES) throw new Error(`Resultado grande demais (${declared} bytes)`);
+
+    // Lê com limite, mesmo que o content-length minta ou não exista.
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    const reader = res.body?.getReader();
+    if (!reader) throw new Error("Download do resultado sem corpo");
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_RESULT_BYTES) {
+        await reader.cancel();
+        throw new Error(`Resultado passou de ${MAX_RESULT_BYTES} bytes`);
+      }
+      chunks.push(value);
     }
-    return Buffer.from(b64, "base64");
+    return Buffer.concat(chunks);
   }
 }
 
-/** Reduz para caber no limite de entrada do modelo (e no custo por megapixel). */
 async function shrinkForInput(data: Buffer): Promise<Buffer> {
   return sharp(data)
     .resize(MAX_INPUT_SIDE, MAX_INPUT_SIDE, { fit: "inside", withoutEnlargement: true })
