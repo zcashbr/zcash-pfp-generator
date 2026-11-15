@@ -46,6 +46,12 @@ const envSchema = z.object({
   CLOUDFLARE_ACCOUNT_ID: z.string().optional(),
   CLOUDFLARE_API_TOKEN: z.string().optional(),
   CLOUDFLARE_IMAGE_MODEL: z.string().default("@cf/black-forest-labs/flux-2-klein-9b"),
+  // AI Gateway (opcional): limites de requisição/gasto e créditos pré-pagos.
+  // Vazio = chamada direta ao Workers AI, sem gateway.
+  CLOUDFLARE_AI_GATEWAY_ID: z
+    .string()
+    .optional()
+    .transform((v) => (v ? v : undefined)),
 
   // ── Storage ──
   // "local" = diretório servido pelo reverse proxy (padrão na VPS).

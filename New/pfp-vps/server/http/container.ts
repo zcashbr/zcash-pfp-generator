@@ -65,6 +65,7 @@ function buildImageProvider(): ImageProvider {
       accountId: ENV.CLOUDFLARE_ACCOUNT_ID!,
       apiToken: ENV.CLOUDFLARE_API_TOKEN!,
       model: ENV.CLOUDFLARE_IMAGE_MODEL,
+      gatewayId: ENV.CLOUDFLARE_AI_GATEWAY_ID,
     });
   }
   return new GeminiImageProvider({

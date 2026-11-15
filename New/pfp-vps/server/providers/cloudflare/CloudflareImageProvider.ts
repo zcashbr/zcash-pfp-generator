@@ -28,6 +28,12 @@ export interface CloudflareConfig {
   apiToken: string;
   /** Modelo, ex: "@cf/black-forest-labs/flux-2-klein-9b". */
   model: string;
+  /**
+   * Id do AI Gateway (opcional). Com ele, as chamadas passam pelo gateway, que
+   * aplica limite de requisições e de gasto e, com "Unified billing", desconta
+   * dos créditos pré-pagos — um teto de gasto que vale mesmo se o token vazar.
+   */
+  gatewayId?: string;
 }
 
 const OUTPUT_SIZE = 1024;
@@ -53,6 +59,8 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
  */
 const ACCOUNT_ID = /^[a-f0-9]{32}$/;
 const MODEL = /^@cf\/[a-z0-9-]+\/[a-z0-9.-]+$/;
+/** Formato de id de gateway aceito pela Cloudflare (vai num cabeçalho HTTP). */
+const GATEWAY_ID = /^[a-z0-9_]+(?:-[a-z0-9_]+)*$/;
 
 export class CloudflareImageProvider implements ImageProvider {
   public readonly name = "cloudflare";
@@ -63,6 +71,9 @@ export class CloudflareImageProvider implements ImageProvider {
     }
     if (!MODEL.test(config.model)) {
       throw new Error("CLOUDFLARE_IMAGE_MODEL inválido (esperado: @cf/<autor>/<modelo>)");
+    }
+    if (config.gatewayId !== undefined && (!GATEWAY_ID.test(config.gatewayId) || config.gatewayId.length > 64)) {
+      throw new Error("CLOUDFLARE_AI_GATEWAY_ID inválido (minúsculas, números, _ e -; até 64)");
     }
   }
 
@@ -118,8 +129,7 @@ export class CloudflareImageProvider implements ImageProvider {
       try {
         res = await fetch(url, {
           method: "POST",
-          // Token no header, nunca na URL (URLs vazam em logs).
-          headers: { Authorization: `Bearer ${this.config.apiToken}` },
+          headers: this.headers(),
           body: form,
           signal: AbortSignal.timeout(90_000),
         });
@@ -133,7 +143,9 @@ export class CloudflareImageProvider implements ImageProvider {
       const body = await res.text().catch(() => "");
       const detail = `Cloudflare Workers AI respondeu ${res.status}: ${body.slice(0, 500)}`;
 
-      if (res.status === 429 || QUOTA_BODY.test(body)) {
+      // 429: limite do Workers AI ou do AI Gateway (requisições/gasto).
+      // 402: créditos pré-pagos do gateway esgotados.
+      if (res.status === 429 || res.status === 402 || QUOTA_BODY.test(body)) {
         throw new ImageProviderError("quota", detail);
       }
       if (res.status >= 500) {
@@ -146,6 +158,13 @@ export class CloudflareImageProvider implements ImageProvider {
       // 4xx restantes: pedido inválido do nosso lado → erro interno.
       throw new Error(detail);
     }
+  }
+
+  private headers(): Record<string, string> {
+    // Token no header, nunca na URL (URLs vazam em logs).
+    const headers: Record<string, string> = { Authorization: `Bearer ${this.config.apiToken}` };
+    if (this.config.gatewayId) headers["cf-aig-gateway-id"] = this.config.gatewayId;
+    return headers;
   }
 
   /** A API devolve JSON com a imagem em base64 (`result.image`); aceitamos também binário. */
