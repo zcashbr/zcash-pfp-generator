@@ -32,7 +32,7 @@ export default function Generator() {
     fallback: string
   ) => {
     const code = error.data?.code;
-    if (code === "TOO_MANY_REQUESTS" || code === "SERVICE_UNAVAILABLE") {
+    if (code === "TOO_MANY_REQUESTS" || code === "SERVICE_UNAVAILABLE" || code === "BAD_REQUEST") {
       const key = `error.${error.message}`;
       const text = t(key);
       if (text !== key) return text;

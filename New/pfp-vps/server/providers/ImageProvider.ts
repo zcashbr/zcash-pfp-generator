@@ -60,11 +60,13 @@ export interface ImageProvider {
  * Falhas do provedor que o usuário deve ver com uma mensagem própria, em vez de
  * "erro interno":
  *   - "quota":       o provedor recusou por limite/cota (ex.: cota diária esgotada);
- *   - "unavailable": o provedor está fora ou instável (5xx, rede, timeout).
+ *   - "unavailable": o provedor está fora ou instável (5xx, rede, timeout);
+ *   - "rejected":    o filtro de conteúdo do provedor recusou o pedido ou a
+ *                    imagem (ex.: o texto pede algo proibido).
  * Qualquer outro erro continua sendo erro interno. O `message` é só para o log
  * do servidor e nunca vai para o navegador.
  */
-export type ImageProviderFailure = "quota" | "unavailable";
+export type ImageProviderFailure = "quota" | "unavailable" | "rejected";
 
 export class ImageProviderError extends Error {
   constructor(

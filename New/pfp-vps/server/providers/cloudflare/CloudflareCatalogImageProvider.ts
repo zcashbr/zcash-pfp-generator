@@ -62,6 +62,8 @@ const RETRY_DELAYS_MS = [1_000, 3_000];
 
 /** 7000/7003: pedido recusado antes de o modelo rodar — repetir não adianta. */
 const INVALID_REQUEST = /"code"\s*:\s*700[03]/;
+/** Filtro de conteúdo do fornecedor (código 2017 da Cloudflare). */
+const MODERATION = /"code"\s*:\s*2017|content moderation/i;
 /** Cota, limite de taxa ou créditos insuficientes. */
 const QUOTA_BODY = /"code"\s*:\s*4006|daily free allocation|insufficient (credits?|funds|balance)/i;
 
@@ -164,6 +166,7 @@ export class CloudflareCatalogImageProvider implements ImageProvider {
       if (res.status === 429 || res.status === 402 || QUOTA_BODY.test(text)) {
         throw new ImageProviderError("quota", detail);
       }
+      if (MODERATION.test(text)) throw new ImageProviderError("rejected", detail);
       if (res.status === 401 || res.status === 403) {
         throw new Error(
           `${detail} — confira se o token tem Account → Workers AI → Read e, se ele tiver ` +

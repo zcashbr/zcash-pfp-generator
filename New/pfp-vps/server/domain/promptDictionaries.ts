@@ -33,7 +33,7 @@ export const ARCHETYPE_DESCRIPTIONS: Record<string, string> = {
   maxi: "The character has a sharp corporate crypto vibe, clean-cut and confident, polished appearance",
   zebra:
     "The character is an anthropomorphic zebra with black and white stripes, expressive cartoon eyes, and a friendly personality",
-  zepe: "The character is ZEPE, the official Zcash mascot. CRITICAL: You MUST recreate the EXACT character from the reference image with ZERO variation. This is a specific mascot character, NOT a random zebra. Copy the reference image's facial features EXACTLY. This is like drawing Mickey Mouse - there is only ONE correct appearance. Match the reference image with 100% accuracy.",
+  zepe: "The character is ZEPE, the official Zcash mascot. CRITICAL: You MUST recreate the EXACT character from the reference image with ZERO variation. This is a specific mascot character, NOT a random zebra. Copy the reference image's facial features EXACTLY. There is only ONE correct appearance. Match the reference image with 100% accuracy.",
 };
 
 export const HAIR_DESCRIPTIONS: Record<string, string> = {

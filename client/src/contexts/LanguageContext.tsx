@@ -152,6 +152,7 @@ const translations = {
     'error.limit.composite': "Too many logo changes in a short time. Wait a moment and try again.",
     'error.provider.quota': "The service reached today's generation limit. Come back tomorrow.",
     'error.provider.unavailable': "The image generator is unstable right now. Try again in a few moments.",
+    'error.provider.rejected': "The image generator's content filter refused this request. Change the description and try again.",
   },
   pt: {
     // Header
@@ -294,6 +295,7 @@ const translations = {
     'error.limit.composite': "Muitas trocas de logo em pouco tempo. Aguarde um momento e tente novamente.",
     'error.provider.quota': "O serviço atingiu o limite de gerações de hoje. Volte amanhã.",
     'error.provider.unavailable': "O gerador de imagens está instável agora. Tente novamente em instantes.",
+    'error.provider.rejected': "O filtro de conteúdo do gerador recusou o pedido. Mude a descrição e tente novamente.",
   },
   es: {
     // Header
@@ -436,6 +438,7 @@ const translations = {
     'error.limit.composite': "Demasiados cambios de logo en poco tiempo. Espera un momento e inténtalo de nuevo.",
     'error.provider.quota': "El servicio alcanzó el límite de generaciones de hoy. Vuelve mañana.",
     'error.provider.unavailable': "El generador de imágenes está inestable ahora. Inténtalo de nuevo en unos instantes.",
+    'error.provider.rejected': "El filtro de contenido del generador rechazó la solicitud. Cambia la descripción e inténtalo de nuevo.",
   },
 };
 

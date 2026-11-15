@@ -94,9 +94,10 @@ export function createAppRouter(container: Container) {
       return await fn();
     } catch (err) {
       if (err instanceof ImageProviderError) {
+        const code = ({ quota: "TOO_MANY_REQUESTS", unavailable: "SERVICE_UNAVAILABLE", rejected: "BAD_REQUEST" } as const)[err.kind];
         throw new TRPCError({
-          code: err.kind === "quota" ? "TOO_MANY_REQUESTS" : "SERVICE_UNAVAILABLE",
-          message: err.kind === "quota" ? "provider.quota" : "provider.unavailable",
+          code,
+          message: `provider.${err.kind}`,
           cause: err, // logado no servidor (index.ts), nunca enviado ao cliente
         });
       }
