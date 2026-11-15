@@ -81,6 +81,10 @@ export class MinioStorageProvider implements StorageProvider {
     return keyFromPublicUrl(this.config.publicUrl, url);
   }
 
+  publicUrl(key: string): string {
+    return this.publicUrlFor(key);
+  }
+
   /** Remove barras iniciais e recusa chaves fora do formato seguro. */
   private normalizeKey(key: string): string {
     const normalized = key.replace(/^\/+/, "");

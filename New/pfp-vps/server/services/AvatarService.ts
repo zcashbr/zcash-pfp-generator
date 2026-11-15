@@ -18,6 +18,7 @@ import type { Avatar } from "../repositories/schema.js";
 import type { PromptBuilder } from "../domain/PromptBuilder.js";
 import type { AvatarHasher } from "../domain/AvatarHasher.js";
 import type { ReferenceAssets } from "../domain/ReferenceAssets.js";
+import { ImageRefs } from "./ImageRefs.js";
 
 /** Entrada de uma geração — já validada pela camada HTTP (Zod). */
 export interface GenerateAvatarCommand {
@@ -50,6 +51,8 @@ export interface AvatarResult {
 }
 
 export class AvatarService {
+  private readonly refs: ImageRefs;
+
   constructor(
     private readonly imageProvider: ImageProvider,
     private readonly storage: StorageProvider,
@@ -57,7 +60,9 @@ export class AvatarService {
     private readonly promptBuilder: PromptBuilder,
     private readonly hasher: AvatarHasher,
     private readonly assets: ReferenceAssets
-  ) {}
+  ) {
+    this.refs = new ImageRefs(storage);
+  }
 
   /** Caso de uso: gerar um avatar novo. */
   async generate(cmd: GenerateAvatarCommand): Promise<AvatarResult> {
@@ -99,7 +104,8 @@ export class AvatarService {
       logo: cmd.logo,
       customPrompt: cmd.customPrompt || null,
       referenceUrl: null, // não dependemos mais de URL externa de referência
-      imageUrl: stored.url,
+      // Só a chave: a URL é montada na resposta com o domínio atual.
+      imageUrl: stored.key,
       avatarHash,
     });
 
@@ -129,7 +135,7 @@ export class AvatarService {
       image.mimeType
     );
 
-    const updated = await this.repo.updateImageWithHistory(source.id, stored.url);
+    const updated = await this.repo.updateImageWithHistory(source.id, stored.key);
     return this.withCounts(updated, cmd.sessionId);
   }
 
@@ -139,7 +145,7 @@ export class AvatarService {
     if (avatar.sessionId !== sessionId) {
       throw new Error("Este avatar não pertence à sua sessão");
     }
-    return this.repo.undoEdit(avatarId);
+    return this.present(await this.repo.undoEdit(avatarId));
   }
 
   async getSessionInfo(sessionId: string, limit: number, offset: number) {
@@ -151,7 +157,7 @@ export class AvatarService {
     return {
       generationCount,
       canUseCustomPrompt: generationCount >= 1,
-      avatars,
+      avatars: avatars.map((a) => this.present(a)),
       totalMinted,
       hasMore: avatars.length === limit,
     };
@@ -162,7 +168,11 @@ export class AvatarService {
       this.repo.listGallery(limit, offset),
       this.repo.countTotal(),
     ]);
-    return { avatars, total, hasMore: offset + limit < total };
+    return {
+      avatars: avatars.map((a) => this.present(a)),
+      total,
+      hasMore: offset + limit < total,
+    };
   }
 
   async deleteAvatar(avatarId: number, sessionId: string): Promise<boolean> {
@@ -179,12 +189,21 @@ export class AvatarService {
   }
 
   /**
-   * Carrega a imagem-fonte de um avatar. `url` vem do NOSSO banco (nunca do
-   * cliente). Se for do nosso storage, lemos pela chave — sem sair pela rede.
-   * O fetch só sobra para avatares antigos hospedados fora (ex.: migrados da Manus).
+   * Troca o valor salvo em `imageUrl` (chave ou URL antiga) pela URL pública
+   * atual. Toda resposta com avatar passa por aqui.
+   */
+  private present<T extends { imageUrl: string }>(avatar: T): T {
+    return { ...avatar, imageUrl: this.refs.toPublicUrl(avatar.imageUrl) };
+  }
+
+  /**
+   * Carrega a imagem-fonte de um avatar. O valor vem do NOSSO banco (nunca do
+   * cliente): uma chave, ou a URL completa nos registros antigos. Se a imagem
+   * for do nosso storage, lemos pela chave — sem sair pela rede. O fetch só
+   * sobra para avatares antigos hospedados fora (ex.: migrados da Manus).
    */
   private async fetchImage(url: string): Promise<ReferenceImage> {
-    const key = this.storage.keyFromPublicUrl(url);
+    const key = this.refs.toKey(url);
     if (key) {
       const object = await this.storage.get(key);
       return { data: object.data, mimeType: object.contentType };
@@ -202,7 +221,7 @@ export class AvatarService {
   private async withCounts(avatar: Avatar, sessionId: string): Promise<AvatarResult> {
     const generationCount = await this.repo.countBySession(sessionId);
     return {
-      avatar,
+      avatar: this.present(avatar),
       generationCount,
       canUseCustomPrompt: generationCount >= 1,
     };

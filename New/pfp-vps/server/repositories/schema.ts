@@ -36,12 +36,16 @@ export const avatars = mysqlTable(
     logo: varchar("logo", { length: 64 }).notNull(),
     customPrompt: text("customPrompt"),
     referenceUrl: text("referenceUrl"),
+    // Guarda a CHAVE da imagem no storage (ex.: "generated/1699-ab.png"); a URL
+    // pública é montada na resposta (services/ImageRefs.ts). Registros antigos
+    // têm a URL completa e continuam funcionando. O nome da coluna ficou o mesmo
+    // para não exigir migração de schema.
     imageUrl: text("imageUrl").notNull(),
     avatarHash: varchar("avatarHash", { length: 128 }).notNull().unique(),
     logoOffsetX: int("logoOffsetX").default(0),
     logoOffsetY: int("logoOffsetY").default(0),
     logoScale: int("logoScale").default(100),
-    /** Histórico de versões (JSON de URLs anteriores) para o undo. */
+    /** Histórico de versões (JSON de chaves — ou URLs, nos registros antigos) para o undo. */
     versionHistory: text("versionHistory"),
     createdAt: timestamp("createdAt").defaultNow().notNull(),
   },

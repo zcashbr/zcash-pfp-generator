@@ -49,7 +49,7 @@ export class LocalDiskStorageProvider implements StorageProvider {
     const tmp = `${file}.${crypto.randomBytes(6).toString("hex")}.tmp`;
     await writeFile(tmp, data, { mode: 0o644 });
     await rename(tmp, file);
-    return { key, url: `${this.config.publicUrl.replace(/\/+$/, "")}/${key}` };
+    return { key, url: this.publicUrl(key) };
   }
 
   async get(key: string): Promise<StoredBytes> {
@@ -67,6 +67,10 @@ export class LocalDiskStorageProvider implements StorageProvider {
 
   keyFromPublicUrl(url: string): string | null {
     return keyFromPublicUrl(this.config.publicUrl, url);
+  }
+
+  publicUrl(key: string): string {
+    return `${this.config.publicUrl.replace(/\/+$/, "")}/${key}`;
   }
 
   /** Resolve a chave para um caminho DENTRO de baseDir (defesa contra path traversal). */

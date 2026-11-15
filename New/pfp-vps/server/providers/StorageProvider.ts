@@ -64,4 +64,7 @@ export interface StorageProvider {
 
   /** Chave correspondente a uma URL pública deste storage, ou null se for de fora. */
   keyFromPublicUrl(url: string): string | null;
+
+  /** URL pública atual de uma chave (monta com a base configurada hoje). */
+  publicUrl(key: string): string;
 }
