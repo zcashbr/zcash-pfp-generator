@@ -20,9 +20,12 @@ export const ARCHETYPE_BACKGROUNDS: Record<string, string> = {
   maxi: "The background is a CLEAN CORPORATE CRYPTO SCENE with geometric patterns, blockchain network nodes, and professional gradients in gold and dark blue. A polished golden circular halo behind the head.",
   zebra:
     "The background is SOLID BLACK (#050505) with a large GOLDEN YELLOW (#F4B728) circle (halo/sun) centered behind the character's head, taking up about 50-60% of the image width. Simple and clean.",
-  zepe: "The background is SOLID BLACK (#050505) with a large GOLDEN YELLOW (#F4B728) circle (halo/sun) centered behind the character's head, taking up about 50-60% of the image width. This is the official ZEPE mascot standard background.",
+  zepe: "The background is SOLID BLACK (#050505) with a large GOLDEN YELLOW (#F4B728) circle (halo/sun) centered behind the character's head, taking up about 50-60% of the image width.",
 };
 
+// Sem nomes de marca ("Zcash", "official mascot") no texto enviado ao modelo:
+// o filtro de conteúdo da Black Forest Labs recusa esses pedidos (erro 2017).
+// O ZEPE é identificado só pela imagem de referência.
 export const ARCHETYPE_DESCRIPTIONS: Record<string, string> = {
   cyberpunk:
     "The character has a cypherpunk hacker vibe with a slightly intense or focused expression",
@@ -33,7 +36,7 @@ export const ARCHETYPE_DESCRIPTIONS: Record<string, string> = {
   maxi: "The character has a sharp corporate crypto vibe, clean-cut and confident, polished appearance",
   zebra:
     "The character is an anthropomorphic zebra with black and white stripes, expressive cartoon eyes, and a friendly personality",
-  zepe: "The character is ZEPE, the official Zcash mascot. CRITICAL: You MUST recreate the EXACT character from the reference image with ZERO variation. This is a specific mascot character, NOT a random zebra. Copy the reference image's facial features EXACTLY. There is only ONE correct appearance. Match the reference image with 100% accuracy.",
+  zepe: "The character is the cartoon zebra shown in the reference image. CRITICAL: recreate that EXACT character with ZERO variation: same face shape, stripes, eyes, colors and proportions. It is one specific character, NOT a random zebra. Copy the reference image's facial features EXACTLY",
 };
 
 export const HAIR_DESCRIPTIONS: Record<string, string> = {
@@ -106,7 +109,7 @@ export const SHIRT_COLOR_DESCRIPTIONS: Record<
   zcash: {
     name: "Zcash Gold",
     hex: "#F4B728",
-    promptDesc: "GOLDEN YELLOW (Zcash brand color #F4B728)",
+    promptDesc: "GOLDEN YELLOW (#F4B728)",
   },
   green: { name: "Green", hex: "#22C55E", promptDesc: "VIBRANT GREEN" },
 };

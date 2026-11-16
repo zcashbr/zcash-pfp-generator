@@ -632,13 +632,14 @@ export default function Generator() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="username"
-                  className="flex-1 bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm focus:border-yellow-400 focus:outline-none"
+                  className="flex-1 min-w-0 bg-[#1a1a1a] border border-gray-700 rounded-lg p-2.5 text-white text-sm focus:border-yellow-400 focus:outline-none"
                 />
-                <div className="text-right whitespace-nowrap">
+                {/* No celular os contadores ficam um embaixo do outro; a partir de 640px, lado a lado. */}
+                <div className="flex flex-col items-end sm:flex-row sm:items-center text-right whitespace-nowrap">
                   <span className="text-yellow-400 text-xs uppercase tracking-wider font-bold">
                     Yours: {generationCount}
                   </span>
-                  <span className="text-gray-600 mx-1.5">|</span>
+                  <span className="hidden sm:inline text-gray-600 mx-1.5">|</span>
                   <span className="text-gray-500 text-xs uppercase tracking-wider font-bold">
                     Global: {sessionInfo.data?.totalMinted ?? 0}
                     {sessionInfo.isLoading && (
@@ -675,11 +676,12 @@ export default function Generator() {
 
       {/* ===== EDIT AVATAR (moved here for better UX flow) ===== */}
       <section className="rounded-xl bg-[#111] border border-gray-800 p-4 relative overflow-hidden">
-        <div className="flex items-center justify-between mb-3">
-          <h2 className="text-yellow-400 font-black text-sm tracking-wider flex items-center gap-2">
+        {/* flex-wrap: no celular o selo de desbloqueio desce de linha em vez de espremer o título. */}
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-3">
+          <h2 className="text-yellow-400 font-black text-sm tracking-wider flex items-center gap-2 whitespace-nowrap">
             <span className="text-yellow-400/60">03 //</span> {t('editavatar.title')}
           </h2>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 whitespace-nowrap">
             <Sparkles className={`w-3.5 h-3.5 ${canUseCustomPrompt ? "text-yellow-400" : "text-gray-600"}`} />
             <span className={`text-xs font-bold uppercase tracking-wider ${canUseCustomPrompt ? "text-yellow-400" : "text-gray-600"}`}>
               {canUseCustomPrompt
